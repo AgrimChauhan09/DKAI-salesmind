@@ -2,9 +2,10 @@
 import threading, time
 
 class Limit:
-    """At most `count` uses per key within `seconds`."""
+    """At most `count` uses per key within `seconds`. No count means no limit."""
     def __init__(self,count,seconds): self.count,self.seconds,self.used,self.lock = count,seconds,{},threading.Lock()
     def take(self,key):
+        if not self.count: return True
         now = time.time()
         with self.lock:
             for k in [k for k,v in self.used.items() if v[-1]<now-self.seconds]: del self.used[k]

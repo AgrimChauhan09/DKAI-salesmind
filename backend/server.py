@@ -292,7 +292,7 @@ class Handler(BaseHTTPRequestHandler):
         if not KEY: return self.reply(503,dict(error='Add PERPLEXITY_API_KEY to .env and restart Python.'))
         if not slots.acquire(False): return self.reply(429,dict(error='Busy. Wait for a request to finish.'))
         try:
-            # Online, guests get a few messages. Every message costs API credits.
+            # Only when GUEST_MESSAGES or GUEST_TOTAL is set.
             if guest and config.PUBLIC and not (guest_each.take(self.visitor()) and guest_all.take('all')):
                 return self.reply(403,dict(error='You have used the free guest messages. Log in to continue.',login=True))
             self.reply(200,chat(data))

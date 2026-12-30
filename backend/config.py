@@ -13,5 +13,6 @@ for line in (ROOT/'.env').read_text(encoding='utf8').splitlines() if (ROOT/'.env
 HOSTS = {h.strip().lower() for h in (os.getenv('RENDER_EXTERNAL_HOSTNAME','')+','+os.getenv('PUBLIC_HOSTS','')).split(',') if h.strip()}
 PUBLIC = bool(HOSTS)
 INVITE = os.getenv('INVITE_CODE','').strip()
-GUEST_MESSAGES = int(os.getenv('GUEST_MESSAGES') or 3)   # per visitor in 24 hours, online only
-GUEST_TOTAL = int(os.getenv('GUEST_TOTAL') or 50)        # for all guests together in 24 hours, online only
+# Guests have no limit unless these are set. Both count 24 hours and apply only online.
+GUEST_MESSAGES = int(os.getenv('GUEST_MESSAGES') or 0) or None   # per visitor
+GUEST_TOTAL = int(os.getenv('GUEST_TOTAL') or 0) or None         # all guests together

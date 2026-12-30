@@ -329,7 +329,7 @@ class Online(Base):
             def send(path,data=None,method=None,ip='1.1.1.1',**head):
                 c=http.client.HTTPConnection('127.0.0.1',port,timeout=9); c.request(method or ('GET' if data is None else 'POST'),path,data and json.dumps(data),{'Content-Type':'application/json','Host':host,'Origin':'https://'+host,'CF-Connecting-IP':ip,**head})
                 r=c.getresponse(); raw=r.read(); return r.status,json.loads(raw) if raw[:1]==b'{' else raw,r.getheader('Set-Cookie') or ''
-            on=lambda **k: patch.multiple(config,**dict(dict(PUBLIC=True,HOSTS={host},INVITE='team-code'),**k))
+            on=lambda **k: patch.multiple(config,**dict(dict(PUBLIC=True,HOSTS={host},INVITE='team-code',GUEST_MESSAGES=3),**k))
             try:
                 with on(),patch.object(app,'KEY','test'),patch.object(app,'chat',return_value=dict(answer='x')),patch.object(app,'guest_each',limits.Limit(3,99)),patch.object(app,'guest_all',limits.Limit(5,99)),patch.object(app,'codes',limits.Limit(2,99)),patch.object(app,'logins',limits.Limit(9,99)):
                     self.assertEqual(send('/',method='HEAD')[:2],(200,b'')); self.assertEqual(send('/')[0],200)
@@ -347,6 +347,8 @@ class Online(Base):
                     for _ in range(9): last=send('/login',dict(email='q@d.org',password='x'),ip='1.1.1.1')
                     self.assertIn('Too many tries',last[1]['error'])
             finally: server.shutdown()
+    def test_guests_unlimited_by_default(self):
+        self.assertEqual((config.GUEST_MESSAGES,config.GUEST_TOTAL),(None,None)); l=limits.Limit(None,10); self.assertTrue(all(l.take('a') for _ in range(500)))
     def test_limit_expires(self):
         l=limits.Limit(1,10)
         with patch.object(limits.time,'time',return_value=100): self.assertEqual((l.take('a'),l.take('a'),l.take('b')),(True,False,True))

@@ -55,7 +55,7 @@ Accounts are optional. A guest can use everything, and guest chats stay unencryp
 3. Under Environment add PERPLEXITY_API_KEY, MILVUS_URI, MILVUS_TOKEN and INVITE_CODE. INVITE_CODE is a long phrase you choose and give to your team. Without it nobody can sign up. Do not set PORT.
 4. Keep one instance. Request limits are counted in memory, and they start again after a restart.
 
-Online, the app accepts only its own HTTPS address. For your own domain also set PUBLIC_HOSTS=chat.example.com. Guests get 3 messages per visitor and 50 in total in 24 hours. Change these with GUEST_MESSAGES and GUEST_TOTAL. Set a spending limit at Perplexity as well.
+Online, the app accepts only its own HTTPS address. For your own domain also set PUBLIC_HOSTS=chat.example.com. Guests have no message limit, so anyone with the link can use your Perplexity credits. Set a spending limit at Perplexity. To limit guests, set GUEST_MESSAGES (per visitor) or GUEST_TOTAL (all guests together), both for 24 hours.
 
 ## Files
 
