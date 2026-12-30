@@ -332,7 +332,7 @@ class Online(Base):
             on=lambda **k: patch.multiple(config,**dict(dict(PUBLIC=True,HOSTS={host},INVITE='team-code',GUEST_MESSAGES=3),**k))
             try:
                 with on(),patch.object(app,'KEY','test'),patch.object(app,'chat',return_value=dict(answer='x')),patch.object(app,'guest_each',limits.Limit(3,99)),patch.object(app,'guest_all',limits.Limit(5,99)),patch.object(app,'codes',limits.Limit(2,99)),patch.object(app,'logins',limits.Limit(9,99)):
-                    self.assertEqual(send('/',method='HEAD')[:2],(200,b'')); self.assertEqual(send('/')[0],200)
+                    self.assertEqual(send('/',method='HEAD')[:2],(200,b'')); self.assertEqual(send('/')[0],200); self.assertEqual([send(p)[1][:4] for p in ('/logo.webp','/favicon.png')],[b'RIFF',b'\x89PNG'])
                     self.assertEqual({k:send('/me')[1][k] for k in ('invite','guest_messages')},dict(invite=True,guest_messages=3))
                     self.assertEqual(send('/me',Host='evil.example')[0],403); self.assertEqual(send('/me',Host=f'127.0.0.1:{port}')[0],403)
                     for origin in ('http://'+host,'https://evil.example'): self.assertEqual(send('/chat',dict(a=1),Origin=origin)[0],403)

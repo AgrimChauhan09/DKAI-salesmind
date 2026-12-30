@@ -78,7 +78,7 @@ backend/             the server
     playbooks.txt    how to answer each type of question
     catalog.json     DKAI products, matching rules and score weights
 web/                 the page
-  index.html, style.css
+  index.html, style.css, logo.webp, favicon.png (logo from dkaitech.com)
   ui.js              page behaviour
   store.js           saved chats, login requests and theme
   render.js          draws replies

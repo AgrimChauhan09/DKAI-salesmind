@@ -225,7 +225,7 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self,code,value,mime='application/json',extra=None):
         content=value if isinstance(value,bytes) else json.dumps(value).encode()
         self.send_response(code)
-        self.send_header('Content-Type',mime+'; charset=utf-8')
+        self.send_header('Content-Type',mime if mime.startswith('image/') else mime+'; charset=utf-8')
         self.send_header('Content-Length',str(len(content)))
         self.send_header('Cache-Control','no-store')
         self.send_header('Referrer-Policy','no-referrer')
@@ -253,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/me': return self.reply(200,dict(configured=bool(KEY),user=me,**rules))
                 return self.reply(200,auth.chats(me['id']).encode()) if me else self.reply(401,dict(error='Log in first.'))
             except milvus.Down as e: return self.away(e)
-        files={'/':('index.html','text/html'),'/ui.js':('ui.js','text/javascript'),'/store.js':('store.js','text/javascript'),'/render.js':('render.js','text/javascript'),'/style.css':('style.css','text/css')}
+        files={'/':('index.html','text/html'),'/ui.js':('ui.js','text/javascript'),'/store.js':('store.js','text/javascript'),'/render.js':('render.js','text/javascript'),'/style.css':('style.css','text/css'),'/logo.webp':('logo.webp','image/webp'),'/favicon.png':('favicon.png','image/png')}
         if self.path not in files: return self.reply(404,{})
         file,mime=files[self.path]
         self.reply(200,(config.WEB/file).read_bytes(),mime)
