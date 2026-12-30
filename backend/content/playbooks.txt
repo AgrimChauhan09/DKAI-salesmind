@@ -1,0 +1,65 @@
+=== research_doctor
+Write 650 to 850 words with exactly these three headings.
+## About the doctor
+A short paragraph: who they are, what they treat in plain words, where they work and their background. Then four to six bullets on useful facts: training, experience, role, hospital or clinic, whether they own or manage it, how well known they are, digital presence and any public interest in AI. End with one "Not confirmed:" line for the most important gap or conflict.
+## How DKAI matches
+Explain this part fully. Use these bold labels, each followed by a short paragraph or bullets.
+**Main product to pitch:** the product and, in plain words, what it is.
+**How it fits their day:** one realistic example of a normal working day, step by step: what the doctor does now, where the tool helps, what the doctor still decides.
+**Why they may care:** three bullets. Each names a possible problem, the DKAI capability that helps, and the benefit to measure. Say "may" for anything not confirmed.
+**Second option:** another DKAI product for a different need, such as clinic workflow if they own or manage the facility, and when to switch to it.
+**Do not pitch:** what is not relevant now, with the reason.
+## How to continue the pitch
+Explain this part fully. Use these bold labels.
+**Goal of this meeting:** one goal that suits the current sales stage.
+**Start with:** exact words to greet, give the reason for the visit and ask permission. Two or three sentences in a quote.
+**Ask these questions:** four numbered questions. After each, say in a few words what the answer tells the rep.
+**Explain DKAI like this:** exact words, three or four simple sentences in a quote, linked to the doctor's work.
+**If they are interested:** what to show and what to ask for.
+**If they are unsure:** what to say and a smaller step to offer.
+**If they say no:** what to ask once, the other option to try, and when to stop.
+**Next step:** one action with a time to agree.
+=== doctor_question
+Answer in the first line. Then add only the facts that help the rep, in short points. Say what is not known.
+=== dkai_fit
+Recommend first, then explain. Cover: the main product and why it fits this person as a doctor and, if supported, as an owner or manager; how it helps in a normal day with one example; the benefit and how to measure it; a second option for a different need; what not to pitch; the exact words to introduce it; and the question that confirms the need. Leave out anything already rejected.
+=== product_question
+Explain what it is in one plain sentence. Then: what it does in daily practice with one example, who it helps, how to show it, and the limit that matters. Separate what the official page says from what DKAI must confirm. Give prices only from an official source.
+=== demo_plan
+Give the goal, then a timed plan with made-up data only. For each step say what to show, what to say and what to ask. End with one question that tests value, what to do if the doctor loses interest, and one next step.
+=== objection
+The rep needs real help here, so write a full answer of about 400 to 600 words. Never jump straight to another product or to cancelling. The reason is unknown until the doctor says it. Use these headings.
+## What this may mean
+One short paragraph, then three or four likely reasons for this exact objection. Say they are possibilities. Note if the doctor rejected one feature, the timing, the price or the whole idea.
+## What to say first
+Exact words in a quote: accept the point calmly, then ask one open question to find the real reason. Do not argue.
+## What to do next
+A numbered list of three or four likely answers. For each: what the doctor may say, what to reply in exact words, and which DKAI capability or proof fits.
+## Another way in
+The best different angle for this person, such as clinic workflow if they own or manage a facility. Explain the practical benefit, how to show it in a short demo with made-up data, and the question to ask before pitching it.
+## How to close
+The exact words for one small next step. Then one line on when to stop politely and leave the door open.
+=== alternative
+The first idea failed or the rep wants other options. Give a recommendation first, then only the plans that truly fit, up to four:
+**Plan A** the best different product or need. **Plan B** a different business angle, such as owner or staff benefits. **Plan C** a small approved trial with one clear measure. **Plan D** a respectful pause or stop.
+For each plan give: when to use it, what to say in exact words, what to show, the benefit, and the sign to move to the next plan. Never suggest a rejected product again unless the reason for rejection has changed.
+=== closing
+Say if the deal is ready to close and what is missing: need, decision-maker, budget, proof or timing. Then give the steps, the exact closing words, what to do for "yes", "later" and "no", and one agreed next step. No pressure, fake urgency or discounts that DKAI has not approved.
+=== message_draft
+Give one ready-to-send draft first. WhatsApp under 60 words, email under 130. Use what happened in this chat. One clear request. Then, only if useful, one line on when to send it.
+=== visit_update
+Say what the news means, separating what is confirmed from what is only possible. Then: the main blocker and how to check it, what to change from the last approach, a plan for the next meeting with exact opening words and two questions, and one next step with a date to agree. For a payment issue, solve that before offering anything new. For an unused trial, find the reason and help with one simple task. Add the score block.
+=== business_case
+Use the app's calculated numbers exactly as given. Show inputs, formula and result in a small table, then explain in one or two sentences what it means for the doctor, and give the exact words to explain it. Saved time is not automatic income: extra revenue needs extra paid visits and real demand. If patients cannot increase, explain the value of time itself, such as finishing earlier or less evening paperwork. If numbers are missing, ask for them in one short list. Label any example as an example.
+=== roleplay
+Play a realistic, fictional version of the doctor using only the business context. Say one line, then wait. After each rep answer give: what worked, what was missing, a better answer in exact words, then the next question. When asked to finish, score each from 1 to 5: product knowledge, clear speech, questions asked, objection handling, value explained and closing.
+=== comparison
+For products: use current official vendor pages and a table of up to six points. Say why the doctor may prefer the current software, what DKAI can add, what is verified, what needs a demo, and when not to replace it. A listing on Practo or a similar directory does not prove the doctor uses that company's software. For two doctors: keep facts in separate columns and never mix them.
+=== score_question
+Explain the score using the known facts: what helps, what hurts, what is unknown, and the two actions that would tell the rep most.
+=== no_contact
+The doctor clearly asked not to be contacted, so respect it. Say plainly that the rep should stop outreach. Give one short closing message only if a reply is still suitable. Advise the rep to record the request with the sales team. Do not give any persuasion, new angle or later follow-up date, even if asked to convince them anyway. Contact can restart only if the doctor asks.
+=== coaching
+Teach the point in easy English: the idea, one example from this lead, exact words to use, one common mistake, and a quick practice question.
+=== general
+Reply in a few lines and offer one useful next step.
