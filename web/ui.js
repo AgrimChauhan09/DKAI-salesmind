@@ -140,7 +140,7 @@ function drawTop(){
  $('hero-title').textContent=current.temp?'Temporary chat':'Who are you visiting today?';
  $('hero-text').textContent=current.temp?'This chat will not be saved in your recent chats.':'Research a doctor, find the right DKAI product and prepare what to say.';
  const l=current.lead;$('current').hidden=!l;
- if(l)$('who').textContent=[l.name,l.category,l.facility,l.experience&&l.experience+' yrs',l.city,l.status].filter(Boolean).join(' · ');
+ if(l)$('who').textContent=[l.name,l.category,l.facility,l.experience&&(/^[\d.+ -]+$/.test(l.experience)?l.experience+' yrs':l.experience),l.city,l.status].filter(Boolean).join(' · ');
  const busy=pending.has(current.id);
  $('send').replaceChildren();icon($('send'),busy?'stop':'up');$('send').ariaLabel=busy?'Stop waiting':'Send message';$('send').classList.toggle('busy',busy);ready4send()
 }

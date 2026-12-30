@@ -54,7 +54,7 @@ function markdown(el,text,refs){
  const head=!table;
  if(head)table=node(node(el,'div','','tablewrap'),'table');
  const row=node(table,'tr');
- line.slice(1,-1).split('|').forEach(c=>inline(node(row,head?'th':'td'),c.trim(),refs));continue
+ line.slice(1,-1).split('|').forEach(c=>inline(node(row,head?'th':'td'),c.trim().replace(/^>\s*/,'').replace(/(<br\s*\/?>)\s*>?\s*/gi,' '),refs));continue
  }
  table=null;
  if(m=/^(?:([-*•])|\d+[.)])\s+(.*)/.exec(line)){

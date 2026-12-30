@@ -195,6 +195,10 @@ const tests={
  await p.auth({code:'team-code'});assert.equal(p.posts.find(x=>x[0]==='/signup')[1].code,'team-code');assert.equal(p.$('auth').open,false);
  p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();assert.equal(p.calls[1].body.user,1)
  },
+ async 'quote marks inside table cells are cleaned, years are shown once'(){
+ const p=page();await p.settle();await p.lead({name:'Dr A',experience:'12 years'});await p.answer(0,bot('| Time | Say |\n|---|---|\n| 0:45 | > Hello, Doctor.<br>> Ready? |'));
+ assert.equal(p.$('feed').all(n=>n.tag==='td')[1].text,'Hello, Doctor. Ready?');assert.match(p.$('who').textContent,/12 years$/);await p.lead({experience:'12'});assert.match(p.$('who').textContent,/12 yrs$/)
+ },
  async 'every id used by the scripts exists once in the page'(){
  const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8'),ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]),code=files.join('\n');
  assert.equal(new Set(ids).size,ids.length);

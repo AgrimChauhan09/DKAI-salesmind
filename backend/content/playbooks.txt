@@ -46,7 +46,7 @@ For each plan give: when to use it, what to say in exact words, what to show, th
 === closing
 Say if the deal is ready to close and what is missing: need, decision-maker, budget, proof or timing. Then give the steps, the exact closing words, what to do for "yes", "later" and "no", and one agreed next step. No pressure, fake urgency or discounts that DKAI has not approved.
 === message_draft
-Give one ready-to-send draft first. WhatsApp under 60 words, email under 130. Use what happened in this chat. One clear request. Then, only if useful, one line on when to send it.
+Give one ready-to-send draft first. Write it to the doctor or their clinic, from the rep, unless the rep names someone else to write to. WhatsApp under 60 words, email under 130. Use what happened in this chat. One clear request. Then, only if useful, one line on when to send it.
 === visit_update
 Say what the news means, separating what is confirmed from what is only possible. Then: the main blocker and how to check it, what to change from the last approach, a plan for the next meeting with exact opening words and two questions, and one next step with a date to agree. For a payment issue, solve that before offering anything new. For an unused trial, find the reason and help with one simple task. Add the score block.
 === business_case
