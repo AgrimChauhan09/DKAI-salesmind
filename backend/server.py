@@ -1,12 +1,12 @@
 """Local DKAI chat with accounts. Python 3.10+, standard library only."""
-import json, os, re, threading, time, webbrowser
+import hmac, json, os, re, threading, time, webbrowser
 from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from http.cookies import SimpleCookie, CookieError
-from . import config, auth, leads, milvus, router, session
+from . import config, auth, leads, limits, milvus, router, session
 
 KEY = os.getenv('PERPLEXITY_API_KEY','').strip()
 MODEL = os.getenv('PPLX_MODEL') or 'openai/gpt-6.2-sol'
@@ -16,7 +16,9 @@ URL = 'https://api.perplexity.ai/v1/agent'
 PROMPT = (config.CONTENT/'system.txt').read_text(encoding='utf8')
 # Long lines of the private prompt. A reply that repeats one is blocked.
 PRIVATE_LINES = [l.strip('- ') for l in (PROMPT+'\n'+router.GUIDE).splitlines() if len(l)>90]
-slots = threading.BoundedSemaphore(3)
+slots = threading.BoundedSemaphore(8 if config.PUBLIC else 3)
+guest_each, guest_all = limits.Limit(config.GUEST_MESSAGES,86400), limits.Limit(config.GUEST_TOTAL,86400)
+logins, codes = limits.Limit(40,900), limits.Limit(10,3600)
 
 # Emails and phone numbers. A date followed by a time is not a phone number.
 CONTACT = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|(?<!\w)(?!\d{1,2}[-. ]\d{1,2}[-. ]\d{4}\b|\d{4}-\d\d-\d\d\b)\+?\d(?:[ .()-]{0,3}\d){9,12}(?!\w)')
@@ -204,10 +206,22 @@ class Handler(BaseHTTPRequestHandler):
     def token(self):
         try: return SimpleCookie(self.headers.get('Cookie','')).get('dkai_login').value
         except (CookieError,AttributeError): return ''
-    def local(self): return self.headers.get('Host') in (f'127.0.0.1:{PORT}',f'localhost:{PORT}')
+    timeout = 60   # drops a connection that stops sending
+    def local(self):
+        """Only our own address, so another site cannot point its name at this server."""
+        return (self.headers.get('Host') or '').lower() in (config.HOSTS if config.PUBLIC else (f'127.0.0.1:{PORT}',f'localhost:{PORT}'))
+    def visitor(self):
+        # Render's proxy sets this header itself. The first X-Forwarded-For entry can be faked, so it is not used.
+        return self.headers.get('CF-Connecting-IP') or self.client_address[0]
+    def check_invite(self,data):
+        if not config.PUBLIC and not config.INVITE: return
+        if not config.INVITE: raise auth.Denied('Sign up is closed. Ask your DKAI admin.')
+        code = data.get('code')
+        if isinstance(code,str) and hmac.compare_digest(code.strip().encode(),config.INVITE.encode()): return
+        raise auth.Denied('Wrong invite code. Ask your DKAI admin for it.' if codes.take(self.visitor()) else 'Too many wrong codes. Try again in an hour.')
     def signed(self,token,days):
         """Scripts cannot read this cookie, and other sites cannot send it."""
-        return {'Set-Cookie':f'dkai_login={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={days*86400}'}
+        return {'Set-Cookie':f'dkai_login={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={days*86400}'+('; Secure' if config.PUBLIC else '')}
     def reply(self,code,value,mime='application/json',extra=None):
         content=value if isinstance(value,bytes) else json.dumps(value).encode()
         self.send_response(code)
@@ -217,23 +231,26 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
         self.send_header('X-Content-Type-Options','nosniff')
+        if config.PUBLIC: self.send_header('Strict-Transport-Security','max-age=31536000')
         for k,v in (extra or {}).items(): self.send_header(k,v)
         self.end_headers()
-        self.wfile.write(content)
+        if self.command!='HEAD': self.wfile.write(content)
     def away(self,e):
         print(e,flush=True)
         self.reply(503,dict(error='The chat database is not available right now. Try again in a minute.'))
+    def do_HEAD(self): self.do_GET()
     def do_GET(self):
         if self.path=='/status': return self.reply(200,dict(configured=bool(KEY)))
         if self.path in ('/me','/chats'):
             if not self.local(): return self.reply(403,{})
+            rules=dict(invite=config.PUBLIC or bool(config.INVITE),guest_messages=config.GUEST_MESSAGES if config.PUBLIC else None)
             try:
                 try: me=auth.user(self.token())
                 except milvus.Down:
                     # The page still opens, and guest chat works, while the database is away.
-                    if self.path=='/me': return self.reply(200,dict(configured=bool(KEY),user=None,offline=True))
+                    if self.path=='/me': return self.reply(200,dict(configured=bool(KEY),user=None,offline=True,**rules))
                     raise
-                if self.path=='/me': return self.reply(200,dict(configured=bool(KEY),user=me))
+                if self.path=='/me': return self.reply(200,dict(configured=bool(KEY),user=me,**rules))
                 return self.reply(200,auth.chats(me['id']).encode()) if me else self.reply(401,dict(error='Log in first.'))
             except milvus.Down as e: return self.away(e)
         files={'/':('index.html','text/html'),'/ui.js':('ui.js','text/javascript'),'/store.js':('store.js','text/javascript'),'/render.js':('render.js','text/javascript'),'/style.css':('style.css','text/css')}
@@ -246,7 +263,8 @@ class Handler(BaseHTTPRequestHandler):
         size=int(size) if size.isdigit() else 0
         raw=self.rfile.read(size) if 0<size<=3000000 else b''
         host=self.headers.get('Host')
-        if not self.local() or self.headers.get('Origin','http://'+host)!='http://'+host:
+        site='https://' if config.PUBLIC else 'http://'
+        if not self.local() or self.headers.get('Origin',site+(host or ''))!=site+(host or ''):
             return self.reply(403,{})
         if self.path not in ('/chat','/signup','/login','/logout','/chats/save','/chats/remove') or self.headers.get_content_type()!='application/json':
             return self.reply(400,dict(error='Expected JSON.'))
@@ -255,6 +273,8 @@ class Handler(BaseHTTPRequestHandler):
             data=json.loads(raw)
             if not isinstance(data,dict): raise ValueError('Expected a JSON object.')
             if self.path in ('/signup','/login'):
+                if config.PUBLIC and not logins.take(self.visitor()): raise auth.Denied('Too many tries. Wait 15 minutes.')
+                if self.path=='/signup': self.check_invite(data)
                 token=(auth.signup if self.path=='/signup' else auth.login)(data)
                 return self.reply(200,dict(user=auth.user(token)),extra=self.signed(token,auth.DAYS))
             if self.path=='/logout':
@@ -272,6 +292,9 @@ class Handler(BaseHTTPRequestHandler):
         if not KEY: return self.reply(503,dict(error='Add PERPLEXITY_API_KEY to .env and restart Python.'))
         if not slots.acquire(False): return self.reply(429,dict(error='Busy. Wait for a request to finish.'))
         try:
+            # Online, guests get a few messages. Every message costs API credits.
+            if guest and config.PUBLIC and not (guest_each.take(self.visitor()) and guest_all.take('all')):
+                return self.reply(403,dict(error='You have used the free guest messages. Log in to continue.',login=True))
             self.reply(200,chat(data))
         except HTTPError as e:
             hints={401:'Check your API key.',403:'Check model access and billing.',402:'Check your API balance.',429:'Rate limit reached. Wait before retrying.',400:'Check PPLX_MODEL and Agent API settings.'}
@@ -285,11 +308,13 @@ class Handler(BaseHTTPRequestHandler):
         finally: slots.release()
 
 def main():
-    with ThreadingHTTPServer(('127.0.0.1',PORT),Handler) as server:
-        address=f'http://127.0.0.1:{PORT}'
+    ThreadingHTTPServer.request_queue_size=64
+    with ThreadingHTTPServer(('0.0.0.0' if config.PUBLIC else '127.0.0.1',PORT),Handler) as server:
+        address='https://'+sorted(config.HOSTS)[0] if config.PUBLIC else f'http://127.0.0.1:{PORT}'
         print('DKAI Chat',address,flush=True)
+        if config.PUBLIC and not config.INVITE: print('INVITE_CODE is not set, so nobody can sign up.',flush=True)
         leads.watch_site()
         try: auth.setup(); print('Milvus connected.',flush=True)
         except milvus.Down as e: print(e,'Guests can still chat.',flush=True)
-        if not os.getenv('NO_BROWSER'): webbrowser.open(address)
+        if not config.PUBLIC and not os.getenv('NO_BROWSER'): webbrowser.open(address)
         server.serve_forever()

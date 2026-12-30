@@ -14,7 +14,7 @@ const Api={
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,user:this.user?.id}),signal});
  const d=await r.json();
  if(r.status===401&&this.user)this.expired();
- if(!r.ok)throw Error(d.error||'Request rejected');
+ if(!r.ok)throw Object.assign(Error(d.error||'Request rejected'),{login:d.login});
  return d
  }
 };

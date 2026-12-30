@@ -216,7 +216,8 @@ async function ask(s,text,action='chat'){
  if(!d.refused){s.known=known||s.known;s.memory=memory||s.memory}
  }catch(err){
  if(pending.get(s.id)!==job)return;
- message.error=err instanceof TypeError?'Could not reach the app. Check that the DKAI window is still running.':err.message
+ message.error=err instanceof TypeError?'Could not reach the app. Check your internet and try again.':err.message;
+ if(err.login){openAuth(false);authError(err.message)}
  }
  pending.delete(s.id);s.updated=Date.now();save(s);
  if(s===current){draw();const el=$('feed').children;el[el.length-2]?.scrollIntoView({block:'start'});nearEnd()}
@@ -306,11 +307,11 @@ Store.tabs.onmessage=({data})=>{
 addEventListener('beforeunload',e=>{if(current.temp&&current.view.length)e.preventDefault()});
 
 // ---------- log in and sign up ----------
-let joining=false;
+let joining=false,invite=false;
 function authMode(join){
  joining=join;$('auth-title').textContent=join?'Create your account':'Welcome back';
  $('auth-text').textContent=join?'The chats you have now will move into your account.':'Your chats on this browser will move into your account.';
- $('auth-name-row').hidden=!join;$('auth-send').textContent=join?'Sign up':'Log in';
+ $('auth-name-row').hidden=!join;$('auth-code-row').hidden=!join||!invite;$('auth-send').textContent=join?'Sign up':'Log in';
  $('auth-password').setAttribute('autocomplete',join?'new-password':'current-password');$('auth-hint').hidden=!join;
  $('auth-other').textContent=join?'Already have an account?':'New here?';$('auth-switch').textContent=join?'Log in':'Sign up';$('auth-error').hidden=true
 }
@@ -325,11 +326,12 @@ $('auth-form').onsubmit=async e=>{
  if(joining&&!name)return authError('Enter your name.');
  if(!email||!password)return authError('Enter your email and password.');
  if(joining&&password.length<8)return authError('Use a password with at least 8 characters.');
+ if(joining&&invite&&!$('auth-code').value.trim())return authError('Enter your invite code.');
  $('auth-send').disabled=true;$('auth-error').hidden=true;
  try{
- const d=await Api.post(joining?'/signup':'/login',joining?{name,email,password}:{email,password});
+ const d=await Api.post(joining?'/signup':'/login',joining?{name,email,password,code:$('auth-code').value.trim()}:{email,password});
  await enter(d.user);$('auth-password').value='';$('auth').close();$('q').focus();Store.tabs.postMessage({reload:true})
- }catch(err){authError(err instanceof TypeError?'Could not reach the app. Check that the DKAI window is still running.':err.message)}
+ }catch(err){authError(err instanceof TypeError?'Could not reach the app. Check your internet and try again.':err.message)}
  $('auth-send').disabled=false
 };
 // The bottom left corner shows the login card to a guest, and the account to everyone else.
@@ -356,7 +358,9 @@ sidebar(!narrow.matches);authMode(false);Store.loadLocal();
 (async()=>{
  try{
  const d=await (await fetch('/me')).json();
- ready=d.configured;$('state').textContent=ready?'Connected':'API key needed';$('state-dot').classList.toggle('off',!ready);
+ ready=d.configured;invite=!!d.invite;
+ if(d.guest_messages!=null)$('guest-text').textContent='Guests can send '+d.guest_messages+' messages a day. Log in to continue without this limit. The chats you have now will move with you.';
+ $('state').textContent=ready?'Connected':'API key needed';$('state-dot').classList.toggle('off',!ready);
  if(d.user)await enter(d.user);
  else if(d.offline)toast('Accounts are not available right now. You can chat as a guest. Refresh later to see your saved chats.')
  }catch{toast('Could not reach the app. Start it again and refresh this page.')}

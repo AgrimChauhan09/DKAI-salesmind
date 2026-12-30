@@ -35,7 +35,7 @@ Every chat keeps its own doctor, messages, sources, score evidence and short mem
 
 ## How it works
 
-The app runs on this computer only (loopback). Edit backend/content/system.txt to change the guidance and restart. Each typed message first goes to a small model (ROUTER_MODEL, default openai/gpt-6-luna). It returns the intent, a safety label, any doctor details in the message, any change of doctor, whether a web search is needed, and the question rewritten with its context. The main model then answers with the format for that intent. Search tools are on only when needed, with a ten-step limit. The Research doctor and Update buttons skip the first step because their meaning is known. If the small model fails, the chat continues with the local checks and the main prompt, and the terminal shows a line about it.
+The app runs on this computer only, or online with Render. Edit backend/content/system.txt to change the guidance and restart. Each typed message first goes to a small model (ROUTER_MODEL, default openai/gpt-6-luna). It returns the intent, a safety label, any doctor details in the message, any change of doctor, whether a web search is needed, and the question rewritten with its context. The main model then answers with the format for that intent. Search tools are on only when needed, with a ten-step limit. The Research doctor and Update buttons skip the first step because their meaning is known. If the small model fails, the chat continues with the local checks and the main prompt, and the terminal shows a line about it.
 
 ## Safety checks
 
@@ -46,7 +46,16 @@ The app runs on this computer only (loopback). Edit backend/content/system.txt t
 
 These checks lower the risk but can miss things or refuse a fair question. Rules live in router.py and system.txt. Sources keep the same number through a chat. Inspect cited pages before using claims.
 
-Accounts are optional. A guest can use everything, and guest chats stay unencrypted in that browser's local storage. The bottom left corner has Log in and Sign up. After either one, all guest chats in that browser move into the account automatically, so on a shared computer they go to whoever logs in first. An account shows only its own chats. Accounts and account chats are in Milvus (Zilliz Cloud, AWS Frankfurt), in two collections that the app creates by itself: dkai_users has one row per account, with its logins. dkai_conversations has each chat, split into numbered parts when it is long. Put MILVUS_URI and MILVUS_TOKEN in .env. If Milvus is away, guests can still chat. The collections hold ordinary fields, with a small unused vector because Milvus needs one. There is no vector search. Passwords are stored as salted scrypt hashes. The login cookie lasts 30 days and scripts cannot read it. Eight wrong passwords pause that email for 15 minutes. Emails are not verified and no mail is sent. To reset a password, run python -m backend.auth name@example.com in the project folder. Anyone with the Milvus token can read every chat, so never share .env. Every copy of the app with the same .env uses the same accounts and chats. A temporary chat (top right button on a new chat) is never saved. All submitted content including previous turns is processed externally by Perplexity under its own terms. Basic contact masking is imperfect. Do not submit patient information, private details or secrets. Each request may incur costs even if stopped. This server has no HTTPS or production protections. Keep it local.
+Accounts are optional. A guest can use everything, and guest chats stay unencrypted in that browser's local storage. The bottom left corner has Log in and Sign up. After either one, all guest chats in that browser move into the account automatically, so on a shared computer they go to whoever logs in first. An account shows only its own chats. Accounts and account chats are in Milvus (Zilliz Cloud, AWS Frankfurt), in two collections that the app creates by itself: dkai_users has one row per account, with its logins. dkai_conversations has each chat, split into numbered parts when it is long. Put MILVUS_URI and MILVUS_TOKEN in .env. If Milvus is away, guests can still chat. The collections hold ordinary fields, with a small unused vector because Milvus needs one. There is no vector search. Passwords are stored as salted scrypt hashes. The login cookie lasts 30 days and scripts cannot read it. Eight wrong passwords pause that email for 15 minutes. Emails are not verified and no mail is sent. To reset a password, run python -m backend.auth name@example.com in the project folder. Anyone with the Milvus token can read every chat, so never share .env. Every copy of the app with the same .env uses the same accounts and chats. A temporary chat (top right button on a new chat) is never saved. All submitted content including previous turns is processed externally by Perplexity under its own terms. Basic contact masking is imperfect. Do not submit patient information, private details or secrets. Each request may incur costs even if stopped. On your own computer the app has no HTTPS and only accepts connections from that computer.
+
+## Put it online with Render
+
+1. Put this folder in a private GitHub repository. .gitignore keeps .env and the old database out. Check that .env is not in the repository.
+2. In Render choose New, Web Service, and pick the repository. Runtime: Python 3. Root Directory: empty. Build Command: pip install -r requirements.txt. Start Command: python app.py.
+3. Under Environment add PERPLEXITY_API_KEY, MILVUS_URI, MILVUS_TOKEN and INVITE_CODE. INVITE_CODE is a long phrase you choose and give to your team. Without it nobody can sign up. Do not set PORT.
+4. Keep one instance. Request limits are counted in memory, and they start again after a restart.
+
+Online, the app accepts only its own HTTPS address. For your own domain also set PUBLIC_HOSTS=chat.example.com. Guests get 3 messages per visitor and 50 in total in 24 hours. Change these with GUEST_MESSAGES and GUEST_TOTAL. Set a spending limit at Perplexity as well.
 
 ## Files
 
@@ -54,6 +63,7 @@ Accounts are optional. A guest can use everything, and guest chats stay unencryp
 app.py               starts the app
 Start-Windows.bat    double-click start on Windows
 .env                 your keys (private, never share)
+requirements.txt, .python-version    used by Render
 backend/             the server
   server.py          web server, Perplexity calls and chat flow
   router.py          intent, safety and reading pasted doctor details
@@ -61,7 +71,8 @@ backend/             the server
   session.py         chat memory, long chats and value sums
   auth.py            accounts, logins and saved chats
   milvus.py          database requests
-  config.py          folders and .env
+  limits.py          request limits for the online version
+  config.py          folders, .env and online settings
   content/           text you can edit without touching code
     system.txt       main rules for the bot
     playbooks.txt    how to answer each type of question

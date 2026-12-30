@@ -13,14 +13,14 @@ class Element{
 }
 const bot=(answer,more={})=>({answer,sources:[],suggestions:['What next?'],known:[],memory:{},...more});
 // The stand-in server keeps chats per page. Pass earlier server chats and old browser records to start with.
-function page({chats=[],local={},user={id:1,name:'Asha',email:'a@example.org'}}={}){
+function page({rules={},chats=[],local={},user={id:1,name:'Asha',email:'a@example.org'}}={}){
  const nodes={},calls=[],store=new Map(Object.entries(local)),server=new Map(chats.map(c=>[c.id,c])),posts=[],tab={postMessage(m){(this.sent??=[]).push(m)}},listeners={};let full=false,me=user,moved=0;
  const $=id=>nodes[id]??=new Element(id);
  const localStorage={get length(){return store.size},key:i=>[...store.keys()][i],getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  const answer=(status,d)=>Promise.resolve({ok:status===200,status,json:async()=>JSON.parse(JSON.stringify(d))});
  const fetch=(url,o)=>{
  const body=o&&JSON.parse(o.body);if(o)posts.push([url,body]);
- if(url==='/me')return answer(200,{configured:true,user:me});
+ if(url==='/me')return answer(200,{configured:true,user:me,...rules});
  if(url==='/chats')return answer(200,[...server.values()]);
  if(url==='/login'||url==='/signup')return body.password==='wrong-pass'?answer(403,{error:'Wrong email or password.'}):answer(200,{user:me={id:1,name:body.name||'Asha',email:body.email}});
  if(url==='/logout'){me=null;return answer(200,{})}
@@ -187,6 +187,13 @@ const tests={
  async 'an ended login never leaks account chats to the guest'(){
  const p=page();await p.settle();await p.lead({name:'Dr A'});await p.answer(0,bot('Private'));p.end();await p.say('Next question');
  assert.equal(p.$('auth').open,true);assert.equal(p.rows().length,0);assert.equal(p.$('feed').children.length,0);assert.equal(p.$('q').value,'Next question');assert.equal(p.store.size,0)
+ },
+ async 'online: guest limit asks for login, sign up needs the invite code'(){
+ const p=page({user:null,rules:{invite:true,guest_messages:3}});await p.settle();assert.match(p.$('guest-text').textContent,/3 messages/);
+ await p.say('Hello');p.calls[0].reply({error:'You have used the free guest messages.',login:true},false);await p.settle();assert.equal(p.$('auth').open,true);assert.match(p.$('auth-error').textContent,/free guest/);
+ p.$('auth-switch').onclick();assert.equal(p.$('auth-code-row').hidden,false);const n=p.posts.length;await p.auth({name:'Ravi',email:'r@example.org',password:'example-pass'});assert.equal(p.posts.length,n);
+ await p.auth({code:'team-code'});assert.equal(p.posts.find(x=>x[0]==='/signup')[1].code,'team-code');assert.equal(p.$('auth').open,false);
+ p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();assert.equal(p.calls[1].body.user,1)
  },
  async 'every id used by the scripts exists once in the page'(){
  const html=fs.readFileSync(path.join(__dirname,'..','web','index.html'),'utf8'),ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]),code=files.join('\n');

@@ -1,7 +1,7 @@
 """Offline tests. No network and no credits. They check the code, not the quality of live answers."""
 import unittest, json, re, threading, http.client
 from unittest.mock import patch
-from backend import auth, leads, milvus, router, server as app, session
+from backend import auth, config, leads, limits, milvus, router, server as app, session
 from tests import eval_live
 
 def lead(**kw): return leads.clean_lead(dict(dict(name='Dr Demo',category='Cardiologist',facility='Nursing Home',status='Interested'),**kw))
@@ -319,6 +319,38 @@ class Accounts(Base):
         a,b=auth.signup(self.a),auth.login(self.a); auth.logout(a); self.assertIsNone(auth.user(a)); self.assertTrue(auth.user(b))
     def test_reset(self):
         token=auth.signup(self.a); auth.reset('asha@example.org','example-pass-3'); auth.seen.clear(); self.assertIsNone(auth.user(token)); auth.login(dict(self.a,password='example-pass-3'))
+
+class Online(Base):
+    """The rules that apply only when the app runs on Render."""
+    def test_render(self):
+        host='dkai.onrender.com'
+        with app.ThreadingHTTPServer(('127.0.0.1',0),app.Handler) as server:
+            port=server.server_port; threading.Thread(target=server.serve_forever,daemon=True).start()
+            def send(path,data=None,method=None,ip='1.1.1.1',**head):
+                c=http.client.HTTPConnection('127.0.0.1',port,timeout=9); c.request(method or ('GET' if data is None else 'POST'),path,data and json.dumps(data),{'Content-Type':'application/json','Host':host,'Origin':'https://'+host,'CF-Connecting-IP':ip,**head})
+                r=c.getresponse(); raw=r.read(); return r.status,json.loads(raw) if raw[:1]==b'{' else raw,r.getheader('Set-Cookie') or ''
+            on=lambda **k: patch.multiple(config,**dict(dict(PUBLIC=True,HOSTS={host},INVITE='team-code'),**k))
+            try:
+                with on(),patch.object(app,'KEY','test'),patch.object(app,'chat',return_value=dict(answer='x')),patch.object(app,'guest_each',limits.Limit(3,99)),patch.object(app,'guest_all',limits.Limit(5,99)),patch.object(app,'codes',limits.Limit(2,99)),patch.object(app,'logins',limits.Limit(9,99)):
+                    self.assertEqual(send('/',method='HEAD')[:2],(200,b'')); self.assertEqual(send('/')[0],200)
+                    self.assertEqual({k:send('/me')[1][k] for k in ('invite','guest_messages')},dict(invite=True,guest_messages=3))
+                    self.assertEqual(send('/me',Host='evil.example')[0],403); self.assertEqual(send('/me',Host=f'127.0.0.1:{port}')[0],403)
+                    for origin in ('http://'+host,'https://evil.example'): self.assertEqual(send('/chat',dict(a=1),Origin=origin)[0],403)
+                    self.assertEqual([send('/chat',dict(a=1),**{'X-Forwarded-For':str(n)})[0] for n in range(4)],[200,200,200,403])
+                    self.assertEqual([send('/chat',dict(a=1),ip='2.2.2.2')[0] for _ in range(3)],[200,200,403])
+                    self.assertTrue(send('/chat',dict(a=1))[1]['login'])
+                    a=Accounts.a
+                    self.assertIn('Wrong invite',send('/signup',a)[1]['error']); self.assertIn('Wrong invite',send('/signup',dict(a,code='x'))[1]['error']); self.assertIn('Too many wrong codes',send('/signup',dict(a,code='y'))[1]['error'])
+                    s,d,cookie=send('/signup',dict(a,code=' team-code ')); self.assertEqual(s,200); self.assertIn('; Secure',cookie)
+                    self.assertEqual(send('/chat',dict(user=d['user']['id']),Cookie=cookie.split(';')[0])[0],200)
+                    with on(INVITE=''): self.assertIn('closed',send('/signup',dict(a,email='c@d.org',code=''))[1]['error'])
+                    for _ in range(9): last=send('/login',dict(email='q@d.org',password='x'),ip='1.1.1.1')
+                    self.assertIn('Too many tries',last[1]['error'])
+            finally: server.shutdown()
+    def test_limit_expires(self):
+        l=limits.Limit(1,10)
+        with patch.object(limits.time,'time',return_value=100): self.assertEqual((l.take('a'),l.take('a'),l.take('b')),(True,False,True))
+        with patch.object(limits.time,'time',return_value=111): self.assertTrue(l.take('a')); self.assertEqual(len(l.used),1)
 
 class Http(Base):
     def test_accounts(self):

@@ -8,7 +8,7 @@
 <nav><button type="button" id="new" title="Ctrl+Shift+O"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New chat</button><button type="button" id="new-doctor"><svg class="icon" aria-hidden="true"><use href="#i-doctor"/></svg>New doctor</button></nav>
 <div id="find-box" hidden><input id="find" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"></div>
 <h2>Recents</h2><div id="chats"></div>
-<div class="side-end"><div id="guest"><div class="guest-top"><h3>Keep your chats safe</h3><button type="button" class="icon-button" id="guest-settings" aria-label="Settings" title="Settings" aria-haspopup="menu"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button></div><p>Log in to save your chats in your account. The chats you have now will move with you.</p><button type="button" id="guest-login" class="primary">Log in</button><button type="button" id="guest-signup">Sign up</button></div><button type="button" id="settings" hidden aria-haspopup="menu"><b id="avatar"></b><span class="who-am-i"><span id="user-name"></span><small><i id="state-dot"></i><span id="state">Checking…</span></small></span><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
+<div class="side-end"><div id="guest"><div class="guest-top"><h3>Keep your chats safe</h3><button type="button" class="icon-button" id="guest-settings" aria-label="Settings" title="Settings" aria-haspopup="menu"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button></div><p id="guest-text">Log in to save your chats in your account. The chats you have now will move with you.</p><button type="button" id="guest-login" class="primary">Log in</button><button type="button" id="guest-signup">Sign up</button></div><button type="button" id="settings" hidden aria-haspopup="menu"><b id="avatar"></b><span class="who-am-i"><span id="user-name"></span><small><i id="state-dot"></i><span id="state">Checking…</span></small></span><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
 </aside>
 <div id="shade" hidden></div>
 <div id="page">
@@ -32,6 +32,7 @@
 <label id="auth-name-row" hidden>Your name<input id="auth-name" autocomplete="name" maxlength="80"></label>
 <label>Email<input id="auth-email" type="email" autocomplete="username" maxlength="200"></label>
 <label for="auth-password">Password</label><div class="secret"><input id="auth-password" type="password" autocomplete="current-password" maxlength="200" aria-describedby="auth-hint"><button type="button" id="auth-show" aria-pressed="false" aria-label="Show password">Show</button></div><small id="auth-hint" hidden>At least 8 characters.</small>
+<label id="auth-code-row" hidden>Invite code<input id="auth-code" autocomplete="off" maxlength="100"></label>
 <div id="auth-error" class="note" role="alert" hidden></div><button id="auth-send" class="primary">Log in</button>
 <p class="swap"><span id="auth-other">New here?</span> <button type="button" id="auth-switch">Sign up</button></p></form></dialog>
 <dialog id="sure" aria-labelledby="sure-title"><h2 id="sure-title"></h2><p id="sure-text"></p><div class="buttons"><button type="button" id="sure-no">Cancel</button><button type="button" id="sure-yes" class="danger"></button></div></dialog>
