@@ -36,6 +36,8 @@ Then continue in the same chat: show only owners, find 20 more, remove unverifie
 
 Click a name for the full profile with its sources. Leads with an unknown detail are listed under Needs verification.
 
+Emails: directories rarely show them. After a search the app looks at the website and contact page of each clinic or hospital, for up to 20 leads without an email. When it does not know the website, it runs at most two more searches ($0.005 each). It shows an address only when it is printed on the clinic's own site, or next to the doctor's name on another page. It never builds one from a name, and leaves protected addresses and closed sites alone. Many small clinics publish no email.
+
 What counts as a lead: the name must be on a page that the API returned. A phone number or email is shown only when the app itself finds it on that page. Priority points order leads by known facts. They are not a chance of a sale. The weights are in backend/content/discovery.json. Visits in a day plan are not confirmed, and travel time is an allowance from straight-line distance.
 
 How a search works: the Perplexity Search API finds pages ($0.005 for up to five searches), the app opens those pages itself for free, and GPT-4.1 mini copies the matching doctors out of the text. The app then checks every name and contact against the page. The second check works the same way, with one search for each doctor's name. The normal chat and pitches work this way as well: search, read, then GPT-4.1 mini writes the answer with its sources.
