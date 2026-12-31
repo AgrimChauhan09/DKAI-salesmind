@@ -244,6 +244,8 @@ def share(people):
             # One entry can hold the same number twice, so count people, not entries.
             others = list({id(o):o for o in seen.get(c['value'],[]) if o is not p}.values())
             if not others or p['kind']=='facility': continue
+            # The front desk address from the hospital's own website is shared on purpose.
+            if c.get('site') and c['owner']!='direct': c['shared'] = len(others)+1; continue
             together = any(places_match(x['name'],y['name']) for o in others for x in o['places'] for y in p['places'] if x['name'] and y['name'])
             c['shared'] = len(others)+1
             if together: c['owner'] = 'hospital' if any(taxonomy.group(x['type'])=='hospital' for x in p['places']) else 'shared'

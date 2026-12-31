@@ -5,7 +5,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 import openpyxl
 from backend import server as app
-from backend.discovery import agent, api, commands, jobs, places, plan, prospects, research, sheet
+from backend.discovery import agent, api, commands, jobs, mails, places, plan, prospects, research, sheet
 from tests import fake_research as fake
 
 ASK = 'Find 10 cardiologists in Vadodara with 10+ years of experience who own a clinic and have contact numbers'
@@ -14,7 +14,7 @@ def crowd(n=40,**more): return [fake.person(i,**more) for i in range(n)]
 class Base(unittest.TestCase):
     def setUp(self):
         jobs.replies.rows.clear(); jobs.pages_seen.rows.clear(); jobs._open.clear()
-        for p in (patch.object(research,'read_pages',lambda u,c,l:({},[])),patch.object(research,'RETRIES',0),patch('builtins.print')): p.start(); self.addCleanup(p.stop)
+        for p in (patch.object(research,'read_pages',lambda u,c,l:({},[])),patch.object(mails,'open_sites',lambda u,c: {}),patch.object(research,'RETRIES',0),patch('builtins.print')): p.start(); self.addCleanup(p.stop)
         self.service = fake.Service(crowd()); self.session = None; self.owner = None; self.tasks = []; plain = research.queries
         def queries(task,s): self.tasks.append(dict(place=task['place']['label'],specialties=task['specialties'])); return plain(task,s)
         p = patch.object(research,'queries',queries); p.start(); self.addCleanup(p.stop)
@@ -32,6 +32,35 @@ class Base(unittest.TestCase):
     def leads(self,d): return next(b for b in d['blocks'] if b['kind'] in ('leads','export'))['leads']
     def kinds(self,d): return [b['kind'] for b in d['blocks']]
     def searches(self): return self.tasks
+
+class Emails(Base):
+    """Directories show no email. The clinic's own website often does."""
+    def go(self,site,n=3,**more):
+        people = [fake.person(i,email=None,url=f'https://www.practo.com/vadodara/doctor/{i}',**more) for i in range(n)]; self.service = fake.Service(people); real = self.service.find; self.asked = []
+        def find(body):
+            if not any('email' in q and 'official website' in q for q in body['query']): return real(body)
+            self.asked.append(body['query']); return dict(results=[dict(url=u,title='',snippet=t) for u,t in site.items()],usage=dict(cost=dict(total_cost=.005)))
+        self.service.find = find; return people
+    def mails(self,d): return {x['name']:[c['show'] for c in x['contacts'] if c['type']=='email'] for x in self.leads(d)}
+    def test_the_contact_page_of_the_clinic_is_read(self):
+        p = self.go({'https://sterlingclinic.in/':'Sterling Clinic, Vadodara'},clinic='Sterling Clinic'); opened = []
+        pages = {'https://sterlingclinic.in/':dict(url='https://sterlingclinic.in/',title='Sterling',text='Made by hello@webagency.in',links=['/contact-us','https://facebook.com/contact']),'https://sterlingclinic.in/contact-us':dict(url='https://sterlingclinic.in/contact-us',title='',text='careers@sterlingclinic.in infoahd@sterlingclinic.in info@sterlingclinic.in',links=[])}
+        with patch.object(mails,'open_sites',lambda urls,c: opened.extend(urls) or {u:pages[u] for u in urls}): d = self.say('Find 3 cardiologists in Vadodara')
+        self.assertEqual({x['name']:['info@sterlingclinic.in'] for x in p},self.mails(d)); self.assertEqual(list(pages),opened); self.assertEqual([1],[len(q) for q in self.asked])   # one hospital, one question
+        x = self.leads(d)[0]; self.assertTrue(any(c['type']=='phone' for c in x['contacts'])); full = api.handle('lead',dict(session=self.session,id=x['id']),None,None); self.assertEqual(['https://sterlingclinic.in/contact-us'],[c['source'] for c in full['contact_list'] if c['type']=='email']); self.assertFalse(any(c['doubt'] for c in full['contact_list'] if c['type']=='email'))
+        jobs._open.clear(); api.handle('restore',dict(session=self.session,saved=d['saved']),None,None); kept = next(q for q in jobs.get(self.session).people if q['name']==p[0]['name']); self.assertEqual(['info@sterlingclinic.in'],[c['value'] for c in kept['contacts'] if c['type']=='email'])
+    def test_a_clinic_with_the_same_name_elsewhere_is_not_used(self): self.go({'https://sterlingclinic.in/':'Sterling Clinic, Surat info@sterlingclinic.in'},clinic='Sterling Clinic'); self.assertFalse(any(self.mails(self.say('Find 3 cardiologists in Vadodara')).values()))
+    def test_a_directory_email_is_not_the_clinic(self): self.go({'https://www.justdial.com/x':'Sterling Clinic, Vadodara support@justdial.com info@gmail.com'},clinic='Sterling Clinic'); self.assertFalse(any(self.mails(self.say('Find 3 cardiologists in Vadodara')).values()))
+    def test_at_most_two_small_searches(self): self.go({},24); self.say('Find 20 cardiologists in Vadodara'); self.assertEqual([5,5],[len(q) for q in self.asked])
+    def test_leads_with_an_email_cost_nothing_more(self): self.say('Find 5 cardiologists in Vadodara'); self.assertFalse([b for b in self.service.bodies if 'official website' in str(b.get('query'))])
+    def test_a_problem_here_never_loses_the_list(self):
+        self.go({},3)
+        with patch.object(mails,'find',side_effect=RuntimeError): self.assertEqual(3,len(self.leads(self.say('Find 3 cardiologists in Vadodara'))))
+    def test_which_address_fits(self):
+        p = lambda name='Dr Asha Desai',fac='Zydus Hospital': dict(kind='doctor',name=name,places=[dict(name=fac,city='Vadodara',type='Multi-Specialty Hospital')])
+        for v,want in (('infovad@zydushospitals.com',1),('info@zydushospitals.com',2),('infoahd@zydushospitals.com',None),('careers@zydushospitals.com',None),('ravi.kumar@zydushospitals.com',None),('asha.desai@zydushospitals.com',0),('drashadesai@gmail.com',0),('someone@gmail.com',None),('info@webagency.in',None)): self.assertEqual(want,mails.rank(v,p(),'zydushospitals.com'),v)
+        self.assertEqual(2,mails.rank('psh@paruluniversity.ac.in',p(fac='Parul Sevashram Hospital'),'parulsevashramhospital.com'))
+        for u,fac,want in (('https://www.zydushospitals.com/x','Zydus Hospital',True),('https://www.practo.com/zydus','Zydus Hospital',False),('https://drashadesai.in/','',True),('https://citycare.in/','Life Care Hospital',False)): self.assertEqual(want,mails.own(u,p(fac=fac)),u)
 
 class Searching(Base):
     def test_one_message_starts_the_search_and_meets_every_condition(self):

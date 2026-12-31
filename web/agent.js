@@ -151,7 +151,7 @@ function table(box,rows,session,name,from=1){
  cell('#',String(from+i)).className='a-num';
  const n=cell('Lead'),b=el(n,'button',x.name,'a-name');b.type='button';el(n,'small',[...x.specialties,...x.roles,x.experience?x.experience+' years':''].filter(Boolean).join(' · ')||'Specialty not known');
  const f=cell('Facility',x.facility||'Not known');el(f,'small',[x.type,area(x),far(x)].filter(Boolean).join(' · '));
- const c=phone(x),m=mail(x),k=cell('Contact');el(k,'span',c?c.show:m?m.show:'Not found',c?'a-line1':'');if(c||m)el(k,'small',(c||m).label);if(x.source)link(k,{url:x.source},'Source','a-src');
+ const c=phone(x),m=mail(x),k=cell('Contact');if(c){el(k,'span',c.show,'a-line1');el(k,'small',c.label)}m?el(k,'span',m.show,'a-mail'):el(k,'small',c?'Email not found':'Phone and email not found');if(m&&m.label!==c?.label)el(k,'small',m.label);if(x.source)link(k,{url:x.source},'Source','a-src');
  const g=cell('DKAI match');el(g,'span',x.product||'Not known','a-line1');if(hooks.pitch){const q=el(g,'div','','a-quick');for(const [t,mail] of [['Generate PPT',false],['Draft email',true]]){const e=el(q,'button',t);e.type='button';e.ariaLabel=t+' for '+x.name;e.onclick=()=>send(current,Pitch.words(x.name,mail),{ids:[x.id]})}}badge(cell('Priority'),x);
  const more=el(t,'tr','','a-more'),td=el(more,'td');td.colSpan=6;more.hidden=true;b.setAttribute('aria-expanded','false');
  const show=async want=>{more.hidden=!want;b.setAttribute('aria-expanded',String(want));want?open.add(key):open.delete(key);if(!want||td.children.length)return;

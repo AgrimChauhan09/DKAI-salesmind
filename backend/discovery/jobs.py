@@ -1,7 +1,7 @@
 """One search from start to finish. The work happens in memory. The finished list is packed into the chat, which can open it again later."""
 import base64, json, re, secrets, threading, time, zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from . import contacts, datasets, evidence, geo, plan, prospects, research, score, sheet, sources, spec as specs, taxonomy
+from . import contacts, datasets, evidence, geo, mails, plan, prospects, research, score, sheet, sources, spec as specs, taxonomy
 from .. import leads
 
 KEEP, MAX_OPEN, MAX_EACH, MAX_BLOCKS = 7200, 200, 10, 60
@@ -305,15 +305,26 @@ class Job:
     def work(self):
         s = self.s
         try:
-            if self.kind=='research': self.verify([p for p in s.people if p['id'] in set(self.ids or [])],self.depth['check'])
+            if self.kind=='research':
+                self.verify([p for p in s.people if p['id'] in set(self.ids or [])],self.depth['check'])
+                for i in self.ids or []:
+                    if p:=s.person(i): p.pop('mail_tried',None)
+                self.emails([p for i in self.ids or [] if (p:=s.person(i))])
             else:
                 self.datasets(); self.search()
                 room = min(research.MAX_CHECKED,self.depth['check'])
                 if room and not self.cancelled.is_set(): self.verify(self.worth(),room)
+                self.emails(s.rows())
             self.finish('partial' if self.stopped else 'done')
         except research.Stop as e: self.stopped = str(e); self.finish('partial')
         except Exception as e:
             print('Lead search failed:',type(e).__name__,flush=True); self.stopped = 'Something went wrong in this search, so I kept what was found.'; self.finish('failed')
+    def emails(self,people):
+        """An extra. When it fails, the list is still complete."""
+        if self.cancelled.is_set() or not people: return
+        self.set('join')
+        try: mails.find(self,people)
+        except Exception as e: print('Email step failed:',type(e).__name__,flush=True)
     def summary(self):
         """What the rep should know besides the numbers."""
         c, s = self.s.counts(), self.s
