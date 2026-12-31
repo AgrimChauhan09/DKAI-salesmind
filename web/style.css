@@ -46,7 +46,7 @@ nav{padding:0 10px}nav button{display:flex;align-items:center;gap:12px;width:100
 #page{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:6px;height:56px;flex:none;padding:0 14px}#title{flex:1;min-width:0;padding-left:6px;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #temp[aria-pressed=true]{background:var(--tint);color:var(--link)}
-#scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable both-edges}#feed{width:min(768px,100% - 32px);margin:0 auto;padding:12px 0 36px}
+#scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable both-edges}#feed{width:min(940px,100% - 32px);margin:0 auto;padding:12px 0 36px}
 #dock{position:relative;width:min(768px,100% - 32px);margin:0 auto;padding-bottom:max(8px,env(safe-area-inset-bottom))}
 #hero,#choices{display:none}
 .empty #scroll{display:none}.empty #dock{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:4px 4px max(8px,env(safe-area-inset-bottom))}
@@ -56,7 +56,7 @@ header{display:flex;align-items:center;gap:6px;height:56px;flex:none;padding:0 1
 #down{position:absolute;top:-48px;left:50%;margin-left:-18px;border:1px solid var(--line);border-radius:50%;background:var(--raise);box-shadow:var(--shadow);color:var(--text)}
 
 /* Message box */
-#form{display:flex;align-items:flex-end;gap:4px;flex:none;padding:7px;border:1px solid var(--line);border-radius:28px;background:var(--field);box-shadow:0 2px 12px #0a3a360d;transition:border-color .15s}#form:focus-within{border-color:var(--accent)}
+#form{display:flex;align-items:flex-end;gap:4px;flex:none;padding:7px;border:1px solid var(--accent);border-radius:28px;background:var(--field);box-shadow:0 2px 12px #0a3a360d}
 #form .icon-button{width:40px;height:40px;border-radius:50%;color:var(--text)}#q{flex:1;min-width:0;height:40px;max-height:200px;padding:7px 6px;border:0;outline:0;background:none;resize:none;line-height:26px;overflow-y:hidden}#form.tall #q{overflow-y:auto}
 #q::placeholder,input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
 #send{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent)}#send:hover{background:var(--accent-hover)}#send:disabled{background:var(--hover);color:var(--soft)}

@@ -190,7 +190,7 @@ const tests={
  },
  async 'signing up moves guest chats by itself, even with a reply on its way'(){
  const p=page({user:null});await p.settle();await p.lead({name:'Dr A'});await p.answer(0,bot('One'));await p.lead({name:'Dr B'});
- p.$('guest-signup').onclick();await p.auth({name:'Ravi',email:'r@example.org',password:'example-pass'});
+ p.$('guest-signup').onclick();await p.auth({name:'Ravi',email:'r@example.org',phone:'98765 43210',password:'example-pass'});
  assert.equal(p.$('auth').open,false);assert.equal(p.$('user-name').textContent,'Ravi');assert.equal(p.$('guest').hidden,true);
  assert.deepEqual(p.saved().map(s=>s.title).sort(),['Dr A','Dr B']);assert.equal([...p.store.keys()].filter(k=>k.startsWith('dkai.chat')).length,0);
  await p.answer(1,bot('Late'));assert.match(p.$('feed').text,/Late/);assert.equal(p.saved().find(s=>s.title==='Dr B').view[1].d.answer,'Late')
@@ -205,7 +205,7 @@ const tests={
  },
  async 'wrong password, short password and log out'(){
  const p=page({user:null});await p.settle();p.$('guest-login').onclick();await p.auth({email:'a@example.org',password:'wrong-pass'});assert.match(p.$('auth-error').textContent,/Wrong email/);assert.equal(p.$('auth').open,true);
- p.$('auth-switch').onclick();const n=p.posts.length;await p.auth({name:'Ravi',password:'short'});assert.equal(p.posts.length,n);await p.auth({password:'example-pass'});
+ p.$('auth-switch').onclick();const n=p.posts.length;await p.auth({name:'Ravi',password:'example-pass'});assert.equal(p.posts.length,n);assert.match(p.$('auth-error').textContent,/phone number/);await p.auth({phone:'98765 43210',password:'short'});assert.equal(p.posts.length,n);await p.auth({password:'example-pass'});
  p.$('settings').onclick({stopPropagation(){}});p.$('menu').children.find(b=>b.text==='Log out').onclick();await p.settle();assert.equal(p.posts.at(-1)[0],'/logout');assert.equal(p.reloads(),1)
  },
  async 'an ended login never leaks account chats to the guest'(){
@@ -215,7 +215,7 @@ const tests={
  async 'online: guest limit asks for login, sign up needs the invite code'(){
  const p=page({user:null,rules:{invite:true,guest_messages:3}});await p.settle();assert.match(p.$('guest-text').textContent,/3 messages/);
  await p.say('Hello');p.calls[0].reply({error:'You have used the free guest messages.',login:true},false);await p.settle();assert.equal(p.$('auth').open,true);assert.match(p.$('auth-error').textContent,/free guest/);
- p.$('auth-switch').onclick();assert.equal(p.$('auth-code-row').hidden,false);const n=p.posts.length;await p.auth({name:'Ravi',email:'r@example.org',password:'example-pass'});assert.equal(p.posts.length,n);
+ p.$('auth-switch').onclick();assert.equal(p.$('auth-code-row').hidden,false);const n=p.posts.length;await p.auth({name:'Ravi',email:'r@example.org',phone:'98765 43210',password:'example-pass'});assert.equal(p.posts.length,n);
  await p.auth({code:'team-code'});assert.equal(p.posts.find(x=>x[0]==='/signup')[1].code,'team-code');assert.equal(p.$('auth').open,false);
  p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();assert.equal(p.calls[1].body.user,1)
  },

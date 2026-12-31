@@ -15,7 +15,7 @@ function sure(title,text,label){
 }
 $('sure-yes').onclick=()=>$('sure').close('yes');
 $('sure').onclose=()=>answerAsk($('sure').returnValue==='yes');
-for(const [button,dialog] of [['details-close','details'],['details-x','details'],['sure-no','sure'],['auth-close','auth']])$(button).onclick=()=>$(dialog).close();
+for(const [button,dialog] of [['details-close','details'],['details-x','details'],['sure-no','sure'],['auth-close','auth'],['mine-close','mine']])$(button).onclick=()=>$(dialog).close();
 function notReady(){toast('The app is not connected yet. Add the API key and restart it.')}
 async function save(s){if(!await Store.save(s))toast('This chat could not be saved. The app may be closed, or this browser’s storage may be full.')}
 // The same rule as the server: phone numbers and emails are taken out before a message is shown, saved or sent.
@@ -92,6 +92,7 @@ $('search').onclick=()=>{
 $('find').oninput=()=>{find=$('find').value;drawList()};
 $('settings').onclick=$('guest-settings').onclick=e=>{e.stopPropagation();menu($(Api.user?'settings':'guest-settings'),[
  [Theme.dark()?'sun':'moon',Theme.dark()?'Light theme':'Dark theme',()=>Theme.toggle()],
+ ...(Api.user?[['doctor','My details',()=>openMine()]]:[]),
  ['trash','Delete all chats',clearAll,'danger'],
  ...(Api.user?[['logout','Log out',logout]]:[])])};
 async function logout(){
@@ -114,13 +115,15 @@ async function leave(){
  if(!await sure('Leave this temporary chat?','It is not saved, so you will lose it.','Leave'))return false;
  stop(current);return true
 }
+// agent.js fills these in. Without it the page is the normal chat.
+const hooks={top(){},reply(){},waiting:null,send:null,open(){},stop:null,asking:()=>({}),has:()=>({}),pitch:null,offer:null};
 function setCurrent(s){
  drafts.set(current.id,$('q').value);
  current=s;unread.delete(s.id);$('q').value=drafts.get(s.id)||'';
  if(narrow.matches)sidebar(false);
  draw();fit()
 }
-async function openChat(s){if(s.id!==current.id&&await leave()){setCurrent(s);toEnd()}}
+async function openChat(s){if(s.id!==current.id&&await leave()){setCurrent(s);toEnd();hooks.open(s)}}
 async function newChat(temp=false){
  if(!Store.get(current.id)&&!current.view.length&&!current.lead&&current.temp===temp){if(narrow.matches)sidebar(false);draw();$('q').focus();return true}
  if(!await leave())return false;
@@ -142,6 +145,7 @@ function drawTop(){
  const l=current.lead;$('current').hidden=!l;
  if(l)$('who').textContent=[l.name,l.category,l.facility,l.experience&&(/^[\d.+ -]+$/.test(l.experience)?l.experience+' yrs':l.experience),l.city,l.status].filter(Boolean).join(' · ');
  const busy=pending.has(current.id);
+ hooks.top(empty);
  $('send').replaceChildren();icon($('send'),busy?'stop':'up');$('send').ariaLabel=busy?'Stop waiting':'Send message';$('send').classList.toggle('busy',busy);ready4send()
 }
 function ready4send(){$('send').disabled=!pending.has(current.id)&&!$('q').value.trim()}
@@ -158,7 +162,7 @@ function draw(){
  drawTop();drawList();nearEnd()
 }
 function drawReply(feed,d,last){
- const el=node(feed,'article','','bot');reply(el,d);
+ const el=node(feed,'article','','bot');reply(el,d);if(d.agent)hooks.reply(el,d);if(d.pitch&&hooks.pitch)hooks.pitch(el,d,current.view.findLast(m=>m.d?.pitch)?.d===d);
  const bar=node(el,'div','','actions');
  if(!d.refused){
  const copy=node(bar,'button','','icon-button');icon(copy,'copy');copy.ariaLabel=copy.title='Copy reply';
@@ -166,11 +170,14 @@ function drawReply(feed,d,last){
  }
  if(!last)return;
  const next=node(el,'div','','next');
- if(d.new_lead)node(next,'button','Start new chat for '+d.new_lead.name).onclick=async()=>{if(await newChat()){current.lead=d.new_lead;ask(current,'Research '+d.new_lead.name+' and show how DKAI matches.','research')}};
+ if(d.agent_mode&&hooks.send)node(next,'button','Search with Agent Mode').onclick=()=>hooks.send(current,d.agent_mode);
+ else if(d.new_lead)node(next,'button','Start new chat for '+d.new_lead.name).onclick=async()=>{if(await newChat()){current.lead=d.new_lead;ask(current,'Research '+d.new_lead.name+' and show how DKAI matches.','research')}};
  else if(d.new_doctor)node(next,'button','Start new chat for '+d.new_doctor).onclick=async()=>{if(await newChat())openLead({name:d.new_doctor})};
- else(d.suggestions||[]).forEach(t=>node(next,'button',t).onclick=()=>ask(current,t))
+ else(d.suggestions||[]).forEach(t=>node(next,'button',t).onclick=()=>d.agent&&hooks.send?hooks.send(current,t):ask(current,t));
+ if(hooks.offer&&current.lead&&!d.pitch&&!d.agent&&!d.refused&&!d.partial)hooks.offer(next,current)
 }
 function drawWaiting(feed){
+ if(pending.get(current.id).agent)return hooks.waiting(feed,pending.get(current.id));
  const job=pending.get(current.id),live=node(feed,'article','','bot'),text=node(live,'div','','body');live.hidden=true;
  const el=node(feed,'article','','bot waiting');el.setAttribute('role','status');
  const dots=node(el,'span','','dots');for(let i=0;i<3;i++)node(dots,'i');
@@ -188,7 +195,7 @@ function drawWaiting(feed){
 function drawRetry(feed,m){
  const el=node(feed,'article','','bot');node(el,'div',m.error||'This question has no saved reply.','note');
  const next=node(el,'div','','next'),b=node(next,'button');icon(b,'retry');node(b,'span','Try again');
- b.onclick=()=>{if(!ready)return notReady();current.view.pop();ask(current,m.text,m.action)}
+ b.onclick=()=>{if(!ready)return notReady();current.view.pop();m.action==='agent'&&hooks.send?hooks.send(current,m.text):ask(current,m.text,m.action,m.doctor?{doctor:m.doctor}:{})}
 }
 setInterval(()=>pending.get(current.id)?.tick?.(),1000);
 const behind=()=>$('scroll').scrollHeight-$('scroll').scrollTop-$('scroll').clientHeight;
@@ -198,12 +205,12 @@ $('scroll').onscroll=nearEnd;$('down').onclick=()=>$('scroll').scrollTo({top:$('
 
 // ---------- asking ----------
 function stop(s){const job=pending.get(s.id);if(!job)return;pending.delete(s.id);job.control.abort()}
-async function ask(s,text,action='chat'){
+async function ask(s,text,action='chat',extra={}){
  if(pending.has(s.id))return;
  if(!ready)return notReady();
  // Everything sent comes from this chat's own record.
- const message={role:'user',text,action},job={control:new AbortController(),began:Date.now(),action,text:'',step:''};
- const body={messages:[...Store.turns(s),{role:'user',content:text}],lead:s.lead,previous:s.evidence,sources:s.known,memory:s.memory,action,stream:true};
+ const message={role:'user',text,action,...extra},job={control:new AbortController(),began:Date.now(),action,text:'',step:''};
+ const body={messages:[...Store.turns(s),{role:'user',content:text}],lead:s.lead,previous:s.evidence,sources:s.known,memory:s.memory,profile:s.profile,action,stream:true,...hooks.asking(s),...extra};
  s.view.push(message);s.updated=Date.now();autoTitle(s,text);pending.set(s.id,job);save(s);
  if(s===current){draw();toEnd()}else drawList();
  try{
@@ -244,6 +251,7 @@ async function ask(s,text,action='chat'){
  else{unread.add(s.id);drawList()}
 }
 function halt(){
+ if(pending.get(current.id)?.run)return hooks.stop(current);
  const m=current.view.at(-1),text=pending.get(current.id)?.text.trim();stop(current);
  // Keep what was already written.
  if(text)current.view.push({role:'bot',d:{answer:text,partial:true,sources:[],suggestions:[]}});
@@ -255,7 +263,7 @@ $('form').onsubmit=e=>{
  const t=mask($('q').value.trim());if(!t)return;
  if(!ready)return notReady();
  if(/pplx-[\w-]{10,}/i.test(t))return toast('Remove the API key from your message. Keep it in the .env file.');
- $('q').value='';drafts.delete(current.id);fit();return ask(current,t)
+ $('q').value='';drafts.delete(current.id);fit();return current.agent?.on&&hooks.send?hooks.send(current,t):ask(current,t)
 };
 function fit(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,200)+'px';$('form').classList.toggle('tall',q.scrollHeight>52);ready4send()}
 $('q').oninput=fit;
@@ -333,7 +341,7 @@ let joining=false,invite=false;
 function authMode(join){
  joining=join;$('auth-title').textContent=join?'Create your account':'Welcome back';
  $('auth-text').textContent=join?'The chats you have now will move into your account.':'Your chats on this browser will move into your account.';
- $('auth-name-row').hidden=!join;$('auth-code-row').hidden=!join||!invite;$('auth-send').textContent=join?'Sign up':'Log in';
+ $('auth-name-row').hidden=$('auth-phone-row').hidden=!join;$('auth-code-row').hidden=!join||!invite;$('auth-send').textContent=join?'Sign up':'Log in';
  $('auth-password').setAttribute('autocomplete',join?'new-password':'current-password');$('auth-hint').hidden=!join;
  $('auth-other').textContent=join?'Already have an account?':'New here?';$('auth-switch').textContent=join?'Log in':'Sign up';$('auth-error').hidden=true
 }
@@ -344,14 +352,15 @@ $('auth-switch').onclick=()=>{authMode(!joining);$(joining?'auth-name':'auth-ema
 $('auth-show').onclick=()=>{const show=$('auth-password').type==='password';$('auth-password').type=show?'text':'password';$('auth-show').textContent=show?'Hide':'Show';$('auth-show').setAttribute('aria-pressed',String(show))};
 $('auth-form').onsubmit=async e=>{
  e.preventDefault();if($('auth-send').disabled)return;
- const name=$('auth-name').value.trim(),email=$('auth-email').value.trim(),password=$('auth-password').value;
+ const name=$('auth-name').value.trim(),email=$('auth-email').value.trim(),phone=$('auth-phone').value.trim(),password=$('auth-password').value;
  if(joining&&!name)return authError('Enter your name.');
  if(!email||!password)return authError('Enter your email and password.');
+ if(joining&&phone.replace(/\D/g,'').length<8)return authError('Enter your phone number.');
  if(joining&&password.length<8)return authError('Use a password with at least 8 characters.');
  if(joining&&invite&&!$('auth-code').value.trim())return authError('Enter your invite code.');
  $('auth-send').disabled=true;$('auth-error').hidden=true;
  try{
- const d=await Api.post(joining?'/signup':'/login',joining?{name,email,password,code:$('auth-code').value.trim()}:{email,password});
+ const d=await Api.post(joining?'/signup':'/login',joining?{name,email,phone,password,code:$('auth-code').value.trim()}:{email,password});
  await enter(d.user);$('auth-password').value='';$('auth').close();$('q').focus();Store.tabs.postMessage({reload:true})
  }catch(err){authError(err instanceof TypeError?'Could not reach the app. Check your internet and try again.':err.message)}
  $('auth-send').disabled=false
@@ -373,14 +382,27 @@ async function enter(user){
  const {moved,left}=await Store.join(user);
  drawAccount();drawTop();drawList();
  if(left)toast('Some chats could not be moved yet. They are safe in this browser and will be tried again next time.');
- else if(moved)toast(moved===1?'Your chat is now in your account.':'Your '+moved+' chats are now in your account.')
+ else if(moved)toast(moved===1?'Your chat is now in your account.':'Your '+moved+' chats are now in your account.');
+ // Accounts made before the phone number was needed are asked for it once in each browser session.
+ if(user.phone==='')setTimeout(()=>{try{if(sessionStorage.getItem('dkai.asked'))return;sessionStorage.setItem('dkai.asked','1')}catch{}openMine()})
 }
+// Name and phone number of the account, shown at the end of a presentation.
+function openMine(){
+ const u=Api.user;if(!u)return;$('mine-name').value=u.name;$('mine-phone').value=u.phone||'';$('mine-email').value=u.email;$('mine-error').hidden=true;$('mine-save').disabled=false;
+ $('mine-close').textContent=u.phone?'Cancel':'Later';if(!$('mine').open)$('mine').showModal();$(u.phone?'mine-name':'mine-phone').focus()
+}
+$('mine-form').onsubmit=async e=>{
+ e.preventDefault();if($('mine-save').disabled)return;$('mine-save').disabled=true;$('mine-error').hidden=true;
+ try{Api.user=(await Api.post('/profile',{name:$('mine-name').value,phone:$('mine-phone').value})).user;$('mine').close();drawAccount();draw();toast('Your details are saved.')}
+ catch(err){$('mine-error').textContent=err instanceof TypeError?'Could not reach the app. Check your internet and try again.':err.message;$('mine-error').hidden=false}
+ $('mine-save').disabled=false
+};
 
 sidebar(!narrow.matches);authMode(false);Store.loadLocal();
 (async()=>{
  try{
  const d=await (await fetch('/me')).json();
- ready=d.configured;invite=!!d.invite;
+ ready=d.configured;invite=!!d.invite;Api.mail=!!d.mail;
  if(d.guest_messages!=null)$('guest-text').textContent='Guests can send '+d.guest_messages+' messages a day. Log in to continue without this limit. The chats you have now will move with you.';
  $('state').textContent=ready?'Connected':'API key needed';$('state-dot').classList.toggle('off',!ready);
  if(d.user)await enter(d.user);

@@ -1,0 +1,3 @@
+# Only for importing government datasets (GOV_DATASETS=1). It reads tables from PDF files.
+-r requirements.txt
+pdfplumber>=0.11

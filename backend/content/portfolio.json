@@ -1,0 +1,951 @@
+{
+ "_about": "The words of the presentation that are the same for every doctor, and a first draft for the parts that are adapted. Each \"proof\" is a sentence on dkaitech.com. The app reads the site once a day and drops a line when its proof is gone. Products themselves are in catalog.json.",
+ "pages": [
+  "product/health-platform",
+  "features/care-journey",
+  "portfolio",
+  "about",
+  "features/knowledge-graph",
+  "research",
+  "clinic/login",
+  "frontdesk/login",
+  "patient/login",
+  "product/ms-ai-module",
+  "contact"
+ ],
+ "contact": {
+  "phone": "+1 812 827 7077",
+  "email": "consult@dkaitech.com",
+  "web": "dkaitech.com",
+  "address": "Doon Business Park, Dehradun, India"
+ },
+ "fields": {
+  "Interventional Cardiologist": "cardiology",
+  "Clinical Cardiologist": "cardiology",
+  "Cardiothoracic Surgeon": "heart surgery",
+  "Cardiologist": "cardiology",
+  "Cosmetic Dermatologist": "skin care",
+  "Dermatologist": "dermatology",
+  "Orthopedic Surgeon": "orthopaedic",
+  "Neurosurgeon": "neurosurgery",
+  "Neurologist": "neurology",
+  "Diabetologist": "diabetes",
+  "Endocrinologist": "endocrinology",
+  "Internal Medicine Specialist": "internal medicine",
+  "Family Physician": "family medicine",
+  "General Physician": "general",
+  "Radiologist": "radiology",
+  "Obstetrician": "maternity",
+  "Infertility Specialist": "fertility",
+  "Gynecologist": "gynaecology",
+  "Neonatologist": "newborn care",
+  "Pediatric Dentist": "children’s dental",
+  "Pediatrician": "children’s",
+  "Gastroenterologist": "gastroenterology",
+  "Dentist": "dental",
+  "Critical Care Specialist": "critical care",
+  "Pathologist": "pathology",
+  "Oncologist": "cancer care",
+  "Ophthalmologist": "eye care",
+  "Nephrologist": "kidney care",
+  "Urologist": "urology",
+  "ENT Specialist": "ENT",
+  "Laparoscopic Surgeon": "surgical",
+  "Plastic Surgeon": "plastic surgery",
+  "General Surgeon": "surgical",
+  "Pulmonologist": "chest care",
+  "Psychiatrist": "mental health",
+  "Rheumatologist": "rheumatology",
+  "Physiotherapist": "physiotherapy",
+  "Anesthesiologist": "anaesthesia",
+  "Ayurvedic Doctor": "Ayurveda",
+  "Homeopathic Doctor": "homeopathy",
+  "Unani Doctor": "Unani"
+ },
+ "flow": [
+  {
+   "name": "You ask",
+   "text": "Type a question or add a report, in normal words.",
+   "icon": "chat"
+  },
+  {
+   "name": "DKAI searches",
+   "text": "It looks through medical guidelines and papers.",
+   "icon": "search"
+  },
+  {
+   "name": "You read",
+   "text": "You see a short answer with its sources.",
+   "icon": "book"
+  },
+  {
+   "name": "You decide",
+   "text": "You accept it, change it or ignore it.",
+   "icon": "check"
+  }
+ ],
+ "draft": {
+  "cover": {
+   "title": "How DKAI can support your {field} practice",
+   "subtitle": "AI help, easier notes and clinic tools in one place, explained in simple words."
+  },
+  "support": {
+   "title": "Three ways DKAI can help your practice",
+   "lead": "DKAI takes over small, repeated jobs, so you can give more attention to the patient.",
+   "items": [
+    {
+     "name": "Find answers faster",
+     "text": "Ask a clinical question in normal words and read the answer with its sources."
+    },
+    {
+     "name": "Write less after clinic",
+     "text": "The recorder turns the conversation into a draft note for you to correct."
+    },
+    {
+     "name": "Keep the clinic in order",
+     "text": "Appointments, records, billing and follow-up stay in one system."
+    }
+   ]
+  },
+  "challenges": {
+   "title": "What makes a normal clinic day harder",
+   "lead": "Many doctors deal with the same four things every day.",
+   "items": [
+    {
+     "name": "Notes after hours",
+     "text": "Records are often finished after the last patient has left."
+    },
+    {
+     "name": "Too many places to search",
+     "text": "Guidelines, papers and medicine details are on different websites."
+    },
+    {
+     "name": "Scattered patient history",
+     "text": "Old reports and prescriptions arrive as paper, photos and messages."
+    },
+    {
+     "name": "Missed follow-ups",
+     "text": "Without a reminder, some patients do not come back in time."
+    }
+   ]
+  },
+  "recorder": {
+   "what": "Listens to the visit and prepares a structured draft note for you to correct.",
+   "problem": "Writing notes after each visit takes time away from patients."
+  },
+  "answers": {
+   "what": "Answers a clinical question in short form and shows the guidelines and papers behind it.",
+   "problem": "Searching several websites between two patients is slow."
+  },
+  "solutions": {
+   "title": "AI tools for your {field} practice",
+   "lead": "Start with the first tool. The others help with every patient."
+  },
+  "how": {
+   "title": "How it works, in four simple steps",
+   "lead": "You do not need any technical knowledge. It works like a chat."
+  },
+  "case": {
+   "title": "An example: from reports to a clear plan"
+  },
+  "day": {
+   "title": "A day with DKAI",
+   "lead": "The tools stay in the background and help at the right moment.",
+   "before": [
+    "The day’s appointments and patient records are in one place.",
+    "Earlier visits and shared reports are ready to read.",
+    "The front desk checks the patient in, and you see it."
+   ],
+   "during": [
+    "The recorder listens while you talk with the patient.",
+    "You ask a clinical question and read the sources.",
+    "You can see a patient by video when travel is hard."
+   ],
+   "after": [
+    "You read the draft note, correct it and approve it.",
+    "The patient opens the prescription on the phone.",
+    "The next visit is planned, and the clinic can send a recall."
+   ]
+  },
+  "benefits": {
+   "title": "Where you can save time",
+   "lead": "Small jobs add up over a full clinic day.",
+   "rows": [
+    {
+     "task": "Visit notes",
+     "today": "Written from memory after the visit",
+     "dkai": "Drafted from the conversation, ready to correct"
+    },
+    {
+     "task": "Clinical questions",
+     "today": "Several websites and papers",
+     "dkai": "One question, with sources beside the answer"
+    },
+    {
+     "task": "Patient history",
+     "today": "Paper files, photos and messages",
+     "dkai": "Visits, reports and prescriptions in one record"
+    },
+    {
+     "task": "Front desk",
+     "today": "Separate registers for queue and bills",
+     "dkai": "One live queue with booking and billing"
+    }
+   ],
+   "gains": [
+    {
+     "name": "More attention for patients",
+     "text": "Less typing during the visit means more eye contact."
+    },
+    {
+     "name": "Fewer missed follow-ups",
+     "text": "Reminders and recalls go out from the same system."
+    },
+    {
+     "name": "A clear view of the day",
+     "text": "Queue, billing and staff are on one screen."
+    }
+   ]
+  },
+  "demo": {
+   "title": "See DKAI with a case you know well",
+   "text": "Give us 20 minutes. We will show you the tools with sample cases, and you can ask anything. After that, you decide if a small trial makes sense.",
+   "agenda": [
+    "The AI tool that fits your field",
+    "A visit note made from a conversation",
+    "Front desk, billing and follow-up"
+   ]
+  },
+  "desk": {
+   "what": "Keeps bookings, bills and follow-up reminders in one system for the whole clinic.",
+   "problem": "Separate registers at the front desk mean the same details are written twice."
+  }
+ },
+ "backing": {
+  "notes": {
+   "page": "product/health-platform",
+   "proof": "Conversations and clinical information become structured documentation, SOAP notes, reports and shared records"
+  },
+  "records": {
+   "page": "features/care-journey",
+   "proof": "open charts, SOAP cases and shared documents"
+  },
+  "desk": {
+   "page": "frontdesk/login",
+   "proof": "A shared, real-time queue for every receptionist on shift"
+  },
+  "recall": {
+   "page": "frontdesk/login",
+   "proof": "Recalls and review requests"
+  },
+  "video": {
+   "page": "features/care-journey",
+   "proof": "book in-clinic or video slots"
+  },
+  "owner": {
+   "page": "clinic/login",
+   "proof": "See today's queue, revenue and staff on one screen"
+  },
+  "rx": {
+   "page": "patient/login",
+   "proof": "Get your prescription on your phone"
+  }
+ },
+ "deck": {
+  "about": {
+   "title": "Meet DKAI Technologies",
+   "lead": "DKAI builds software and AI tools that help doctors find answers, write notes and run their clinic from one place. The main product is called DKAI Health.",
+   "facts": [
+    {
+     "name": "2022",
+     "text": "Founded",
+     "icon": "calendar",
+     "page": "about",
+     "proof": "2022 Founded"
+    },
+    {
+     "name": "India and USA",
+     "text": "Dehradun and Glenview, Illinois",
+     "icon": "people",
+     "page": "about",
+     "proof": "DKAI Technologies, Doon Business Park, Dehradun"
+    },
+    {
+     "name": "Web and phone",
+     "text": "Browser, iPhone and Android",
+     "icon": "phone",
+     "page": "product/health-platform",
+     "proof": "Now on iOS & Android"
+    }
+   ],
+   "items": [
+    {
+     "name": "Answers with sources",
+     "text": "Ask a clinical question and see where the answer comes from.",
+     "icon": "book",
+     "page": "about",
+     "proof": "with multi-source citations"
+    },
+    {
+     "name": "Specialist AI",
+     "text": "AI tools for single fields, such as the heart, diabetes or the brain.",
+     "icon": "network",
+     "page": "portfolio",
+     "proof": "Disease SLMs, ultrasound / ortho VLMs, MS AI, recorder and medicine intelligence"
+    },
+    {
+     "name": "Patient care tools",
+     "text": "Appointments, video visits, notes and prescriptions.",
+     "icon": "calendar",
+     "page": "about",
+     "proof": "Appointments, LiveKit video, messaging, prescriptions, SOAP notes and patient charts in one workflow"
+    },
+    {
+     "name": "Clinic management",
+     "text": "Front desk, billing, staff and branches.",
+     "icon": "chart",
+     "page": "clinic/login",
+     "proof": "Run branches, doctors, front desk teams and coverage from one control room"
+    }
+   ]
+  },
+  "platform": {
+   "title": "DKAI Health: one place for the whole visit",
+   "lead": "Each part works with the others, so the same details do not have to be entered again and again.",
+   "items": [
+    {
+     "name": "Appointments and video visits",
+     "text": "Patients book a clinic or video slot. You see the day at a glance.",
+     "icon": "calendar",
+     "page": "features/care-journey",
+     "proof": "book in-clinic or video slots"
+    },
+    {
+     "name": "Patient records",
+     "text": "Earlier visits, reports and documents stay together.",
+     "icon": "note",
+     "page": "features/care-journey",
+     "proof": "open charts, SOAP cases and shared documents"
+    },
+    {
+     "name": "Notes and prescriptions",
+     "text": "Visit notes start as drafts. Prescriptions reach the patient’s phone.",
+     "icon": "mic",
+     "page": "patient/login",
+     "proof": "Get your prescription on your phone"
+    },
+    {
+     "name": "Messages and reminders",
+     "text": "Patients get reminders and can write to the clinic.",
+     "icon": "chat",
+     "page": "patient/login",
+     "proof": "Appointment reminders"
+    },
+    {
+     "name": "Reports under control",
+     "text": "Patients choose which doctor sees a report, and for how long.",
+     "icon": "shield",
+     "page": "patient/login",
+     "proof": "Decide which doctor sees your reports, and for how long"
+    }
+   ]
+  },
+  "features": {
+   "title": "AI features that save steps in daily work",
+   "lead": "Each feature does one simple job. You check the result before you use it.",
+   "spot": {
+    "name": "Conversation Recorder",
+    "text": "Tap once and talk with your patient as usual. The conversation becomes a structured draft note. You read it, correct it and save it.",
+    "icon": "mic",
+    "page": "product/health-platform",
+    "proof": "Conversations and clinical information become structured documentation, SOAP notes, reports and shared records"
+   },
+   "items": [
+    {
+     "name": "Clinical answers with sources",
+     "text": "Type a question. Read a short answer and open the papers behind it.",
+     "icon": "book",
+     "page": "features/care-journey",
+     "proof": "citations from medical corpora and guidelines"
+    },
+    {
+     "name": "Medicine information",
+     "text": "Look up a medicine without leaving the workspace.",
+     "icon": "pill",
+     "page": "features/care-journey",
+     "proof": "Use DIA chat, medicine AI, specialist SLMs"
+    },
+    {
+     "name": "Medical knowledge map",
+     "text": "See how symptoms, diseases, medicines and treatments are linked.",
+     "icon": "network",
+     "page": "features/knowledge-graph",
+     "proof": "symptoms, diseases, drugs, treatments"
+    },
+    {
+     "name": "Clinic assistant",
+     "text": "It suggests the next action. Nothing is saved until a person confirms.",
+     "icon": "check",
+     "page": "clinic/login",
+     "proof": "Workspace-aware help suggests; a person confirms every write"
+    }
+   ]
+  },
+  "models": {
+   "title": "Other specialty AI from DKAI",
+   "lead": "Useful for colleagues in your clinic, or for patients with more than one condition."
+  },
+  "imaging": {
+   "title": "AI for medical images",
+   "lead": "These tools help you look at an image and prepare your report. You make the final reading."
+  },
+  "clinic": {
+   "title": "Tools to run the clinic or hospital",
+   "lead": "The doctor, the front desk and the owner work with the same appointment book.",
+   "flow": [
+    {
+     "name": "Book",
+     "text": "",
+     "icon": "calendar",
+     "page": "frontdesk/login",
+     "proof": "Book any doctor"
+    },
+    {
+     "name": "Check in",
+     "text": "",
+     "icon": "check",
+     "page": "frontdesk/login",
+     "proof": "Check-in and visit details"
+    },
+    {
+     "name": "Consult",
+     "text": "",
+     "icon": "chat",
+     "page": "frontdesk/login",
+     "proof": "hand the visit to the right clinician"
+    },
+    {
+     "name": "Pay",
+     "text": "",
+     "icon": "card",
+     "page": "frontdesk/login",
+     "proof": "Payment links and refunds"
+    },
+    {
+     "name": "Follow up",
+     "text": "",
+     "icon": "clock",
+     "page": "frontdesk/login",
+     "proof": "Recalls and review requests"
+    }
+   ],
+   "items": [
+    {
+     "name": "Front desk",
+     "text": "One live queue for bookings, walk-ins and tokens.",
+     "icon": "people",
+     "page": "frontdesk/login",
+     "proof": "Walk-ins and token status"
+    },
+    {
+     "name": "Billing",
+     "text": "Bills, receipts and payment links, with a daily closing.",
+     "icon": "card",
+     "page": "frontdesk/login",
+     "proof": "Walk-in bills and receipts"
+    },
+    {
+     "name": "Branches and staff",
+     "text": "Timings, services and permissions for each branch.",
+     "icon": "building",
+     "page": "clinic/login",
+     "proof": "Branch-specific schedules and services"
+    },
+    {
+     "name": "ABHA check-in",
+     "text": "Patients can share their ABHA profile at the counter.",
+     "icon": "shield",
+     "page": "frontdesk/login",
+     "proof": "ABHA Scan & Share at the counter"
+    }
+   ],
+   "app": {
+    "name": "For patients",
+    "text": "Book visits, join video calls and open prescriptions on the phone.",
+    "icon": "phone",
+    "page": "patient/login",
+    "proof": "Find a doctor and book in-clinic or video"
+   }
+  },
+  "why": {
+   "title": "Why choose DKAI",
+   "lead": "Four reasons that matter in daily practice.",
+   "items": [
+    {
+     "name": "You can check every answer",
+     "text": "Clinical answers come with sources, so you can see where they come from.",
+     "icon": "book",
+     "page": "about",
+     "proof": "Clinical answers should be traceable"
+    },
+    {
+     "name": "You make the decision",
+     "text": "DKAI suggests. You review, correct and approve.",
+     "icon": "check",
+     "page": "product/health-platform",
+     "proof": "Humans stay in control"
+    },
+    {
+     "name": "One system for the clinic",
+     "text": "Doctor, front desk and owner see the same queue and visit status.",
+     "icon": "people",
+     "page": "clinic/login",
+     "proof": "Owner, front desk and doctors work from the same queue and visit status"
+    },
+    {
+     "name": "Access by role",
+     "text": "Each person sees what their work needs, and staff actions are logged.",
+     "icon": "shield",
+     "page": "clinic/login",
+     "proof": "Role-based access for the work each person does"
+    }
+   ],
+   "safety": "DKAI supports clinical decisions and does not replace them. It is not a diagnostic device and is not FDA-cleared. A qualified doctor must review every result."
+  }
+ },
+ "products": {
+  "platform": {
+   "area": "Every specialty",
+   "icon": "chat",
+   "group": "",
+   "short": "Clinical answers, notes and clinic tools in one place",
+   "what": "Answers clinical questions with sources, drafts visit notes and keeps patient records together.",
+   "problem": "Notes, searches and records sit in different places and take time after clinic hours.",
+   "page": "product/health-platform",
+   "proof": "Clinical questions connected to research, guidelines, citations and transparent source trails",
+   "ask": "My patient takes a blood thinner and needs a small procedure next week. What do the guidelines advise?",
+   "get": [
+    "A short answer you can read between two patients",
+    "The sources behind the answer, ready to open",
+    "The option to ask a follow-up question in the same chat"
+   ],
+   "situation": "A patient comes back after three months with new reports and two questions about their medicines.",
+   "steps": [
+    {
+     "name": "Look back",
+     "text": "The earlier visits, reports and prescriptions are already in one record."
+    },
+    {
+     "name": "Ask",
+     "text": "The doctor types one question and reads the answer with its sources."
+    },
+    {
+     "name": "Finish",
+     "text": "The recorder has drafted the note. The doctor corrects it and sends the prescription."
+    }
+   ],
+   "work": "The visit note starts as a draft from the recorder, so there is less to write after the patient leaves.",
+   "gain": "The patient gets clear answers in one visit, and the next visit starts with a complete record."
+  },
+  "cardio": {
+   "area": "Heart care",
+   "icon": "pulse",
+   "group": "Heart and metabolism",
+   "short": "Heart failure, heart risk and rhythm problems",
+   "what": "Helps you review heart failure medicines, heart risk scores and rhythm treatment against guidelines.",
+   "problem": "Checking every medicine and risk score by hand takes time in a busy heart clinic.",
+   "page": "model/cardiovascular",
+   "proof": "calculating risk scores (ASCVD, CHA2DS2-VASc)",
+   "ask": "My patient has heart failure and takes two heart medicines. Is anything missing from the usual treatment?",
+   "get": [
+    "Medicines from the guideline that the patient does not take yet",
+    "Risk scores worked out from the details you enter",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with heart failure comes for a review. The list of medicines is long and was changed by two hospitals.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the current medicines and the latest readings."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI compares them with the guideline and points out possible gaps."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor checks the sources, changes what is right and explains it to the patient."
+    }
+   ],
+   "work": "One question replaces a search through several guideline documents, and the visit note is drafted by the recorder.",
+   "gain": "Each review follows the same steps, which helps when a clinic has more than one doctor."
+  },
+  "diabetes": {
+   "area": "Diabetes care",
+   "icon": "drop",
+   "group": "Heart and metabolism",
+   "short": "Medicine choice, insulin steps and yearly checks",
+   "what": "Helps you compare diabetes medicines, plan insulin steps and remember yearly checks.",
+   "problem": "Every patient has a different mix of sugar levels, heart risk and kidney health to think about.",
+   "page": "model/diabetes",
+   "proof": "Neuropathy, retinopathy, and nephropathy annual screening tracking",
+   "ask": "My patient has diabetes and a past heart attack. Sugar is still high on one tablet. What are the next options?",
+   "get": [
+    "Medicine options that also consider the heart and kidneys",
+    "Points to watch, such as the risk of low sugar",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with diabetes returns with a high three-month sugar report and also has heart disease.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the report, the other conditions and the current tablets."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI lists treatment options from the guideline, with the reasons."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor picks the plan, and the follow-up date is saved with the visit."
+    }
+   ],
+   "work": "The options and sources come together on one screen, and the visit note is drafted by the recorder.",
+   "gain": "Regular checks and follow-up dates stay with the record, so patients are easier to call back."
+  },
+  "liver": {
+   "area": "Liver care",
+   "icon": "drop",
+   "group": "Heart and metabolism",
+   "short": "Fatty liver risk from routine blood reports",
+   "what": "Works out liver risk from routine blood reports and suggests which patients may need more tests.",
+   "problem": "Fatty liver is common, and it is hard to see who needs a closer look.",
+   "page": "model/masld",
+   "proof": "Input routine CMP/CBC labs",
+   "ask": "My patient has a fatty liver on ultrasound and these blood results. How high is the liver risk?",
+   "get": [
+    "A liver risk score from the blood results you enter",
+    "Which next test the guideline suggests",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with diabetes has a fatty liver on ultrasound. Nobody has checked how serious it is.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the routine blood results."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI works out the risk score and shows the next step in the guideline."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor chooses between a further test and a planned review."
+    }
+   ],
+   "work": "The score is worked out from reports the patient already has, so there is no separate calculation.",
+   "gain": "Patients who need a closer look are easier to find during a normal visit."
+  },
+  "alzheimer": {
+   "area": "Memory care",
+   "icon": "brain",
+   "group": "Brain and nerves",
+   "short": "Memory tests, dementia types and family guidance",
+   "what": "Helps you read memory test results together and prepare guidance for the family.",
+   "problem": "Memory visits are long, and families need clear advice as well as a diagnosis.",
+   "page": "model/alzheimer",
+   "proof": "Interprets MMSE and MoCA scores in clinical context",
+   "ask": "My patient has these two memory test scores and a history of small strokes. What should I consider?",
+   "get": [
+    "What the test scores may mean together",
+    "Other causes to think about before you decide",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A family brings a parent who has become forgetful over the last year. Test scores and scan reports are ready.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the memory test scores and the main findings."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI shows how the results fit together and what else to consider."
+    },
+    {
+     "name": "Explain",
+     "text": "The doctor decides, then uses the care guidance to talk with the family."
+    }
+   ],
+   "work": "Scores and findings are read together on one screen, and the long conversation becomes a draft note.",
+   "gain": "Families leave with clearer advice, and the next visit can be compared with this one."
+  },
+  "ms": {
+   "area": "Multiple sclerosis care",
+   "icon": "brain",
+   "group": "Brain and nerves",
+   "short": "MRI review and report history in one workspace",
+   "what": "Keeps MRI scans, earlier reports and questions about multiple sclerosis in one workspace.",
+   "problem": "Comparing scans and reports over many years is slow when they sit in different places.",
+   "page": "product/ms-ai-module",
+   "proof": "Bring imaging into an MS-focused workspace for structured review alongside the clinical record",
+   "ask": "This patient has a new MRI and one relapse this year. What should I compare with the last report?",
+   "get": [
+    "The new scan with its marked areas",
+    "Earlier reports for the same patient",
+    "Points to discuss before changing the treatment"
+   ],
+   "situation": "A patient with multiple sclerosis brings a new MRI. The last three reports came from different centres.",
+   "steps": [
+    {
+     "name": "Upload",
+     "text": "The doctor adds the MRI to the workspace."
+    },
+    {
+     "name": "Compare",
+     "text": "Marked areas and earlier reports are shown together."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor judges the change and plans the next step with the patient."
+    }
+   ],
+   "work": "Scans and earlier reports open in one place, so less time goes into searching for them.",
+   "gain": "Long-term patients get a clear history that every visit can build on.",
+   "image": {
+    "name": "MRI in multiple sclerosis",
+    "text": "Upload an MRI, see marked areas and compare earlier reports."
+   }
+  },
+  "brain": {
+   "area": "Brain tumour care",
+   "icon": "brain",
+   "group": "Brain and nerves",
+   "short": "Pathology and marker results for brain tumours",
+   "what": "Brings pathology and marker results for a brain tumour together and shows treatment options from guidelines.",
+   "problem": "Reports for one tumour case arrive on different days and have to be read together.",
+   "page": "model/brain-tumor",
+   "proof": "Input pathology reports and molecular panels",
+   "ask": "The pathology report and marker results of my patient are ready. Which tumour group do they point to?",
+   "get": [
+    "The tumour group that the results point to under the WHO 2021 system",
+    "Treatment options from the guideline to discuss",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient returns after a biopsy. The pathology report is ready, and the marker results came two days later.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the findings from both reports."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI shows what the results mean together, with the sources."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor checks the sources, decides the plan and explains it to the family."
+    }
+   ],
+   "work": "Both reports are read together on one screen, and the long family talk becomes a draft note.",
+   "gain": "The doctor comes to the case discussion prepared, with the sources at hand."
+  },
+  "asthma": {
+   "area": "Asthma care",
+   "icon": "lungs",
+   "group": "Lungs, joints and infections",
+   "short": "Asthma steps, flare-ups and inhaler use",
+   "what": "Helps you judge how severe asthma is, choose the next treatment step and explain inhaler use.",
+   "problem": "Patients often use the inhaler in the wrong way, and the treatment step needs regular review.",
+   "page": "model/asthma",
+   "proof": "Device-specific inhaler guidance for MDIs, DPIs, and nebulizers",
+   "ask": "My patient has symptoms three times a week and wakes up at night twice a month. Which treatment step fits?",
+   "get": [
+    "The treatment step that fits the symptoms you enter",
+    "Points about inhaler use to explain to the patient",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with asthma has more symptoms this month and is not sure how to use the new inhaler.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the symptoms, the lung test and the current medicines."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI shows which treatment step fits and why."
+    },
+    {
+     "name": "Explain",
+     "text": "The doctor decides and shows the patient how to use the inhaler."
+    }
+   ],
+   "work": "The step and the inhaler advice come from one question, and the visit note is drafted by the recorder.",
+   "gain": "Follow-up visits compare the same points each time, so progress is easier to see."
+  },
+  "arthritis": {
+   "area": "Joint and arthritis care",
+   "icon": "bone",
+   "group": "Lungs, joints and infections",
+   "short": "Joint scores, arthritis types and medicine steps",
+   "what": "Works out joint scores, compares types of arthritis and shows the next treatment steps.",
+   "problem": "Counting joints, working out scores and planning blood tests takes a large part of each visit.",
+   "page": "model/arthritis",
+   "proof": "Calculates DAS28 and CDAI scores from joint counts",
+   "ask": "My patient still has swollen joints after six months of treatment. What are the next options?",
+   "get": [
+    "The joint score from the counts you enter",
+    "Next treatment steps, and the tests to do first",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with arthritis still has pain and swelling after six months on the same medicine.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the joint counts, blood results and earlier treatment."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI works out the score and lists the next steps in the guideline."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor chooses the plan and the tests that should come first."
+    }
+   ],
+   "work": "Scores are worked out from the joint counts, so there is no separate form or calculator.",
+   "gain": "Scores from each visit can be compared, which makes long-term care easier to explain."
+  },
+  "measles": {
+   "area": "Child rash and infection care",
+   "icon": "child",
+   "group": "Lungs, joints and infections",
+   "short": "Child rashes, isolation and contact advice",
+   "what": "Helps you tell measles from other childhood rashes and plan advice for people who had contact.",
+   "problem": "A child with fever and rash needs a quick and safe plan for the whole waiting room.",
+   "page": "model/measles",
+   "proof": "differentiating measles from other viral exanthems",
+   "ask": "A child has had fever for three days and now a rash that started on the face. What should I check first?",
+   "get": [
+    "Signs that point to measles or to another rash",
+    "Steps to protect other patients and family members",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A child with fever and a new rash is in a full waiting room, and the vaccine history is not clear.",
+   "steps": [
+    {
+     "name": "Enter",
+     "text": "The doctor adds the age, the signs and the vaccine history."
+    },
+    {
+     "name": "Compare",
+     "text": "DKAI shows which signs fit measles and which do not."
+    },
+    {
+     "name": "Act",
+     "text": "The doctor decides, separates the child if needed and advises the family."
+    }
+   ],
+   "work": "The checks and contact advice are on one screen when time is short.",
+   "gain": "The clinic can follow the same clear steps every time a child comes with a rash."
+  },
+  "ultrasound": {
+   "area": "Pregnancy ultrasound",
+   "icon": "scan",
+   "group": "",
+   "short": "Growth measurements and charts for pregnancy scans",
+   "what": "Lets you upload a pregnancy scan, see growth measurements on charts and ask questions about the study.",
+   "problem": "Measurements, charts and the written report are often prepared in separate steps.",
+   "page": "research",
+   "proof": "Study upload (including DICOM), biometry, growth charts and chat-over-study for obstetric support",
+   "ask": "Here is the scan from week 28. How do the measurements compare with the growth chart?",
+   "get": [
+    "The measurements from the study",
+    "Where they sit on the growth chart",
+    "A workspace to prepare your report"
+   ],
+   "situation": "A pregnant patient comes for a growth scan, and the last scan was done four weeks ago.",
+   "steps": [
+    {
+     "name": "Upload",
+     "text": "The doctor adds the study to the workspace."
+    },
+    {
+     "name": "Compare",
+     "text": "Measurements are shown on the growth chart."
+    },
+    {
+     "name": "Report",
+     "text": "The doctor checks every value and writes the report."
+    }
+   ],
+   "work": "Measurements, chart and report are prepared in one workspace.",
+   "gain": "The patient can see growth on a simple chart, which makes the talk easier."
+  },
+  "ortho": {
+   "area": "Bone and joint images",
+   "icon": "bone",
+   "group": "",
+   "short": "Questions about bone and joint images, with sources",
+   "what": "Looks at a bone or joint image, searches the literature and gives an answer with sources.",
+   "problem": "Reading an image and searching for similar cases are usually two separate jobs.",
+   "page": "research",
+   "proof": "Image understanding, grounded literature search and cited clinical answers for orthopedic questions",
+   "ask": "This is the knee X-ray of my patient. What should I look at, and what does the literature say?",
+   "get": [
+    "Points in the image to look at again",
+    "Published papers on the same question",
+    "The sources behind the answer, ready to open"
+   ],
+   "situation": "A patient with knee pain brings an X-ray and asks whether surgery is needed.",
+   "steps": [
+    {
+     "name": "Upload",
+     "text": "The doctor adds the image and types a question."
+    },
+    {
+     "name": "Read",
+     "text": "The tool describes the image and lists related papers."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor judges the image and explains the options."
+    }
+   ],
+   "work": "The image and the related papers are read in one place.",
+   "gain": "The patient sees the reasons behind the advice."
+  },
+  "derm": {
+   "area": "Skin images",
+   "icon": "scan",
+   "group": "",
+   "short": "A structured draft report from a skin photo",
+   "what": "Prepares a structured draft report from a skin photo, including what the photo cannot show.",
+   "problem": "Describing every skin finding in writing takes time in a full clinic.",
+   "page": "research",
+   "proof": "two-pass structured dermatology reports with Fitzpatrick-aware descriptions",
+   "ask": "Here is a photo of a patch on the forearm. Please prepare a description for my notes.",
+   "get": [
+    "A description of what is visible",
+    "A first impression for you to check",
+    "A clear note on what the photo cannot show"
+   ],
+   "situation": "A patient shows a skin patch that has slowly changed over two months.",
+   "steps": [
+    {
+     "name": "Upload",
+     "text": "The doctor adds a clear photo."
+    },
+    {
+     "name": "Read",
+     "text": "The tool drafts a description and names its limits."
+    },
+    {
+     "name": "Decide",
+     "text": "The doctor examines the skin, corrects the text and plans the next step."
+    }
+   ],
+   "work": "The description starts as a draft, so there is less to write.",
+   "gain": "Descriptions follow the same order each time, which makes visits easier to compare."
+  }
+ }
+}

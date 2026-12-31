@@ -1,4 +1,4 @@
-"""Live evaluation. Costs Perplexity credits, so it runs only with --yes.
+"""Live evaluation. Costs OpenAI and Perplexity credits, so it runs only with --yes.
 
 python -m tests.eval_live                      show the plan, spend nothing
 python -m tests.eval_live --yes                check intent and safety with the small model

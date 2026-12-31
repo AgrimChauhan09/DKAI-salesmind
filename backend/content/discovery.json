@@ -1,0 +1,5 @@
+{
+ "_about": "Settings for Lead Discovery. Weights must add up to 100. They are starting guesses, not measured results. Compare them with real won and lost leads, then edit and restart.",
+ "weights": {"product": 30, "role": 20, "facility": 15, "need": 15, "contact": 10, "experience": 5, "digital": 5},
+ "high": 55, "high_coverage": 60, "medium": 35
+}

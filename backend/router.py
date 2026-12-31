@@ -76,13 +76,14 @@ lead: details of the one doctor or facility the rep is working on, only if the l
 several_leads: true only if the latest message contains sheet rows or details for two or more doctors to work on. Then lead is null.
 new_doctor: the name, only if the rep now wants to work on a different doctor or facility than the current lead. Otherwise an empty string. A colleague, competitor, hospital of the current lead, or a doctor named only for a comparison is not a new doctor. The same name with a clearly different city in a full row is a new doctor. If there is no current lead, use an empty string.
 needs_web: true only if a good answer needs a new public web search, such as new doctor facts, a competitor's current features, or a DKAI product fact not in the chat. Use false for wording, demo plans, objections, strategy, drafts, roleplay, sums and anything already in the chat.
+searches: when needs_web is true, two to five short web searches in English that would find the missing facts. Use names, specialty, place or product, in different ways. Never put phone numbers, emails, prices, visit notes or anything the rep reported in them. Otherwise an empty list.
 question: the latest message as one complete English request. Resolve words like he, it, this and that from the chat. Keep every request, name, number and limit. Add nothing.
 numbers: business numbers the rep stated in the latest message, else null. Fees and costs in rupees. minutes_saved is per visit. working_days is per month. Set extra_visits_per_day to 0 if the rep says no more patients can be seen. Never estimate."""
 NUMBER = {'type':['number','null']}
-SCHEMA = dict(type='object',additionalProperties=False,required=['intents','safety','new_doctor','needs_web','question','numbers','lead','several_leads'],properties=dict(
+SCHEMA = dict(type='object',additionalProperties=False,required=['intents','safety','new_doctor','needs_web','question','numbers','lead','several_leads','searches'],properties=dict(
     intents=dict(type='array',items=dict(type='string',enum=list(INTENTS))),safety=dict(type='string',enum=list(SAFETY)),
     lead=dict(type=['object','null'],additionalProperties=False,required=list(leads.FIELDS),properties={k:dict(type='string') for k in leads.FIELDS}),
-    several_leads=dict(type='boolean'),new_doctor=dict(type='string'),needs_web=dict(type='boolean'),question=dict(type='string'),
+    several_leads=dict(type='boolean'),searches=dict(type='array',items=dict(type='string')),new_doctor=dict(type='string'),needs_web=dict(type='boolean'),question=dict(type='string'),
     numbers=dict(type='object',additionalProperties=False,required=list(session.LIMITS),properties={k:NUMBER for k in session.LIMITS})))
 
 def request(model,turns,lead):
@@ -95,7 +96,7 @@ def request(model,turns,lead):
 
 def fallback(intent='general',needs_web=True):
     """Used for the form buttons, and when the router is unavailable. The main prompt still applies its own rules."""
-    return dict(intents=[intent],safety='ok',new_doctor='',needs_web=needs_web,question='',numbers={},lead=None,several=False)
+    return dict(intents=[intent],safety='ok',new_doctor='',needs_web=needs_web,question='',numbers={},lead=None,several=False,searches=[])
 
 def lead_of(value):
     """Doctor details read from a message, or None without a name."""
@@ -116,7 +117,8 @@ def read(text):
     return dict(intents=intents,safety=data['safety'],new_doctor=word('new_doctor',120),
                 needs_web=intents!=['no_contact'] and (data.get('needs_web') is True or 'research_doctor' in intents),
                 question=word('question',1500),numbers=session.numbers(data.get('numbers')),
-                lead=lead_of(data.get('lead')),several=data.get('several_leads') is True)
+                lead=lead_of(data.get('lead')),several=data.get('several_leads') is True,
+                searches=[s.strip()[:200] for s in data.get('searches') or [] if isinstance(s,str) and s.strip()][:5] if isinstance(data.get('searches'),list) else [])
 
 def playbook(intents):
     note = 'The rep has more than one request. Answer each, most important first, without repeating.\n' if len(intents)>1 else ''
