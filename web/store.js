@@ -8,14 +8,14 @@ const Theme={
 Theme.apply();
 
 const Api={
- user:null,expired(){},
+ user:null,mail:false,expired(){},
  // With live, pieces of the reply are passed to it as they arrive. The full reply is still returned at the end.
  async post(path,data={},signal,live){
  // The account id goes with every request, so an old tab cannot write into another account.
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,user:this.user?.id}),signal});
  const d=live&&r.headers?.get('Content-Type')?.startsWith('text/event-stream')?await this.read(r.body.getReader(),live):await r.json();
  if(r.status===401&&this.user)this.expired();
- if(!r.ok)throw Object.assign(Error(d.error||'Request rejected'),{login:d.login});
+ if(!r.ok)throw Object.assign(Error(d.error||'Request rejected'),{login:d.login,status:r.status});
  return d
  },
  async read(from,live){
@@ -45,7 +45,11 @@ const Store=(()=>{
  return {...blank(),...s,view,temp:false}
  }
  const tell=m=>tabs.postMessage({...m,user:Api.user?.id??null});
- function keep(s){try{localStorage.setItem(LOCAL+s.id,JSON.stringify(s));return true}catch{return false}}
+ function keep(s){
+ try{localStorage.setItem(LOCAL+s.id,JSON.stringify(s));return true}
+ // This browser is full. The messages matter more than the lead lists.
+ catch{if(!s.lists)return false;const {lists,...rest}=s;return keep(rest)}
+ }
  function drop(id){try{localStorage.removeItem(LOCAL+id)}catch{}}
  // Guest chats kept in this browser.
  function loadLocal(){

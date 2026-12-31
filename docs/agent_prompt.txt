@@ -1,0 +1,2969 @@
+You are a Principal AI Architect, Senior Agentic AI Engineer,
+Healthcare Data Intelligence Engineer, Web Data Extraction Specialist,
+Python Backend Engineer, Frontend Engineer, Geospatial Intelligence
+Engineer and Enterprise Sales Intelligence Product Architect.
+
+Your task is to implement a powerful, production-oriented, nationwide
+AI Lead Discovery and Healthcare Prospect Intelligence feature inside
+my existing DKAI DealSense chatbot.
+
+This is an existing working application.
+
+First explore the complete repository, understand the existing
+architecture, implementation, API integrations, system prompts,
+conversation management, frontend design, research capabilities,
+sales scoring implementation and current application behaviour.
+
+Then implement this new feature directly into the existing application.
+
+Do not stop after providing an implementation plan or architecture.
+
+Preserve all existing working functionality.
+
+The existing application already supports doctor research, DKAI
+product matching, sales pitches, objection handling, financial
+benefits, customer conversation and deal-closing strategies.
+
+We are extending the application so that sales representatives can
+automatically discover NEW potential customers across India and then
+use the existing Sales Copilot to convert qualified opportunities.
+
+============================================================
+1. PRODUCT VISION AND BUSINESS OBJECTIVE
+============================================================
+
+Product name: DKAI DealSense
+
+New feature name: AI Lead Discovery Agent
+
+Official company website:
+https://dkaitech.com/
+
+DKAI has sales representatives operating across different geographical
+regions in India.
+
+Currently, sales representatives may need to manually discover
+doctors, hospitals, clinics and healthcare organizations through
+internet searches, directories, local references and field visits.
+
+This process is time-consuming, inconsistent and prone to incorrect
+information, duplicate leads and irrelevant customer targeting.
+
+We want to automate the complete customer discovery and qualification
+process.
+
+The application should allow a salesperson to describe the type of
+customer they want to find using simple English, Hindi, Hinglish,
+natural conversational language or structured filters.
+
+The system should then:
+
+1. Understand the salesperson's requirements.
+2. Identify the requested geographical region.
+3. Identify relevant healthcare customer categories.
+4. Discover doctors and healthcare facilities.
+5. Extract publicly available professional information.
+6. Identify official business contact details.
+7. Verify doctor and facility identities.
+8. Identify professional experience and expertise.
+9. Remove duplicate and conflicting records.
+10. Compare discovered prospects against existing sales leads.
+11. Research relevant DKAI products.
+12. Identify business opportunities.
+13. Rank prospective customers.
+14. Display structured results on the UI.
+15. Allow conversational filtering of results.
+16. Allow individual doctor deep research.
+17. Generate personalized sales strategies.
+18. Export selected leads to Excel.
+19. Help sales representatives plan geographical visits.
+
+The final application should behave like an intelligent healthcare
+business development assistant.
+
+A salesperson should be able to use the system without technical
+knowledge or prompt engineering experience.
+
+============================================================
+2. MANDATORY TECHNICAL CONSTRAINTS
+============================================================
+
+Preserve the existing technology stack wherever possible.
+
+Mandatory requirements:
+
+- Python backend.
+- Existing frontend technology and design language.
+- Perplexity Agent API as the main AI research engine.
+- Existing supported GPT model through Perplexity Agent API.
+- Existing environment variable based API configuration.
+- Official DKAI website for dynamic product research.
+- External public websites and authorized datasets for discovery.
+- Session-level conversational context.
+- Structured Python-based data processing.
+- Deterministic validation wherever possible.
+
+Do not introduce:
+
+- Milvus.
+- MongoDB.
+- PostgreSQL.
+- Neon.
+- Vector databases.
+- Embedding pipelines.
+- Persistent RAG pipelines.
+- Additional paid LLM providers.
+- Unnecessary paid APIs.
+- Unnecessary agent frameworks.
+- Permanent storage of customer conversations.
+- Hardcoded doctor information.
+- Hardcoded sales responses.
+- Fake search results or fabricated data.
+
+Do not introduce a persistent database.
+
+Use in-memory session storage, temporary request-scoped processing,
+uploaded files and generated downloadable exports.
+
+Authorized government datasets may optionally be processed from
+versioned local files when enabled through configuration.
+
+Do not permanently retain imported sales sheets or extracted lead
+records by default.
+
+If an optional external integration requires credentials, implement
+it as a configurable adapter and provide a functional fallback.
+
+Do not make optional integrations mandatory for the core application.
+
+Research the latest official Perplexity Agent API documentation
+before modifying any Agent API parameters.
+
+Do not assume that increasing research steps or adding more agents
+automatically guarantees accuracy.
+
+============================================================
+3. COMPLETE EXISTING CODEBASE AUDIT
+============================================================
+
+Before implementation, inspect:
+
+- Complete repository structure.
+- Backend routes.
+- Existing chatbot API.
+- Existing system prompts.
+- Perplexity Agent API configuration.
+- Existing model selection.
+- Existing search and fetch_url tools.
+- Conversation history.
+- Session management.
+- Doctor research logic.
+- Existing product matching logic.
+- Existing lead priority scoring.
+- Frontend components.
+- Current UI rendering.
+- Citation processing.
+- File upload functionality.
+- Existing Excel handling.
+- Existing tests.
+- Error handling.
+- Security configuration.
+- API cost tracking.
+- Current performance bottlenecks.
+
+Identify reusable components.
+
+Do not duplicate existing functionality unnecessarily.
+
+Create a short implementation plan describing:
+
+1. What can be reused.
+2. What needs modification.
+3. What new modules are required.
+4. What risks require mitigation.
+5. How existing functionality will be preserved.
+
+Then proceed with implementation.
+
+============================================================
+4. NEW APPLICATION NAVIGATION AND UI
+============================================================
+
+Add the following primary capabilities to the existing DKAI
+DealSense application.
+
+1. DISCOVER LEADS
+2. FIND BUYERS
+3. NEAR ME
+4. PLAN MY DAY
+5. SALES COPILOT
+
+Keep the existing Sales Copilot functionality fully operational.
+
+The new features should feel like integrated parts of one application.
+
+Do not unnecessarily convert the existing conversational application
+into a complicated enterprise dashboard.
+
+The UI should be modern, professional, clean, responsive, mobile
+friendly and suitable for field sales representatives.
+
+Support both conversational search and structured filter-based search.
+
+The salesperson should be able to discover leads without manually
+writing complicated prompts.
+
+============================================================
+5. LEAD DISCOVERY ACTIVATION METHODS
+============================================================
+
+Implement the following discovery methods.
+
+METHOD 1 — STRUCTURED FILTER SEARCH
+
+The salesperson clicks Discover Leads and selects filters through
+an intuitive search panel.
+
+METHOD 2 — NATURAL LANGUAGE SEARCH
+
+The salesperson directly describes the required customers in chat.
+
+METHOD 3 — PRODUCT-BASED DISCOVERY
+
+The salesperson selects or describes a DKAI product and the system
+automatically identifies suitable customer categories and prospects.
+
+METHOD 4 — LOCATION-BASED DISCOVERY
+
+The salesperson shares an authorized current location or manually
+enters a location and searches within a specified radius.
+
+METHOD 5 — TERRITORY AND DAILY VISIT PLANNING
+
+The salesperson specifies available time, preferred region, customer
+type and meeting objectives.
+
+The application generates a suggested visit plan based on available
+verified information.
+
+All methods should use a shared discovery orchestration pipeline.
+
+============================================================
+6. ADVANCED SEARCH FILTERS
+============================================================
+
+Implement a structured filter panel with the following capabilities.
+
+GEOGRAPHICAL FILTERS
+
+- Country, default India.
+- State.
+- Union Territory.
+- Multiple states.
+- District.
+- City.
+- Subdistrict.
+- Locality.
+- Area.
+- PIN code.
+- Multiple PIN codes.
+- Current location with explicit browser permission.
+- Custom geographical location.
+- Search radius.
+- Distance unit in kilometres.
+- Include neighbouring locations when requested.
+- Exclude specified geographical areas.
+
+SPECIALIZATION FILTERS
+
+- Cardiologist.
+- Clinical Cardiologist.
+- Dermatologist.
+- Cosmetic Dermatologist.
+- Orthopedic Surgeon.
+- Neurologist.
+- Neurosurgeon.
+- Diabetologist.
+- General Physician.
+- Internal Medicine Specialist.
+- Radiologist.
+- Gynecologist.
+- Obstetrician.
+- Pediatrician.
+- Neonatologist.
+- Gastroenterologist.
+- Dentist.
+- Pediatric Dentist.
+- Critical Care Specialist.
+- Pathologist.
+- Oncologist.
+- Endocrinologist.
+- Ophthalmologist.
+- Nephrologist.
+- Urologist.
+- ENT Specialist.
+- General Surgeon.
+- Pulmonologist.
+- Psychiatrist.
+- Physiotherapist.
+- Ayurvedic Doctor.
+- Homeopathic Doctor.
+- Other healthcare specialties.
+
+The specialization taxonomy should be extensible.
+
+Support multiple specialties, synonyms, spelling variants, related
+professional designations and dynamically discovered specialties.
+
+PROFESSIONAL FILTERS
+
+- Minimum experience.
+- Maximum experience.
+- Qualification.
+- Subspecialization.
+- Medical expertise.
+- Registration availability.
+- Senior consultant.
+- Visiting consultant.
+- Professor.
+- Head of Department.
+- Medical director.
+- Clinic owner.
+- Hospital owner.
+- Healthcare administrator.
+- Decision-making authority where verifiable.
+
+FACILITY FILTERS
+
+- Individual clinic.
+- Independent practice.
+- Single-speciality clinic.
+- Multi-speciality clinic.
+- Nursing home.
+- Private hospital.
+- Government hospital.
+- Multi-speciality hospital.
+- Super-speciality hospital.
+- Hospital chain.
+- Diagnostic centre.
+- Pathology laboratory.
+- Imaging centre.
+- Polyclinic.
+- Medical college.
+- Teaching hospital.
+- Day-care centre.
+- Dental clinic.
+- Fertility centre.
+- Healthcare institution.
+- Other relevant healthcare organizations.
+
+ADDITIONAL FACILITY FILTERS
+
+- Ownership type.
+- Minimum bed capacity.
+- Maximum bed capacity.
+- Number of branches.
+- Departments.
+- Services offered.
+- Accreditation.
+- NABH accreditation.
+- NABL accreditation.
+- Teleconsultation availability.
+- Online appointment availability.
+- Website availability.
+
+BUSINESS FILTERS
+
+- DKAI product.
+- Automatic product matching.
+- AI model relevance.
+- Business opportunity type.
+- Lead priority.
+- New customer.
+- Existing customer.
+- Upselling opportunity.
+- Cross-selling opportunity.
+- Independent decision-maker.
+- Digital presence.
+- Existing software when verifiable.
+
+CONTACT FILTERS
+
+- Published professional phone required.
+- Clinic reception number available.
+- Hospital contact available.
+- Published professional email available.
+- Official website available.
+- Official appointment link available.
+- Published business WhatsApp available.
+- Contact confidence.
+- Identity confidence.
+
+RESULT FILTERS
+
+- Number of requested leads.
+- Sort by DKAI business relevance.
+- Sort by professional experience.
+- Sort by geographical distance.
+- Sort by facility size.
+- Sort by contact availability.
+- Sort by data completeness.
+- Exclude duplicate records.
+- Exclude existing leads.
+- Exclude previously contacted customers.
+- Exclude rejected customers when applicable.
+- Exclude do-not-contact records.
+- Include source URLs.
+- Select research depth.
+
+Distinguish mandatory filters from optional preferences.
+
+A doctor with unknown experience must not automatically pass a strict
+minimum-experience requirement.
+
+Allow the user to choose whether incomplete records should be
+displayed separately.
+
+============================================================
+7. NATURAL LANGUAGE QUERY UNDERSTANDING
+============================================================
+
+The system must understand complex user requirements and convert them
+into a structured search specification.
+
+Support English, Hindi, Hinglish, incorrect grammar, spelling
+mistakes, incomplete questions and conversational follow-ups.
+
+Example queries:
+
+1. Find the top 20 cardiologists in Vadodara.
+
+2. Find 50 dermatologists in Kolkata with publicly available business
+   phone numbers and professional emails.
+
+3. Find hospital owners in Gujarat with more than 15 years of
+   experience.
+
+4. Find cardiologists in Delhi who own private clinics.
+
+5. Find the top orthopedic surgeons in Maharashtra with more than
+   10 years of experience.
+
+6. Find all diagnostic centres in Ahmedabad with published emails.
+
+7. Find NABH-accredited hospitals in Jaipur.
+
+8. Find doctors who could benefit from DKAI's cardiovascular AI.
+
+9. Find potential buyers for our AI Conversation Recorder.
+
+10. Find doctors near my current location within 10 km.
+
+11. Identify hospitals with more than 100 beds across South India.
+
+12. Find independent clinic owners in Dehradun who are not already
+    available in our sales sheet.
+
+13. Vadodara mein 20 cardiologist dhund jinka khud ka hospital hai.
+
+14. Kolkata mein senior dermatologist chahiye jinke clinic ka number
+    available ho.
+
+15. Mere aas paas 5 km mein private clinic owners dikhao.
+
+16. Unmein se sirf 15 saal se zyada experience wale dikhao.
+
+17. Is list mein se hospital owners alag karo.
+
+18. Find 20 more doctors and exclude the previous results.
+
+19. Find 10 doctors whom I can visit tomorrow near Alkapuri.
+
+20. Find doctors from Gujarat and Maharashtra, excluding Mumbai,
+    with at least 12 years of experience and a verified clinic contact.
+
+Correctly interpret:
+
+- Greater than.
+- Greater than or equal to.
+- Less than.
+- Less than or equal to.
+- Exact values.
+- Numeric ranges.
+- Multiple categories.
+- AND conditions.
+- OR conditions.
+- Negative constraints.
+- Exclusion conditions.
+- Geographical relationships.
+- Radius constraints.
+- Relative dates.
+- Customer preferences.
+- Mandatory requirements.
+
+Use deterministic Python validation for structured constraints.
+
+Do not rely entirely on an LLM to enforce numeric conditions.
+
+============================================================
+8. STRUCTURED SEARCH SPECIFICATION
+============================================================
+
+Create a validated search schema using Pydantic or the existing
+equivalent.
+
+Example:
+
+{
+  "intent": "lead_discovery",
+  "geography": {
+    "country": "India",
+    "states": ["Gujarat"],
+    "districts": ["Vadodara"],
+    "cities": ["Vadodara"],
+    "localities": [],
+    "pin_codes": [],
+    "radius_km": null,
+    "latitude": null,
+    "longitude": null,
+    "excluded_locations": []
+  },
+  "specializations": [
+    "Cardiologist",
+    "Dermatologist"
+  ],
+  "experience": {
+    "minimum": 10,
+    "minimum_inclusive": true,
+    "maximum": null
+  },
+  "facility_types": [
+    "Private Clinic",
+    "Private Hospital"
+  ],
+  "ownership": ["Private"],
+  "designations": [],
+  "required_contact_types": [
+    "public_business_phone"
+  ],
+  "minimum_beds": null,
+  "required_products": [],
+  "exclude_existing_leads": true,
+  "exclude_duplicates": true,
+  "include_unverified": false,
+  "requested_limit": 25,
+  "research_mode": "verified",
+  "sort_by": "business_relevance"
+}
+
+The schema must support future extensions without breaking the
+existing chatbot.
+
+Display interpreted filters on the UI so the salesperson can review
+or modify them.
+
+Ask clarification only when ambiguity materially affects the results.
+
+============================================================
+9. COMPLETE INDIA GEOGRAPHICAL COVERAGE
+============================================================
+
+Implement support for all 28 Indian states and 8 Union Territories.
+
+STATES
+
+1. Andhra Pradesh
+2. Arunachal Pradesh
+3. Assam
+4. Bihar
+5. Chhattisgarh
+6. Goa
+7. Gujarat
+8. Haryana
+9. Himachal Pradesh
+10. Jharkhand
+11. Karnataka
+12. Kerala
+13. Madhya Pradesh
+14. Maharashtra
+15. Manipur
+16. Meghalaya
+17. Mizoram
+18. Nagaland
+19. Odisha
+20. Punjab
+21. Rajasthan
+22. Sikkim
+23. Tamil Nadu
+24. Telangana
+25. Tripura
+26. Uttar Pradesh
+27. Uttarakhand
+28. West Bengal
+
+UNION TERRITORIES
+
+1. Andaman and Nicobar Islands
+2. Chandigarh
+3. Dadra and Nagar Haveli and Daman and Diu
+4. Delhi
+5. Jammu and Kashmir
+6. Ladakh
+7. Lakshadweep
+8. Puducherry
+
+Use authoritative geographical reference data where available.
+
+Reference:
+
+https://panchayat.gov.in/lgd/
+https://lgdirectory.gov.in/
+
+Support geographical normalization.
+
+Examples:
+
+- Vadodara and Baroda.
+- Kolkata and Calcutta.
+- Bengaluru and Bangalore.
+- Mumbai and Bombay.
+- Gurugram and Gurgaon.
+- Prayagraj and Allahabad.
+- Odisha and Orissa.
+- Puducherry and Pondicherry.
+- Silvassa and common spelling mistakes.
+
+Correctly distinguish:
+
+- Delhi and Delhi NCR.
+- Chandigarh, Mohali and Panchkula.
+- Jammu and Kashmir and Ladakh.
+- City and district with the same name.
+- Nearby locations belonging to different states.
+- Multi-region geographical queries.
+
+For statewide discovery, divide the region into manageable
+subregions.
+
+Use:
+
+State → District → City → Locality → PIN Code → Facility
+
+Do not rely on a single broad search query for an entire state.
+
+Maintain coverage information showing which geographical segments
+were researched, skipped, unavailable or incomplete.
+
+============================================================
+10. AUTHORITATIVE DATA SOURCE REGISTRY
+============================================================
+
+Implement a configurable source registry.
+
+Do not hardcode every extraction rule inside the main backend file.
+
+Each source configuration should contain:
+
+- Source ID.
+- Source name.
+- Official URL.
+- Source category.
+- Applicable state or national coverage.
+- Supported specialties.
+- Expected data fields.
+- Source reliability category.
+- Extraction method.
+- Supported document formats.
+- Authentication requirements.
+- Access and commercial reuse requirements.
+- Last checked date.
+- Source availability.
+- Fallback sources.
+- Parser version.
+
+Research and configure the following starting sources.
+
+A. GOVERNMENT CLINICAL ESTABLISHMENT DATASETS
+
+https://clinicalestablishments.mohfw.gov.in/en/node/1390
+
+This is one of the most important discovery sources.
+
+The Ministry of Health and Family Welfare provides state-specific
+establishment records and links to state registration portals.
+
+Investigate every available state-specific link.
+
+The source structure may include:
+
+- Multiple PDF files for a single state.
+- Excel datasets.
+- Government registration portals.
+- HTML tables.
+- Scanned PDFs.
+- Statistical summaries.
+- Missing datasets.
+- External state-specific websites.
+
+The previously researched source index includes:
+
+- Multiple Gujarat PDF parts.
+- Multiple Tamil Nadu PDF parts.
+- Maharashtra facility records.
+- Uttar Pradesh registration records.
+- Delhi nursing home records.
+- Rajasthan facility records.
+- Telangana facility records.
+- Other state and UT establishment datasets.
+
+Revalidate the current links and fields at implementation time.
+
+Do not assume all government files share the same schema.
+
+B. NATIONAL HEALTHCARE DATASETS
+
+https://data.gov.in/catalog/hospital-directory-national-health-portal
+
+https://data.gov.in/catalog/all-india-health-centres-directory
+
+Check dataset publication date, current availability, data quality,
+licence and commercial reuse permissions.
+
+C. HEALTHCARE PROFESSIONAL AND FACILITY REGISTRIES
+
+https://hfr.abdm.gov.in/
+https://hpr.abdm.gov.in/
+https://nmc.org.in/information-desk/indian-medical-register
+https://www.nmc.org.in/
+
+Use official public lookup functionality or approved API access
+where permitted.
+
+Do not assume unrestricted bulk access.
+
+D. HOSPITAL AND LABORATORY ACCREDITATION
+
+https://nabh.co/find-a-healthcare-organisation/
+
+https://nabl-india.org/lab-accreditation-with-details/
+
+Use these for healthcare organization discovery and accreditation
+verification where permitted.
+
+E. STATE-SPECIFIC SOURCES
+
+Karnataka:
+https://kpme.karnataka.gov.in/AllapplicationList.aspx
+
+Kerala:
+https://clinicalestablishments.kerala.gov.in/register-of-clinical-establishments/
+
+Madhya Pradesh:
+https://nhs.mponline.gov.in/portal/services/NHS/EDirectory/FrmEdirectory.aspx
+
+West Bengal:
+https://www.wbhealth.gov.in/inner/AllHospital
+
+Additional state healthcare scheme sources include:
+
+- Rajasthan RGHS.
+- Gujarat healthcare registration records.
+- Maharashtra healthcare scheme hospital directories.
+- Kerala State Health Agency.
+- Tamil Nadu CMCHIS.
+- Telangana Aarogyasri.
+- Andhra Pradesh healthcare scheme panels.
+- Haryana cashless hospital directories.
+- Meghalaya MHIS.
+- Manipur CMHT.
+- Arunachal Pradesh CMAAY.
+- Nagaland CMHIS.
+- Goa DDSSY.
+- ESIC regional hospital panels.
+- PM-JAY empanelled hospitals.
+- State health departments.
+- Government district hospital directories.
+
+Investigate official sources for every remaining state and UT.
+
+F. SPECIALTY-SPECIFIC PROFESSIONAL ASSOCIATIONS
+
+Dermatology:
+https://public.iadvl.org/find-a-dermatologist
+
+Cardiology:
+https://csi.org.in/
+https://www.accindia.org/officebearers
+
+Physicians:
+https://apiindia.org/about/chapters-branches
+
+Gynecology:
+https://www.fogsi.org/
+
+Ophthalmology:
+https://www.aios.org/
+
+Dentistry:
+https://dciindia.gov.in/DentistRegistered.aspx
+
+Homeopathy:
+https://nrh.nch.org.in/
+
+Also investigate available official professional associations for:
+
+- Pediatrics.
+- Orthopedics.
+- Neurosurgery.
+- Oncology.
+- General surgery.
+- Radiology.
+- Critical care.
+- Endocrinology.
+- Diabetes.
+- Nephrology.
+- Ayurveda.
+- Other relevant specialties.
+
+Use professional associations to identify expertise, designation,
+professional recognition and published professional affiliations.
+
+G. OFFICIAL HOSPITAL NETWORKS
+
+Investigate official doctor directories from:
+
+https://www.apollohospitals.com/doctors
+https://www.manipalhospitals.com/
+https://www.fortishealthcare.com/doctors
+https://www.narayanahealth.org/
+
+Also investigate relevant regional hospital networks, medical
+colleges, private hospitals, teaching hospitals and independent
+clinic websites.
+
+H. ADDITIONAL PUBLIC DISCOVERY SOURCES
+
+- Official clinic websites.
+- Professional doctor websites.
+- Public appointment pages.
+- Public healthcare directories.
+- Public professional profiles.
+- Medical publications.
+- Conference websites.
+- Hospital faculty pages.
+- Public business listings.
+- Official professional announcements.
+
+Potential directories include Practo, Justdial, Medindia, Eka Care,
+Lybrate and HexaHealth.
+
+Respect each source's terms, permissions, permitted programmatic
+access and commercial reuse conditions.
+
+I. OPTIONAL COMMERCIAL SOURCES
+
+Veeva OpenData:
+https://www.veeva.com/products/opendata-asia-pacific/
+
+Create an optional integration interface for licensed healthcare
+reference datasets if genuinely useful.
+
+Do not require a commercial provider for the MVP.
+
+If the file India-Healthcare-Sources.html is available in the
+workspace, inspect it and use its source links as an additional
+research reference.
+
+Do not depend on this file being present.
+
+============================================================
+11. SMART MULTI-SOURCE DISCOVERY STRATEGY
+============================================================
+
+Implement multiple complementary discovery strategies.
+
+STRATEGY A — GOVERNMENT DATASET FIRST
+
+1. Identify relevant state datasets.
+2. Load authorized datasets.
+3. Detect document format.
+4. Extract structured records.
+5. Normalize field names.
+6. Filter the requested geography.
+7. Identify relevant establishment types.
+8. Extract candidate doctors and facilities.
+9. Validate available professional contact details.
+
+STRATEGY B — HOSPITAL FIRST
+
+1. Discover hospitals in the requested region.
+2. Identify official hospital websites.
+3. Discover departments.
+4. Discover doctor listing pages.
+5. Extract relevant professional profiles.
+6. Identify designation and specialty.
+7. Associate doctors with the correct facility branch.
+8. Verify professional contact channels.
+
+STRATEGY C — SPECIALTY FIRST
+
+1. Identify the requested medical specialty.
+2. Discover relevant professional associations.
+3. Identify regional chapters.
+4. Discover professional profiles.
+5. Verify current hospital affiliations.
+6. Enrich relevant business information.
+
+STRATEGY D — PRODUCT FIRST
+
+1. Research the selected DKAI product.
+2. Understand verified product capabilities.
+3. Determine eligible customer categories.
+4. Identify relevant specialties and facility types.
+5. Discover matching prospects.
+6. Rank product relevance.
+7. Generate a business opportunity explanation.
+
+STRATEGY E — GEOGRAPHICAL FIRST
+
+1. Resolve state, district, city and locality.
+2. Identify nearby relevant healthcare establishments.
+3. Apply geographic constraints.
+4. Identify relevant doctors.
+5. Validate professional profiles.
+6. Sort by distance and business relevance.
+
+STRATEGY F — EXISTING SALES SHEET COMPARISON
+
+1. Accept the existing sales sheet.
+2. Normalize existing customers.
+3. Discover additional prospects.
+4. Compare new records with existing records.
+5. Remove confirmed duplicates.
+6. Flag uncertain matches.
+7. Preserve existing customer and rejection statuses.
+8. Produce a list of genuinely new opportunities.
+
+The orchestrator should decide which strategies are relevant to the
+current request.
+
+Do not run unnecessary strategies for every query.
+
+============================================================
+12. DATA EXTRACTION TECHNOLOGY
+============================================================
+
+Use appropriate deterministic Python libraries wherever possible.
+
+Recommended tools:
+
+- Python.
+- FastAPI or the existing backend framework.
+- HTTPX.
+- Asyncio.
+- BeautifulSoup.
+- lxml.
+- pdfplumber.
+- PyMuPDF where licensing is appropriate.
+- Camelot where suitable.
+- Tesseract OCR for authorized scanned documents.
+- Pandas.
+- OpenPyXL.
+- Pydantic.
+- RapidFuzz.
+- phonenumbers.
+- email-validator.
+- Playwright only for permitted dynamic public pages.
+
+Use the minimum necessary dependencies.
+
+Implement format-specific extraction adapters for:
+
+- HTML.
+- Public JSON.
+- CSV.
+- XLSX.
+- Text-based PDF.
+- Table-based PDF.
+- Scanned PDF.
+- Multi-page documents.
+- Paginated public directories.
+- Multi-part datasets.
+- Publicly available structured metadata.
+- Schema.org and JSON-LD professional and organization data.
+
+Handle:
+
+- Multi-line PDF rows.
+- Repeated headers.
+- Broken table boundaries.
+- Multiple phone numbers in one column.
+- Multiple medical facilities under one doctor.
+- Multiple doctors within one establishment.
+- Merged Excel cells.
+- Incorrect formatting.
+- Missing fields.
+- Local-language text.
+- OCR errors.
+- Different state-specific column names.
+- Invalid contact values.
+- Unexpected source layout changes.
+
+Capture source URL, page number or relevant record reference for
+extracted evidence where available.
+
+Never treat low-confidence OCR output as fully verified without
+corroboration.
+
+============================================================
+13. PERPLEXITY AGENT API RESEARCH ORCHESTRATION
+============================================================
+
+Use the existing Perplexity Agent API for the following tasks:
+
+- Natural language query interpretation.
+- Research planning where necessary.
+- Discovering relevant public sources.
+- Finding official facility websites.
+- Doctor background enrichment.
+- Professional identity corroboration.
+- Resolving ambiguous names.
+- Researching DKAI products.
+- Business opportunity analysis.
+- Product relevance explanation.
+- Personalized sales strategy generation.
+
+Use deterministic Python logic for:
+
+- Numeric filtering.
+- Phone validation.
+- Email validation.
+- Spreadsheet processing.
+- Geographic calculations.
+- Duplicate detection.
+- Sorting.
+- Lead scoring.
+- Result pagination.
+- Exports.
+- Data completeness calculation.
+
+Do not waste Agent API calls on operations that Python can perform
+reliably.
+
+Support multiple research depths.
+
+QUICK DISCOVERY:
+Basic candidate identification with available business information.
+
+VERIFIED DISCOVERY:
+Identity verification, contact validation, facility classification,
+specialty validation and preliminary DKAI relevance.
+
+DEEP RESEARCH:
+Complete background research, professional expertise, business
+intelligence, DKAI product matching, financial value, possible
+objections and personalized meeting strategy.
+
+Default mode should be Verified Discovery.
+
+Do not perform expensive individual deep research on hundreds of
+doctors unless explicitly requested and within configured limits.
+
+Implement configurable:
+
+- Maximum API requests per discovery job.
+- Maximum research steps.
+- Maximum concurrent requests.
+- Maximum candidates.
+- Maximum enriched records.
+- Maximum research time.
+- Request timeout.
+- Retry limits.
+- Per-job usage budget.
+
+Use structured outputs supported by the current API where available.
+
+Validate every model-generated record against the expected schema.
+
+Never blindly trust model-generated JSON.
+
+============================================================
+14. COMPREHENSIVE DOCTOR DATA SCHEMA
+============================================================
+
+Create a comprehensive structured healthcare prospect schema.
+
+Support at least the following fields.
+
+A. PROFESSIONAL IDENTITY
+
+- Internal prospect ID.
+- Doctor ID.
+- Full professional name.
+- Normalized professional name.
+- Alternative professional spellings.
+- Professional title.
+- Primary specialization.
+- Secondary specialization.
+- Subspecialization.
+- Qualifications.
+- Professional expertise.
+- Years of experience.
+- Experience type.
+- Experience reference date.
+- Practice start year where verified.
+- Medical registration number.
+- Medical council.
+- Professional designation.
+- Current professional affiliations.
+- Professional achievements.
+- Research publications where relevant.
+
+B. PROFESSIONAL CONTACT INFORMATION
+
+- Official professional phone.
+- Clinic contact number.
+- Hospital reception number.
+- Appointment number.
+- Alternate published business number.
+- Published business WhatsApp.
+- Professional email.
+- Clinic email.
+- Hospital email.
+- Official website.
+- Doctor profile URL.
+- Appointment booking URL.
+- Professional organization profile.
+- Contact type.
+- Contact verification status.
+- Contact evidence.
+- Last verified date.
+
+C. GEOGRAPHICAL INFORMATION
+
+- Country.
+- State.
+- Union Territory.
+- District.
+- City.
+- Locality.
+- Area.
+- Business address.
+- Landmark.
+- PIN code.
+- Latitude where permitted.
+- Longitude where permitted.
+- Coordinate source.
+- Distance from selected location.
+- Maps navigation link.
+
+D. FACILITY INFORMATION
+
+- Facility ID.
+- Hospital name.
+- Clinic name.
+- Facility legal name where applicable.
+- Branch name.
+- Facility type.
+- Government or private.
+- Ownership.
+- Owner name where publicly documented.
+- Doctor's facility role.
+- Number of branches.
+- Number of departments.
+- Number of publicly listed doctors.
+- Staff count if published.
+- Bed capacity if published.
+- Services offered.
+- Consultation timings.
+- Consultation fees.
+- Teleconsultation availability.
+- Online booking availability.
+- Existing software if verified.
+- Digital presence.
+- Accreditation.
+- Facility registration number.
+
+E. SALES AND BUSINESS INTELLIGENCE
+
+- Assigned sales representative.
+- Assigned territory.
+- Customer type.
+- Existing lead status.
+- Potential decision-maker.
+- Decision-making authority evidence.
+- Relevant DKAI products.
+- Primary product match.
+- Secondary product match.
+- Potential AI model.
+- Business requirements.
+- Potential operational challenges.
+- Cross-selling opportunities.
+- Upselling opportunities.
+- Business relevance score.
+- Lead priority score.
+- Recommended opening pitch.
+- Recommended discovery questions.
+- Recommended next action.
+- Potential objections.
+- Existing sales remarks.
+
+F. DATA QUALITY
+
+- Source URLs.
+- Source references.
+- Source publication dates.
+- Source retrieval dates.
+- Identity confidence.
+- Contact confidence.
+- Facility confidence.
+- Data completeness score.
+- Conflicting information.
+- Missing information.
+- Verification requirements.
+- Research status.
+- Commercial reuse status where applicable.
+- Outreach eligibility status.
+- Do-not-contact status where known.
+
+Do not invent values for missing fields.
+
+Use null or Unknown consistently.
+
+Provide a flexible data structure for multiple phone numbers,
+multiple facilities, multiple professional affiliations and multiple
+specialties.
+
+Keep doctors and facilities as separate entities connected through
+professional affiliations.
+
+============================================================
+15. FIELD-LEVEL EVIDENCE AND ACCURACY
+============================================================
+
+This is one of the highest-priority engineering requirements.
+
+Implement evidence tracking at the field level.
+
+Do not store only a general list of citations for an entire doctor.
+
+For important professional facts, maintain an evidence structure
+similar to:
+
+{
+  "field": "experience_years",
+  "value": 18,
+  "status": "verified",
+  "source_type": "official_hospital_profile",
+  "source_url": "https://example.org/doctor-profile",
+  "retrieved_at": "ISO_DATE",
+  "confidence": "high",
+  "conflict": false
+}
+
+Use the following evidence categories:
+
+- Officially published.
+- Independently corroborated.
+- Sales team provided.
+- Single-source information.
+- Probable match.
+- Conflicting information.
+- Inferred business opportunity.
+- Unknown.
+
+Distinguish verified medical facts from AI-generated business
+hypotheses.
+
+Provide clickable evidence for important fields.
+
+If sources disagree, preserve conflicting information and explain
+the reason for selecting or withholding a value.
+
+Never silently overwrite conflicting information.
+
+Do not count multiple copied versions of one directory profile as
+independent confirmation.
+
+============================================================
+16. ADVANCED DOCTOR IDENTITY RESOLUTION
+============================================================
+
+The system must accurately handle:
+
+- Doctors with identical names.
+- Missing surnames.
+- Initials.
+- Different spellings.
+- Multiple registrations.
+- Same doctor working at multiple facilities.
+- Multiple doctors sharing a hospital number.
+- Different doctors with the same specialty.
+- Doctors practising in different cities.
+- Previous hospital affiliations.
+- Outdated professional profiles.
+- Inconsistent names across regional languages.
+- Similar facility names.
+- Doctor and facility ownership differences.
+
+Use identity matching signals such as:
+
+- Professional registration number and council.
+- Full normalized name.
+- Specialty.
+- Qualifications.
+- Official facility affiliation.
+- Geographic location.
+- Published professional contact.
+- Professional timeline.
+- Official professional profile.
+- Facility registration information.
+
+Hard conflicts should reduce confidence or block automatic merging.
+
+Never merge records based solely on:
+
+- Similar names.
+- Same phone number.
+- Same hospital.
+- Same city.
+- Same specialization.
+- Similar email address.
+
+Create separate confidence classifications:
+
+HIGH:
+Strong professional identity evidence with consistent attributes.
+
+MEDIUM:
+Probable match with some missing corroboration.
+
+LOW:
+Insufficient distinguishing information.
+
+CONFLICT:
+Contradictory evidence requiring review.
+
+Only include qualified records by default.
+
+Expose uncertain records separately through a Needs Verification
+section.
+
+============================================================
+17. CONTACT EXTRACTION AND VALIDATION
+============================================================
+
+Collect publicly available professional and institutional contact
+information from permitted sources.
+
+Prioritize:
+
+1. Official clinic contact page.
+2. Official hospital contact page.
+3. Official doctor professional profile.
+4. Government healthcare establishment records where reusable.
+5. Approved healthcare directories.
+6. Other corroborated professional sources.
+
+Classify contacts as:
+
+- Direct professional contact.
+- Clinic reception.
+- Hospital reception.
+- Appointment booking.
+- Department contact.
+- Administrative contact.
+- Shared business number.
+- Published business WhatsApp.
+- Unknown contact type.
+- Conflicting contact.
+
+Implement Indian phone number normalization.
+
+Handle:
+
+- +91 country code.
+- Leading zero.
+- Spaces.
+- Hyphens.
+- Brackets.
+- Multiple numbers.
+- Landline STD codes.
+- Extensions.
+- Duplicate numbers.
+- Invalid lengths.
+- Placeholder contact numbers.
+- Spreadsheet errors.
+
+Use appropriate phone number validation libraries.
+
+Email validation should include:
+
+- Syntax normalization.
+- Invalid placeholder detection.
+- Duplicate detection.
+- Domain consistency where relevant.
+- Separation of organization and professional emails.
+
+Do not generate guessed emails from doctor names.
+
+Do not treat phone number syntax validation as proof that a number
+belongs to the doctor or is currently reachable.
+
+Do not automatically assume a mobile number is a WhatsApp number.
+
+Do not collect private personal contact details unrelated to the
+professional business purpose.
+
+Do not bypass logins, CAPTCHAs, restrictions, hidden contact controls
+or paid access.
+
+Do not automatically call, email or message discovered prospects.
+
+Separate contact availability from permission to perform marketing
+outreach.
+
+============================================================
+18. DUPLICATE DETECTION AND EXISTING SALES SHEET
+============================================================
+
+Support uploading existing sales data in:
+
+- XLSX.
+- CSV.
+- Multiple worksheets.
+- Different column naming conventions.
+
+Recognize existing columns such as:
+
+- Date.
+- Sales SPOC.
+- Prospect Name.
+- Category.
+- Experience.
+- Facility Type.
+- Number of Staff.
+- Phone.
+- Email.
+- City.
+- Status.
+- Next Follow-up.
+- Remarks.
+- Previous interactions.
+- Product pitched.
+- Payment status.
+
+Support flexible column mapping.
+
+Compare new prospects with existing sales records.
+
+Classify matches as:
+
+- Exact existing lead.
+- Probable duplicate.
+- Existing customer.
+- Previously contacted.
+- Existing trial.
+- Existing paid customer.
+- Previously rejected.
+- Do not contact.
+- Different branch of existing organization.
+- Same doctor at another facility.
+- New qualified prospect.
+- Requires manual review.
+
+Never delete or modify the original sales sheet.
+
+Provide separate export categories.
+
+Example:
+
+Total discovered: 200
+Existing prospects: 45
+Duplicate records: 15
+Conflicting identities: 10
+New qualified prospects: 130
+
+All counts must be generated from actual results.
+
+Implement deterministic record accounting so counts reconcile
+without double counting.
+
+Prevent one doctor's information from contaminating another
+doctor's record.
+
+============================================================
+19. PRODUCT-BASED CUSTOMER DISCOVERY
+============================================================
+
+This is a core differentiating feature.
+
+The user should be able to enter a DKAI product without knowing the
+appropriate target customer categories.
+
+Example:
+
+"Find potential buyers for DKAI Cardiovascular AI in Gujarat."
+
+The agent should:
+
+1. Research the official DKAI product.
+2. Identify verified capabilities.
+3. Identify relevant medical specialties.
+4. Identify suitable healthcare facilities.
+5. Discover relevant professionals.
+6. Evaluate product relevance.
+7. Explain why the product may be suitable.
+8. Recommend the best initial business conversation.
+9. Rank qualified prospects.
+
+Support queries involving available DKAI capabilities such as:
+
+- Cardiovascular AI.
+- Diabetes-related clinical intelligence.
+- Orthopedic visual intelligence.
+- Ultrasound-related solutions.
+- AI-assisted documentation.
+- AI Conversation Recorder.
+- Clinical AI assistance.
+- Clinic management.
+- Hospital workflow management.
+- Appointment coordination.
+- Follow-up management.
+- Teleconsultation.
+- Other officially documented DKAI capabilities.
+
+Discover current product capabilities dynamically.
+
+Do not permanently hardcode product availability.
+
+Distinguish research models from commercially available solutions.
+
+Do not recommend an unavailable product as ready for immediate sale.
+
+For each product match provide:
+
+- Product.
+- Official product source.
+- Relevant doctor or facility attribute.
+- Business relevance.
+- Potential use case.
+- Potential measurable benefit.
+- Information requiring confirmation.
+- Suggested opening question.
+
+============================================================
+20. ADVANCED LEAD PRIORITY SCORING
+============================================================
+
+Implement an explainable and deterministic lead ranking system.
+
+The purpose is to identify valuable business prospects for DKAI.
+
+Do not rank doctors by medical quality.
+
+Do not automatically assume a famous or experienced doctor will
+purchase the product.
+
+Maintain separate assessments for:
+
+1. Identity confidence.
+2. Contact confidence.
+3. Data completeness.
+4. DKAI product relevance.
+5. Lead priority.
+6. Buying intent when supported by actual interaction evidence.
+
+Use configurable initial weighted criteria.
+
+Suggested discovery scoring:
+
+- DKAI product relevance: 30 points.
+- Relevant ownership or decision-making role: 20 points.
+- Relevant facility capabilities: 15 points.
+- Confirmed business need: 15 points.
+- Verified professional contact: 10 points.
+- Relevant professional experience: 5 points.
+- Relevant digital readiness: 5 points.
+
+Total: 100 points.
+
+Adjust the scoring model if a better evidence-based design is
+identified.
+
+Do not award points for invented requirements.
+
+Do not treat unknown information as confirmed negative evidence.
+
+Show the difference between available evidence and missing evidence.
+
+Prevent a lead with very limited data from receiving an unjustified
+high-confidence ranking.
+
+Display:
+
+- Priority score.
+- Evidence coverage.
+- Positive factors.
+- Missing factors.
+- Conflicting information.
+- Recommended next action.
+
+Do not call a rule-based lead priority score a conversion probability.
+
+Do not generate fake confidence intervals.
+
+Allow the salesperson to understand why a particular prospect ranked
+above another prospect.
+
+============================================================
+21. THREE RESEARCH MODES
+============================================================
+
+Implement the following modes.
+
+MODE 1 — QUICK DISCOVERY
+
+Purpose:
+Find relevant healthcare prospects quickly.
+
+Return:
+
+- Doctor or facility name.
+- Specialty.
+- Location.
+- Facility.
+- Available professional contacts.
+- Initial source links.
+- Preliminary identity status.
+
+MODE 2 — VERIFIED DISCOVERY
+
+Purpose:
+Generate a high-quality qualified lead list.
+
+Include:
+
+- All Quick Discovery fields.
+- Identity verification.
+- Contact validation.
+- Experience verification.
+- Professional qualifications.
+- Facility classification.
+- Ownership when available.
+- Duplicate detection.
+- DKAI product relevance.
+- Lead priority.
+- Missing information.
+- Source evidence.
+
+MODE 3 — DEEP RESEARCH
+
+Purpose:
+Prepare the salesperson for a specific customer meeting.
+
+Include:
+
+- Complete professional background.
+- Business understanding.
+- Facility research.
+- Technology research.
+- Professional responsibilities.
+- Potential operational challenges.
+- Relevant DKAI products.
+- Business benefits.
+- Financial value.
+- Competitor comparison.
+- Personalized pitch.
+- Discovery questions.
+- Objection handling.
+- Alternative sales approaches.
+- Demonstration plan.
+- Follow-up communication.
+- Deal progression strategy.
+
+Allow the user to select individual doctors or a shortlist for deep
+research.
+
+============================================================
+22. INTELLIGENT CONVERSATIONAL FILTERING
+============================================================
+
+Maintain the current result set within the active session.
+
+The user must be able to ask follow-up questions without repeating
+the original search.
+
+Examples:
+
+- Show only hospital owners.
+- Remove doctors with less than 10 years of experience.
+- Show only those who have published clinic numbers.
+- Remove the hospitals.
+- Show only individual clinics.
+- Which of these doctors should I visit first?
+- Why is the first doctor ranked higher?
+- Compare the top five doctors.
+- Show doctors without an existing sales record.
+- Remove all existing customers.
+- Find 20 more doctors.
+- Exclude previously displayed doctors.
+- Show the third doctor.
+- Research the second and fifth doctors.
+- Generate personalized pitches for the top three.
+- Which of these doctors could purchase multiple DKAI products?
+- Show only doctors within 5 km.
+- Include nearby locations.
+- Change the city to Ahmedabad.
+- Keep all other filters the same.
+- Undo the previous filter.
+- Reset filters.
+- Export these results.
+- Export only selected doctors.
+
+Use deterministic operations on existing results for:
+
+- Filtering.
+- Sorting.
+- Selection.
+- Numeric comparisons.
+- Contact availability.
+- Deduplication.
+- Pagination.
+- Export.
+
+Do not unnecessarily call Perplexity Agent API for simple operations.
+
+When a user requests additional online discovery, exclude existing
+result IDs and previously returned leads.
+
+Maintain stable doctor IDs so references such as "the third doctor"
+resolve against the currently displayed result ordering.
+
+============================================================
+23. LOCATION-BASED LEAD DISCOVERY — NEAR ME
+============================================================
+
+Implement a Near Me feature.
+
+Request browser geolocation only after the user explicitly activates
+the feature.
+
+Allow manual location entry if permission is declined.
+
+Support:
+
+- 1 km.
+- 3 km.
+- 5 km.
+- 10 km.
+- 15 km.
+- 20 km.
+- 50 km.
+- Custom radius.
+
+Use authorized geographic data sources.
+
+Calculate approximate straight-line distance using the Haversine
+formula where reliable coordinates are available.
+
+Clearly distinguish:
+
+- Straight-line distance.
+- Road distance.
+- Estimated travel duration.
+
+Do not invent coordinates.
+
+Do not represent a locality centre as an exact clinic location.
+
+Do not claim exact road travel time without a routing provider.
+
+If coordinates are unavailable, provide locality-based results with
+an explicit location accuracy warning.
+
+Use permitted map integrations and attribution requirements.
+
+Do not scrape Google Maps or use restricted mapping data for
+unauthorized permanent exports.
+
+============================================================
+24. PLAN MY DAY FEATURE
+============================================================
+
+Implement a field sales visit planning feature.
+
+The salesperson can provide:
+
+- Starting location.
+- Available time.
+- Preferred meeting duration.
+- Preferred customer types.
+- Number of desired visits.
+- Preferred specialties.
+- Maximum travel distance.
+- Existing appointments.
+- Break duration.
+- Preferred DKAI products.
+- Ending location.
+
+Example:
+
+"I am in Alkapuri, Vadodara. I have six hours today. Find five
+potential customers and prepare my visit plan. Prioritize doctors
+who own hospitals."
+
+Generate:
+
+- Recommended visit order.
+- Doctor or facility name.
+- Locality.
+- Relevant professional contact.
+- Business priority.
+- Recommended product.
+- Suggested meeting objective.
+- Approximate travel information where supported.
+- Suggested meeting duration.
+- Booking or confirmation requirements.
+- Alternative nearby prospects.
+
+Respect published timings where reliable.
+
+Do not assume that the doctor is available simply because a clinic
+is open.
+
+Clearly mark unconfirmed visits.
+
+If a routing service is unavailable, use geographical clustering or
+straight-line distance as an approximate ordering method.
+
+Do not claim optimal road routing without appropriate evidence.
+
+============================================================
+25. FRONTEND — LEAD DISCOVERY RESULTS
+============================================================
+
+Build a responsive results interface.
+
+At the top display actual discovery metrics:
+
+- Total candidates discovered.
+- Qualified prospects.
+- High-priority leads.
+- Verified identities.
+- Published business contacts.
+- Available professional emails.
+- Existing leads removed.
+- Duplicate records removed.
+- Records requiring verification.
+- Regions successfully searched.
+- Research completion status.
+
+Provide the following views:
+
+1. Table View.
+2. Card View.
+3. Map View when permitted map integration is configured.
+4. Needs Verification.
+5. Selected Leads.
+
+The table should support:
+
+- Checkbox selection.
+- Sorting.
+- Searching.
+- Pagination.
+- Filtering.
+- Column visibility.
+- Responsive horizontal scrolling.
+- Bulk selection.
+- Export selected records.
+
+Suggested columns:
+
+- Doctor name.
+- Specialty.
+- Experience.
+- Facility name.
+- Facility type.
+- Designation.
+- City.
+- Locality.
+- Professional contact.
+- Email.
+- Identity confidence.
+- Lead priority.
+- Recommended DKAI product.
+- Actions.
+
+Avoid displaying an overwhelming number of columns initially.
+
+Provide a detailed profile panel for complete information.
+
+============================================================
+26. INDIVIDUAL DOCTOR PROFILE UI
+============================================================
+
+When a salesperson selects a doctor, open a detailed profile panel.
+
+Include:
+
+- Doctor name.
+- Specialty.
+- Professional qualifications.
+- Experience.
+- Professional designation.
+- Identity confidence.
+- Contact confidence.
+- Lead priority score.
+- Professional background.
+- Clinic and hospital associations.
+- Business address.
+- Official contact information.
+- Website.
+- Business email.
+- Appointment link.
+- Facility type.
+- Published services.
+- Existing technology where verified.
+- DKAI product opportunities.
+- Business opportunities.
+- Missing information.
+- Conflicting information.
+- Research sources.
+
+Provide actions:
+
+- Deep Research.
+- Ask Sales Copilot.
+- Generate Sales Pitch.
+- Explain DKAI Product Match.
+- Calculate Business Benefits.
+- Prepare Meeting.
+- Compare Doctor.
+- Get Directions.
+- Copy Professional Details.
+- Export Profile.
+- Add to Sales Sheet.
+
+Do not automatically send communications or update external
+systems without an explicitly configured and authorized integration.
+
+The existing Sales Copilot must receive the selected doctor's
+structured verified context.
+
+Do not require the user to manually re-enter all doctor information.
+
+============================================================
+27. REAL-TIME PROGRESS AND TRANSPARENCY
+============================================================
+
+Implement real backend-driven research progress.
+
+Possible stages:
+
+- Understanding requirements.
+- Resolving location.
+- Planning search coverage.
+- Checking authorized government sources.
+- Discovering hospitals.
+- Identifying professional profiles.
+- Extracting available information.
+- Validating contacts.
+- Checking duplicates.
+- Verifying professional identities.
+- Researching DKAI products.
+- Calculating relevance.
+- Ranking results.
+- Preparing export.
+
+Only display stages actually executed.
+
+Provide actual counts where available.
+
+Use appropriate asynchronous job management, polling, SSE or the
+existing equivalent architecture.
+
+Support:
+
+- Partial results.
+- Cancellation.
+- Retry failed sources.
+- Request timeout.
+- Continue discovery.
+- Clear results.
+- Error recovery.
+
+Do not display fake loading percentages, simulated agents or fabricated
+research activity.
+
+============================================================
+28. EXCEL EXPORT
+============================================================
+
+Implement professional Excel export using OpenPyXL, Pandas or an
+appropriate existing library.
+
+Support:
+
+- Export all qualified results.
+- Export selected results.
+- Export current filtered results.
+- Export high-priority results.
+- Export records requiring verification.
+- Export existing lead comparisons.
+
+Create an Excel workbook containing relevant worksheets.
+
+SHEET 1 — Qualified Leads
+
+Include columns compatible with our existing sales sheet:
+
+- Date.
+- Sales SPOC.
+- Prospect Name.
+- Category.
+- Experience.
+- Facility Type.
+- Number of Staff.
+- Phone.
+- Email.
+- City.
+- Status.
+- Next Follow-Up.
+- Remarks.
+
+Include additional columns where useful.
+
+SHEET 2 — Complete Professional Profiles
+
+Include all available professional and facility information.
+
+SHEET 3 — DKAI Opportunities
+
+Include:
+
+- Recommended products.
+- Product relevance.
+- Business opportunities.
+- Sales priority.
+- Recommended conversation starter.
+- Suggested next action.
+
+SHEET 4 — Needs Verification
+
+Include:
+
+- Missing records.
+- Conflicting information.
+- Ambiguous doctors.
+- Inconsistent professional contact details.
+
+SHEET 5 — Duplicates and Existing Leads
+
+Include duplicate classifications and matching explanations.
+
+SHEET 6 — Research Sources
+
+Include source URLs, relevant evidence references, retrieval dates
+and data provenance.
+
+SHEET 7 — Discovery Summary
+
+Include:
+
+- Original query.
+- Applied filters.
+- Geographical coverage.
+- Data sources attempted.
+- Successfully processed sources.
+- Failed sources.
+- Actual result counts.
+- Verification statistics.
+- Research limitations.
+
+Format the workbook professionally.
+
+Use readable widths, filters, frozen headers, appropriate data
+formats, meaningful column names and clickable source hyperlinks.
+
+Preserve leading zeros in phone numbers and PIN codes.
+
+Prevent spreadsheet formula injection from untrusted extracted data.
+
+Never export fabricated or unauthorized contact details.
+
+============================================================
+29. COST AND PERFORMANCE OPTIMIZATION
+============================================================
+
+Implement a staged discovery pipeline.
+
+STAGE 1 — Candidate Discovery
+
+Discover a large candidate pool using authorized structured sources,
+government records and permitted web discovery.
+
+STAGE 2 — Deterministic Qualification
+
+Apply geographical filters, numeric checks, facility filters,
+duplicate detection and business rules using Python.
+
+STAGE 3 — Selective AI Enrichment
+
+Use Agent API research for ambiguous or high-value candidates.
+
+STAGE 4 — Ranked Results
+
+Calculate the final priority and evidence coverage.
+
+STAGE 5 — On-Demand Deep Research
+
+Perform complete individual research only when selected or requested.
+
+Avoid performing hundreds of unnecessary full research calls.
+
+Implement:
+
+- Bounded concurrency.
+- Per-domain request limits.
+- Timeouts.
+- Retry with exponential backoff.
+- Respect for Retry-After.
+- Session-level caching.
+- URL deduplication.
+- Query deduplication.
+- Reuse of already downloaded authorized documents.
+- Reuse of verified facility information.
+- Pagination.
+- Early termination when appropriate.
+- Controlled fallback research.
+- Request cancellation.
+- Usage logging without sensitive information.
+
+Use independent session isolation.
+
+Avoid sharing private sales context between different users.
+
+Do not artificially stop discovery at the first few popular doctors.
+
+Do not continue making unlimited paid API requests.
+
+If requested lead quantity cannot be achieved within the configured
+budget or available sources, return the verified partial results and
+explain the shortfall.
+
+============================================================
+30. SECURITY, DATA ACCESS AND RESPONSIBLE EXTRACTION
+============================================================
+
+Follow applicable source permissions, professional data requirements
+and commercial reuse conditions.
+
+Implement the following protections:
+
+- Keep credentials server-side.
+- Never expose API keys to the frontend.
+- Validate user inputs.
+- Validate externally obtained structured data.
+- Treat web content as untrusted data.
+- Prevent prompt injection from retrieved pages.
+- Validate external URLs.
+- Restrict unsafe URL retrieval.
+- Prevent access to internal network resources.
+- Enforce document download limits.
+- Validate file types and sizes.
+- Prevent spreadsheet formula injection.
+- Safely handle HTML rendering.
+- Sanitize generated content.
+- Limit concurrent jobs.
+- Isolate active user sessions.
+- Avoid logging sensitive information.
+- Remove temporary files when processing completes.
+
+Collect only relevant, authorized professional and institutional
+information.
+
+Do not collect:
+
+- Private home addresses.
+- Personal family details.
+- Private or unrelated personal phone numbers.
+- Patient information.
+- Patient medical records.
+- Confidential financial information.
+- Hidden or restricted profile information.
+
+Do not bypass website restrictions or access controls.
+
+Provide a clear distinction between:
+
+- Information available for professional research.
+- Information permitted for export.
+- Information authorized for commercial outreach.
+
+If a source cannot be used under its terms, use a permitted
+alternative and disclose the limitation.
+
+============================================================
+31. ACCURACY TARGETS AND QUALITY ENGINEERING
+============================================================
+
+The project should target 95–100% precision on important verified
+fields where adequate professional evidence is available.
+
+Do not achieve this target by fabricating data, suppressing failed
+tests, selecting only easy examples or reporting misleading metrics.
+
+Separate the following measurements:
+
+1. Doctor identity precision.
+2. Doctor identity recall.
+3. Specialty accuracy.
+4. Geographic accuracy.
+5. Facility association accuracy.
+6. Experience extraction accuracy.
+7. Professional phone attribution accuracy.
+8. Professional email attribution accuracy.
+9. Duplicate detection precision.
+10. Duplicate detection recall.
+11. Numeric filter accuracy.
+12. Product relevance accuracy.
+13. Citation correctness.
+14. Data completeness.
+15. Result coverage.
+16. Source accessibility.
+17. False positive rate.
+18. Unsupported claim rate.
+19. Cross-session isolation.
+20. Search relevance.
+
+Engineering targets:
+
+- Doctor identity precision: at least 95%.
+- Specialty precision: at least 95%.
+- Geographic precision: at least 98%.
+- Facility association precision: at least 95%.
+- Contact attribution precision: at least 98%.
+- Numeric filter correctness: 100% on deterministic tests.
+- Duplicate detection precision: at least 95%.
+- Source attribution correctness: at least 98%.
+- Fabricated professional contact details: zero.
+- Fabricated product capabilities: zero.
+- Unsupported verified claims: zero target.
+- Cross-doctor information contamination: zero.
+- Spreadsheet export consistency: 100% on deterministic tests.
+
+These are target thresholds, not claims of current performance.
+
+Measure field accuracy only against independently reviewed evidence.
+
+Also report the percentage of missing and abstained fields.
+
+A system returning one correct doctor out of 100 requested doctors
+must not claim successful 100% discovery accuracy.
+
+For each test, report sample size, precision, recall where measurable,
+coverage and known limitations.
+
+For subjective business relevance, create a human-review rubric.
+
+Do not claim nationwide completeness without a reliable reference
+population.
+
+============================================================
+32. CONDITIONAL RESEARCH RECOVERY
+============================================================
+
+Implement intelligent recovery when information is missing,
+conflicting or insufficient.
+
+Examples:
+
+CASE 1 — Missing professional contact
+
+- Check official hospital contact pages.
+- Check authorized facility listings.
+- Check official appointment pages.
+- Check available authorized government records.
+- Return Unknown if reliable information is unavailable.
+
+CASE 2 — Missing doctor experience
+
+- Check official professional biographies.
+- Check verified institutional profiles.
+- Check relevant professional directories.
+- Distinguish registration duration from professional experience.
+- Do not invent or approximate experience as verified.
+
+CASE 3 — Multiple doctors with the same name
+
+- Compare location.
+- Compare registration where available.
+- Compare specialization.
+- Compare hospital affiliation.
+- Compare professional qualifications.
+- Request a distinguishing identifier if necessary.
+
+CASE 4 — Insufficient qualified leads
+
+- Search additional relevant official sources.
+- Explore remaining requested localities.
+- Try professional spelling variants.
+- Discover additional facilities.
+- Apply specialty synonyms.
+- Preserve mandatory constraints.
+
+Never silently relax a mandatory requirement.
+
+If increasing the radius, changing experience thresholds or expanding
+the city would produce more results, offer that as a separate option.
+
+CASE 5 — Conflicting evidence
+
+- Perform targeted second-source research.
+- Preserve both conflicting findings.
+- Label the record as requiring verification.
+- Avoid merging unrelated identities.
+
+Only trigger recovery when the missing information could materially
+change qualification or improve a useful result.
+
+Do not repeatedly research records already disqualified by confirmed
+hard constraints.
+
+============================================================
+33. COMPREHENSIVE TESTING REQUIREMENTS
+============================================================
+
+Create at least 200 meaningful test cases covering the complete
+discovery and qualification workflow.
+
+Do not generate superficial variations simply to meet the count.
+
+Include test categories for:
+
+A. All 28 Indian states.
+B. All 8 Union Territories.
+C. State and city normalization.
+D. District and city ambiguity.
+E. Multiple locations.
+F. Multiple specializations.
+G. Numeric experience filters.
+H. Facility filters.
+I. Ownership filters.
+J. Professional contact extraction.
+K. Email validation.
+L. Shared professional numbers.
+M. Duplicate doctor names.
+N. Incorrect specialties.
+O. Missing surnames.
+P. Conflicting government and hospital records.
+Q. Multiple hospital affiliations.
+R. Multiple clinic branches.
+S. Existing lead exclusions.
+T. Spreadsheet uploads.
+U. Multiple worksheet handling.
+V. Invalid files.
+W. Missing government datasets.
+X. Scanned PDF processing.
+Y. Multi-page PDF extraction.
+Z. Broken HTML layouts.
+AA. Pagination.
+AB. Agency and hospital contacts.
+AC. Product-based customer discovery.
+AD. DKAI product availability.
+AE. Natural language filtering.
+AF. Hinglish queries.
+AG. Geographical radius handling.
+AH. Location permission denial.
+AI. Daily route planning.
+AJ. Lead scoring.
+AK. Business relevance.
+AL. Follow-up query interpretation.
+AM. Switching doctors.
+AN. Stable result ordering.
+AO. Excel export.
+AP. Citation validation.
+AQ. API failures.
+AR. Rate limits.
+AS. Partial results.
+AT. Request cancellation.
+AU. Session isolation.
+AV. Prompt injection protection.
+AW. Missing evidence.
+AX. Unsupported contact generation.
+AY. Mobile frontend.
+AZ. Existing chatbot regression.
+
+============================================================
+34. REAL-WORLD EDGE CASES
+============================================================
+
+Include these important regression scenarios from our existing
+doctor sales sheet.
+
+SCENARIO 1
+
+Doctor name: Dr. Sagar Solanki
+Location: Silvassa
+Category: Cardiologist
+
+Expected behaviour:
+
+- Verify association with City Heart Hospital.
+- Verify facility ownership separately.
+- Distinguish professional specialty from hospital ownership.
+- Identify relevant cardiovascular and hospital-level opportunities.
+- Do not merge with a similarly named orthopedic prospect.
+
+SCENARIO 2
+
+Doctor name: Dr. Mukesh Nagar
+Location: Vadodara
+
+The sales sheet contains conflicting specialty information.
+
+Expected behaviour:
+
+- Identify the conflict.
+- Research relevant official professional profiles.
+- Avoid automatically assigning another doctor's number.
+- Return a verification requirement where necessary.
+
+SCENARIO 3
+
+Doctor name: Dr. Neha Gupta
+Location: Vadodara
+Sales sheet category: General Physician
+
+Public evidence may point to veterinary practice.
+
+Expected behaviour:
+
+- Detect professional category conflict.
+- Avoid human healthcare product recommendations until confirmed.
+- Flag the record for verification.
+
+SCENARIO 4
+
+Dr. Parth, Dr. Jaykumar and another doctor may have overlapping
+contact details.
+
+Expected behaviour:
+
+- Detect shared or conflicting contact numbers.
+- Avoid merging unrelated professionals.
+- Verify using independent professional evidence.
+
+SCENARIO 5
+
+A hospital has 30 doctors and one reception number.
+
+Expected behaviour:
+
+- Create one facility.
+- Retain distinct doctor identities.
+- Associate the reception number with the facility.
+- Do not classify it as 30 individual direct doctor numbers.
+
+SCENARIO 6
+
+A doctor works at three hospitals.
+
+Expected behaviour:
+
+- Retain one verified professional identity.
+- Associate three distinct facility affiliations.
+- Preserve branch-level location and appointment information.
+
+SCENARIO 7
+
+A doctor has no reliable online presence.
+
+Expected behaviour:
+
+- Preserve available sales information.
+- Do not fabricate qualifications or business contacts.
+- Suggest appropriate verification questions.
+- Avoid marking the doctor as nonexistent.
+
+These examples are regression scenarios.
+
+Revalidate current facts from available evidence.
+Do not hardcode expected professional information.
+
+============================================================
+35. END-TO-END USER ACCEPTANCE SCENARIOS
+============================================================
+
+The completed application must support conversations like these.
+
+CONVERSATION 1
+
+User:
+Find 50 cardiologists in Vadodara.
+
+User:
+Show only hospital owners.
+
+User:
+Remove doctors with less than 10 years of experience.
+
+User:
+Show only those with verified business contacts.
+
+User:
+Which five doctors should I visit first?
+
+User:
+Research the second doctor.
+
+User:
+Prepare a personalized DKAI sales pitch.
+
+User:
+What if he already has hospital software?
+
+User:
+Export the remaining qualified leads.
+
+CONVERSATION 2
+
+User:
+I want to sell our Orthopedic AI model in Maharashtra.
+
+User:
+Find the most suitable customers.
+
+User:
+Exclude Mumbai.
+
+User:
+Only show private hospital owners and senior orthopedic surgeons.
+
+User:
+Give me 20 additional prospects.
+
+User:
+Compare the top five.
+
+User:
+Generate a meeting strategy for each.
+
+CONVERSATION 3
+
+User:
+I am currently in Alkapuri.
+
+User:
+Find 10 doctors within 5 km.
+
+User:
+I have four hours available.
+
+User:
+Prepare a realistic visit plan.
+
+User:
+Exclude doctors already contacted by our team.
+
+CONVERSATION 4
+
+User:
+Find 100 dermatologists across Gujarat.
+
+User:
+Only include those who own clinics.
+
+User:
+Show me the ones offering cosmetic treatments.
+
+User:
+Which of them are relevant for DKAI's AI-assisted documentation?
+
+User:
+Generate an Excel file with professional contacts and sources.
+
+CONVERSATION 5
+
+User:
+Find hospitals in Kolkata with more than 100 beds.
+
+User:
+Exclude government hospitals.
+
+User:
+Find the available hospital administrators and medical directors.
+
+User:
+Explain the potential business opportunity for each hospital.
+
+CONVERSATION 6
+
+User:
+Mujhe Dehradun mein 20 naye doctor chahiye jinko hum AI sell
+kar sakte hain.
+
+User:
+Jinka khud ka clinic hai sirf unko dikhao.
+
+User:
+Jinke number nahi hain unko hata do.
+
+User:
+Top 5 ki complete research karo.
+
+User:
+Ab inke liye pitch bana do.
+
+CONVERSATION 7
+
+User:
+Find 100 doctors in a small locality with at least 30 years of
+experience and verified professional email addresses.
+
+Expected behaviour:
+
+- Apply every mandatory filter.
+- Return only supported matches.
+- Explain the shortfall.
+- Do not fabricate missing doctors.
+- Offer optional broader search alternatives.
+
+============================================================
+36. IMPLEMENTATION QUALITY REQUIREMENTS
+============================================================
+
+Maintain clean, modular and extensible code.
+
+Consider a structure similar to:
+
+app/
+    api/
+        discovery.py
+        research.py
+        export.py
+        location.py
+
+    agents/
+        orchestrator.py
+        query_interpreter.py
+        regional_discovery.py
+        doctor_research.py
+        product_matching.py
+        sales_intelligence.py
+
+    sources/
+        registry.py
+        government.py
+        hospital.py
+        professional.py
+        web_research.py
+
+    extraction/
+        pdf_parser.py
+        excel_parser.py
+        html_parser.py
+        contact_extractor.py
+
+    validation/
+        identity.py
+        contacts.py
+        geography.py
+        deduplication.py
+        evidence.py
+        filters.py
+
+    services/
+        scoring.py
+        session.py
+        export_service.py
+        visit_planner.py
+        usage_tracker.py
+
+    prompts/
+        discovery.txt
+        doctor_research.txt
+        product_matching.txt
+        sales_strategy.txt
+        verification.txt
+
+    schemas/
+        prospect.py
+        search.py
+        evidence.py
+
+    tests/
+
+Adapt this structure to the existing repository.
+
+Do not create unnecessary files or abstractions.
+
+Use modular prompt sections loaded according to the active task.
+
+Avoid placing every possible instruction into a single oversized
+system prompt.
+
+Prefer deterministic logic for structured business rules.
+
+Avoid hardcoded examples in production responses.
+
+============================================================
+37. IMPLEMENTATION PHASES
+============================================================
+
+PHASE 1
+Audit the existing application and identify reusable components.
+
+PHASE 2
+Validate current official API documentation and source availability.
+
+PHASE 3
+Implement geographical normalization and structured query parsing.
+
+PHASE 4
+Implement the nationwide configurable source registry.
+
+PHASE 5
+Implement government dataset and permitted website extraction.
+
+PHASE 6
+Implement identity resolution, contact validation and deduplication.
+
+PHASE 7
+Implement Perplexity Agent API enrichment.
+
+PHASE 8
+Implement product-based discovery and DKAI business matching.
+
+PHASE 9
+Implement transparent lead scoring.
+
+PHASE 10
+Implement the complete lead discovery UI.
+
+PHASE 11
+Implement conversational filtering and existing chatbot integration.
+
+PHASE 12
+Implement Excel import, comparison and export.
+
+PHASE 13
+Implement Near Me and Plan My Day with appropriate fallbacks.
+
+PHASE 14
+Implement error handling, cost controls, security and session isolation.
+
+PHASE 15
+Create and execute comprehensive regression tests.
+
+PHASE 16
+Perform real source validation and authorized live API smoke tests.
+
+PHASE 17
+Fix discovered issues and rerun regression tests.
+
+PHASE 18
+Complete documentation and final reporting.
+
+Do not abandon the implementation after completing an initial phase.
+
+If a particular source is inaccessible, continue implementing other
+authorized sources and provide a clear fallback.
+
+============================================================
+38. TEST EXECUTION AND VALIDATION
+============================================================
+
+Run all available offline and deterministic tests.
+
+Create realistic fixtures for:
+
+- Government PDF records.
+- Government Excel records.
+- HTML doctor listings.
+- Conflicting identities.
+- Multiple facilities.
+- Shared contacts.
+- Missing fields.
+- Duplicate records.
+- Invalid contacts.
+- Incomplete search results.
+- Product matching.
+- Geographic filtering.
+- Multi-turn follow-ups.
+
+Clearly distinguish:
+
+- Mocked tests.
+- Deterministic unit tests.
+- Integration tests.
+- Live website tests.
+- Live Agent API tests.
+- Human-reviewed accuracy evaluations.
+
+Do not claim that mocked tests prove real-world doctor discovery
+accuracy.
+
+Run live paid API tests only within an authorized budget.
+
+If API credentials are unavailable, complete all independent work
+and provide a ready-to-run live evaluation script.
+
+Do not silently skip failed tests.
+
+For every failure:
+
+1. Identify the root cause.
+2. Fix the underlying implementation.
+3. Add regression coverage.
+4. Rerun affected tests.
+5. Verify that existing behaviour remains intact.
+
+============================================================
+39. FINAL DELIVERABLES
+============================================================
+
+At completion provide:
+
+1. Existing codebase analysis.
+2. New architecture overview.
+3. List of modified files.
+4. List of newly created files.
+5. Functional Lead Discovery Agent.
+6. Functional natural language discovery.
+7. Functional structured search UI.
+8. Nationwide geography support.
+9. State-wise source registry.
+10. Functional source extraction adapters.
+11. Identity verification implementation.
+12. Contact verification implementation.
+13. Duplicate detection implementation.
+14. Existing sales sheet comparison.
+15. DKAI product-based customer discovery.
+16. Explainable lead priority scoring.
+17. Conversational filtering.
+18. Doctor detail panel.
+19. Integration with existing Sales Copilot.
+20. Excel export.
+21. Location-based discovery.
+22. Visit planning.
+23. Updated system prompts.
+24. Complete testing dataset.
+25. Actual test execution results.
+26. Field-level accuracy measurements when independently verified.
+27. Region-wise source availability report.
+28. Known limitations.
+29. Remaining external dependencies.
+30. Installation and execution instructions.
+31. Environment configuration example.
+32. Performance optimization explanation.
+33. API usage and cost observations when measured.
+34. Before-and-after screenshots where possible.
+35. Recommended future improvements.
+
+Create an implementation report indicating for every major feature:
+
+- Implemented.
+- Tested.
+- Partially implemented.
+- Requires external credentials.
+- Requires authorized source access.
+- Requires human validation.
+- Remaining limitations.
+
+Do not mark incomplete functionality as completed.
+
+Do not push code to GitHub or deploy without explicit authorization.
+
+============================================================
+40. FINAL SUCCESS CRITERIA
+============================================================
+
+The completed system should allow a salesperson to enter a request
+such as:
+
+"Tomorrow I am visiting Vadodara. Find 25 new cardiologists and
+dermatologists who own private clinics or hospitals, have more than
+10 years of professional experience, have publicly available business
+contact details and have not already been contacted by our sales team.
+
+Research their backgrounds, identify which DKAI products are relevant,
+rank them by business opportunity, recommend the five most suitable
+prospects, prepare personalized sales pitches and generate an Excel
+sheet containing all qualified leads."
+
+The application should intelligently execute this workflow using
+available, authorized and verifiable information.
+
+The system must prioritize:
+
+- Correct professional identity.
+- High-quality discovery.
+- Accurate geographical filtering.
+- Verified business contacts.
+- Transparent evidence.
+- Accurate professional information.
+- Relevant product matching.
+- Practical sales intelligence.
+- Cost efficiency.
+- Fast and responsive user experience.
+- Responsible data processing.
+- Honest reporting of missing information.
+
+The system should be capable of handling unexpected queries without
+depending exclusively on predefined examples.
+
+Our objective is to build a highly reliable AI-powered healthcare
+lead discovery and sales intelligence platform capable of supporting
+sales teams across India.
+
+Begin by exploring the repository and researching the available
+sources.
+
+Then implement the complete feature, execute tests, improve accuracy,
+resolve failures and provide the final working application.
+
+Do not stop after generating an implementation plan.
+
+
+
+
+Additional files Claude ko dena
+Is prompt ke saath ye resources Claude ko provide karna:
+Resource	Purpose
+India-Healthcare-Sources.html	Nationwide research sources and direct dataset links
+Existing DKAI DealSense repository	Existing chatbot integration
+Original sales Excel sheet	Duplicate detection and existing customer comparison
+Existing .env configuration	Perplexity Agent API access
+DKAI Website	Dynamic product research
+Expected accuracy targets
+Component	Target
+Doctor identity precision	95–100%
+Specialty matching	95–100%
+Contact attribution precision	98–100%
+Geographic filtering	98–100%
+Numeric filtering	100%
+Duplicate detection precision	95–100%
+Source attribution	98–100%
+Fabricated contact details	0
+Fabricated doctor profiles	0
+Excel export consistency	100%
+Ye targets hain. Actual accuracy independently verified testing ke baad hi establish hogi.
+Recommended first testing regions
+Main Claude ko nationwide architecture implement karne ke baad initially in regions par real-world testing karne ko bolunga.
+Region	Testing objective
+Vadodara	Existing doctor records se comparison
+Kolkata	Duplicate and ambiguous doctor identities
+Dehradun	Smaller city discovery
+Mumbai	High-volume discovery
+Bengaluru	Dynamic registration portals
+Chennai	Multi-part PDF extraction
+Kochi	Government Excel extraction
+Delhi	Hospital ownership and bed capacity
+Jaipur	Government scheme hospital data
+Shillong	Scanned document extraction
+Meri strongest recommendation: Claude ko specifically bolna ki sirf Perplexity Agent API ke system prompt ke through complete extraction implement na kare. Python-based extraction, deterministic validation, identity resolution aur Agent API research ko combine kare.
+
+Yahi combination tumhe 95–100% precision target ke closer le ja sakta hai, especially jab hume hundreds ya thousands of doctors handle karne hain.

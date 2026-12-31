@@ -1,0 +1,1919 @@
+{
+ "_about": "Source registry for Lead Discovery. method: search = the research model may look here; dataset = can be imported as a local file; lookup = a person or the research model checks one record; licensed = needs a contract. available and check show what this app saw on last_checked. Run python -m backend.discovery.datasets check to test them again.",
+ "sources": [
+  {
+   "id": "mohfw-ce",
+   "name": "Clinical establishments, state datasets (Ministry of Health and Family Welfare)",
+   "url": "https://clinicalestablishments.mohfw.gov.in/en/node/1390",
+   "category": "government",
+   "coverage": [
+    "Andhra Pradesh",
+    "Chhattisgarh",
+    "Delhi",
+    "Goa",
+    "Gujarat",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Nagaland",
+    "Tamil Nadu",
+    "Andaman and Nicobar Islands",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Ladakh",
+    "Lakshadweep",
+    "Puducherry",
+    "Rajasthan",
+    "Sikkim",
+    "Telangana",
+    "Uttar Pradesh",
+    "Uttarakhand"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "facility_type",
+    "address",
+    "district",
+    "pin",
+    "phone",
+    "email",
+    "person_in_charge",
+    "designation",
+    "beds"
+   ],
+   "reliability": "high",
+   "method": "dataset",
+   "formats": [
+    "pdf"
+   ],
+   "auth": "none",
+   "reuse": "The site allows reproduction only after permission by email, with the source named. Import stays off until GOV_DATASETS=1.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": "table-1",
+   "note": "File links are read again from this page at import time. Column names differ by state. Chhattisgarh was only a summary, and Meghalaya and Nagaland were scanned images, on the date checked."
+  },
+  {
+   "id": "karnataka-kpme",
+   "name": "KPME registered establishments",
+   "url": "https://kpme.karnataka.gov.in/AllapplicationList.aspx",
+   "category": "government",
+   "coverage": [
+    "Karnataka"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "facility_type",
+    "address",
+    "district"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "kerala-ce",
+   "name": "Kerala register of clinical establishments",
+   "url": "https://clinicalestablishments.kerala.gov.in/register-of-clinical-establishments/",
+   "category": "government",
+   "coverage": [
+    "Kerala"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "mp-nhs",
+   "name": "Madhya Pradesh nursing home and clinic directory",
+   "url": "https://nhs.mponline.gov.in/portal/services/NHS/EDirectory/FrmEdirectory.aspx",
+   "category": "government",
+   "coverage": [
+    "Madhya Pradesh"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "wb-health",
+   "name": "West Bengal hospital list",
+   "url": "https://www.wbhealth.gov.in/inner/AllHospital",
+   "category": "government",
+   "coverage": [
+    "West Bengal"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "odisha-ce",
+   "name": "Odisha clinical establishments",
+   "url": "http://dmetodisha.gov.in/clinical_establisment.html",
+   "category": "government",
+   "coverage": [
+    "Odisha"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "tripura-health",
+   "name": "Tripura government health facilities",
+   "url": "https://health.tripura.gov.in/health-facilities",
+   "category": "government",
+   "coverage": [
+    "Tripura"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "mizoram-health",
+   "name": "Mizoram health department",
+   "url": "https://health.mizoram.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Mizoram"
+   ],
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "datagov-hospitals",
+   "name": "Hospital directory, National Health Portal",
+   "url": "https://data.gov.in/catalog/hospital-directory-national-health-portal",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "csv",
+    "json"
+   ],
+   "auth": "free API key for bulk access",
+   "reuse": "Government Open Data License India. Old publication date, so check every record.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "datagov-centres",
+   "name": "All India health centres directory",
+   "url": "https://data.gov.in/catalog/all-india-health-centres-directory",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "csv",
+    "json"
+   ],
+   "auth": "free API key for bulk access",
+   "reuse": "Government Open Data License India. Old publication date, so check every record.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "abdm-hfr",
+   "name": "Health Facility Registry (ABDM)",
+   "url": "https://hfr.abdm.gov.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "facility_type",
+    "address"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "approved access for bulk use",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "abdm-hpr",
+   "name": "Healthcare Professionals Registry (ABDM)",
+   "url": "https://hpr.abdm.gov.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "registration"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "approved access for bulk use",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "nmc-imr",
+   "name": "Indian Medical Register (NMC)",
+   "url": "https://www.nmc.org.in/information-desk/indian-medical-register/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "registration",
+    "council",
+    "qualifications"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": "One doctor at a time, by name or number."
+  },
+  {
+   "id": "nabh",
+   "name": "NABH accredited organisations",
+   "url": "https://nabh.co/find-a-healthcare-organisation/",
+   "category": "accreditation",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "accreditation",
+    "city"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "nabl",
+   "name": "NABL accredited laboratories",
+   "url": "https://nabl-india.org/lab-accreditation-with-details/",
+   "category": "accreditation",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "accreditation",
+    "city"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "pmjay",
+   "name": "PM-JAY empanelled hospitals",
+   "url": "https://hospitals.pmjay.gov.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "facility_type",
+    "district",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "esic",
+   "name": "ESIC hospitals and tie-up panels",
+   "url": "https://www.esic.gov.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "cghs",
+   "name": "CGHS empanelled hospitals",
+   "url": "https://cghs.mohfw.gov.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "rj-rghs",
+   "name": "Rajasthan RGHS hospital list",
+   "url": "https://rghs.rajasthan.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Rajasthan"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "mh-mjpjay",
+   "name": "Maharashtra MJPJAY hospital list",
+   "url": "https://www.jeevandayee.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Maharashtra"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "kl-sha",
+   "name": "Kerala State Health Agency hospital list",
+   "url": "https://sha.kerala.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Kerala"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "tn-cmchis",
+   "name": "Tamil Nadu CMCHIS hospital list",
+   "url": "https://www.cmchistn.com/",
+   "category": "government",
+   "coverage": [
+    "Tamil Nadu"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "tg-aarogyasri",
+   "name": "Telangana Aarogyasri hospital list",
+   "url": "https://aarogyasri.telangana.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Telangana"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ap-ntrvs",
+   "name": "Andhra Pradesh Dr NTR Vaidya Seva hospital list",
+   "url": "https://drntrvaidyaseva.ap.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Andhra Pradesh"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ml-mhis",
+   "name": "Meghalaya MHIS hospital list",
+   "url": "https://www.mhis.org.in/",
+   "category": "government",
+   "coverage": [
+    "Meghalaya"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "nl-cmhis",
+   "name": "Nagaland CMHIS hospital list",
+   "url": "https://cmhis.nagaland.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Nagaland"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ar-cmaay",
+   "name": "Arunachal Pradesh CMAAY hospital list",
+   "url": "https://cmaay.com/",
+   "category": "government",
+   "coverage": [
+    "Arunachal Pradesh"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ga-ddssy",
+   "name": "Goa DDSSY hospital list",
+   "url": "https://www.ddssy.goa.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Goa"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "no connection",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "hr-health",
+   "name": "Haryana health department hospital list",
+   "url": "https://haryanahealth.gov.in/",
+   "category": "government",
+   "coverage": [
+    "Haryana"
+   ],
+   "specialties": [],
+   "fields": [
+    "facility",
+    "city",
+    "specialty"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "iadvl",
+   "name": "IADVL find a dermatologist",
+   "url": "https://public.iadvl.org/find-a-dermatologist",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Dermatologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "csi",
+   "name": "Cardiological Society of India",
+   "url": "https://csi.org.in/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Cardiologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "406",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "acc-india",
+   "name": "American College of Cardiology, India",
+   "url": "https://www.accindia.org/officebearers",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Cardiologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "api",
+   "name": "Association of Physicians of India",
+   "url": "https://apiindia.org/about/chapters-branches",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "General Physician",
+    "Internal Medicine Specialist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "fogsi",
+   "name": "FOGSI",
+   "url": "https://www.fogsi.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Gynecologist",
+    "Obstetrician"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "aios",
+   "name": "All India Ophthalmological Society",
+   "url": "https://www.aios.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Ophthalmologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "iap",
+   "name": "Indian Academy of Pediatrics",
+   "url": "https://iapindia.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Pediatrician",
+    "Neonatologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ioa",
+   "name": "Indian Orthopaedic Association",
+   "url": "https://www.ioaindia.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Orthopedic Surgeon"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "406",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "nsi",
+   "name": "Neurological Society of India",
+   "url": "https://www.neurosocietyindia.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Neurologist",
+    "Neurosurgeon"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "asi",
+   "name": "Association of Surgeons of India",
+   "url": "https://asiindia.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "General Surgeon"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "iria",
+   "name": "Indian Radiological and Imaging Association",
+   "url": "https://iria.org.in/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Radiologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "isccm",
+   "name": "Indian Society of Critical Care Medicine",
+   "url": "https://isccm.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Critical Care Specialist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "esi",
+   "name": "Endocrine Society of India",
+   "url": "https://www.endocrinesocietyindia.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Endocrinologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "rssdi",
+   "name": "RSSDI (diabetes)",
+   "url": "https://www.rssdi.in/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Diabetologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "isn",
+   "name": "Indian Society of Nephrology",
+   "url": "https://isn-india.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Nephrologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ismpo",
+   "name": "Indian Society of Medical and Paediatric Oncology",
+   "url": "https://www.ismpo.org/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Oncologist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ida",
+   "name": "Indian Dental Association",
+   "url": "https://www.ida.org.in/",
+   "category": "association",
+   "coverage": "India",
+   "specialties": [
+    "Dentist"
+   ],
+   "fields": [
+    "name",
+    "specialty",
+    "city",
+    "designation"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "dci",
+   "name": "Dental Council of India register",
+   "url": "https://dciindia.gov.in/DentistRegistered.aspx",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [
+    "Dentist"
+   ],
+   "fields": [
+    "name",
+    "registration"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "nch",
+   "name": "National Register of Homoeopathy",
+   "url": "https://nrh.nch.org.in/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [
+    "Homeopathic Doctor"
+   ],
+   "fields": [
+    "name",
+    "registration"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "ncism",
+   "name": "NCISM (Ayurveda, Unani, Siddha)",
+   "url": "https://ncismindia.org/",
+   "category": "government",
+   "coverage": "India",
+   "specialties": [
+    "Ayurvedic Doctor",
+    "Unani Doctor"
+   ],
+   "fields": [
+    "name",
+    "registration"
+   ],
+   "reliability": "high",
+   "method": "lookup",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "406",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "apollo",
+   "name": "Apollo Hospitals doctors",
+   "url": "https://www.apollohospitals.com/doctors",
+   "category": "hospital",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "qualifications",
+    "experience",
+    "facility"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "manipal",
+   "name": "Manipal Hospitals",
+   "url": "https://www.manipalhospitals.com/",
+   "category": "hospital",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "qualifications",
+    "experience",
+    "facility"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "fortis",
+   "name": "Fortis doctors",
+   "url": "https://www.fortishealthcare.com/doctors",
+   "category": "hospital",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "qualifications",
+    "experience",
+    "facility"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "narayana",
+   "name": "Narayana Health",
+   "url": "https://www.narayanahealth.org/",
+   "category": "hospital",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "qualifications",
+    "experience",
+    "facility"
+   ],
+   "reliability": "high",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Check the site terms before copying records. Facts are cited with a link.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "practo",
+   "name": "Practo",
+   "url": "https://www.practo.com/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "403",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": "Its rules file refuses programs, so this app never opens it. A search result may still mention it."
+  },
+  {
+   "id": "justdial",
+   "name": "Justdial",
+   "url": "https://www.justdial.com/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "medindia",
+   "name": "Medindia",
+   "url": "https://www.medindia.net/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "eka",
+   "name": "Eka Care",
+   "url": "https://www.eka.care/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "lybrate",
+   "name": "Lybrate",
+   "url": "https://www.lybrate.com/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": false,
+   "check": "301",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": "Redirect only on the date checked."
+  },
+  {
+   "id": "hexahealth",
+   "name": "HexaHealth",
+   "url": "https://www.hexahealth.com/",
+   "category": "directory",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "specialty",
+    "facility",
+    "experience",
+    "city"
+   ],
+   "reliability": "low",
+   "method": "search",
+   "formats": [
+    "html"
+   ],
+   "auth": "none",
+   "reuse": "Commercial directory. Use only to find a lead, link to the page, and confirm with an official source.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [
+    "agent-web"
+   ],
+   "parser": null,
+   "note": ""
+  },
+  {
+   "id": "veeva",
+   "name": "Veeva OpenData (optional, licensed)",
+   "url": "https://www.veeva.com/products/opendata-asia-pacific/",
+   "category": "commercial",
+   "coverage": "India",
+   "specialties": [],
+   "fields": [
+    "name",
+    "facility",
+    "specialty"
+   ],
+   "reliability": "licensed",
+   "method": "licensed",
+   "formats": [
+    "html"
+   ],
+   "auth": "commercial licence",
+   "reuse": "Only under a signed licence. Export it as CSV or XLSX and load it as a sales sheet or a local dataset.",
+   "last_checked": "2026-12-31",
+   "available": true,
+   "check": "200",
+   "fallback": [],
+   "parser": null,
+   "note": ""
+  }
+ ],
+ "domains": {
+  "directory": [
+   "practo.com",
+   "justdial.com",
+   "medindia.net",
+   "eka.care",
+   "lybrate.com",
+   "hexahealth.com",
+   "credihealth.com",
+   "sehat.com",
+   "drlogy.com",
+   "skedoc.com",
+   "clinicspots.com",
+   "bajajfinservhealth.in",
+   "sulekha.com",
+   "indiamart.com",
+   "quickerala.com",
+   "doctoriduniya.com",
+   "threebestrated.in",
+   "whatclinic.com",
+   "docindia.org",
+   "vaidam.com",
+   "apollo247.com",
+   "mfine.co",
+   "docprime.com",
+   "magicpin.in",
+   "asklaila.com",
+   "yellowpages.in",
+   "ratemds.com",
+   "joonsquare.com"
+  ],
+  "profile": [
+   "linkedin.com",
+   "facebook.com",
+   "instagram.com",
+   "x.com",
+   "twitter.com",
+   "youtube.com",
+   "researchgate.net",
+   "orcid.org",
+   "wikipedia.org",
+   "pubmed.ncbi.nlm.nih.gov"
+  ],
+  "hospital": [
+   "apollohospitals.com",
+   "manipalhospitals.com",
+   "fortishealthcare.com",
+   "narayanahealth.org",
+   "maxhealthcare.in",
+   "medanta.org",
+   "kokilabenhospital.com",
+   "starhospitals.in",
+   "yashodahospitals.com",
+   "kimshospitals.com",
+   "asterhospitals.in",
+   "sterlinghospitals.com",
+   "cimsre.com",
+   "zydushospitals.com",
+   "wockhardthospitals.com",
+   "rainbowhospitals.in",
+   "carehospitals.com",
+   "amrihospitals.in",
+   "hcgoncology.com",
+   "cloudninecare.com",
+   "bhaktivedantahospital.com",
+   "sahyadrihospital.com",
+   "rubyhall.com",
+   "jehangirhospital.com",
+   "aiims.edu",
+   "cmch-vellore.edu"
+  ],
+  "association": [],
+  "accreditation": [
+   "nabh.co",
+   "nabl-india.org"
+  ],
+  "government": [
+   "nmc.org.in",
+   "cmchistn.com",
+   "mhis.org.in"
+  ]
+ }
+}

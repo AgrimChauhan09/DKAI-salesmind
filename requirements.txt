@@ -1,1 +1,8 @@
-# DKAI Chat uses only what comes with Python. Nothing to install.
+# Agent Mode needs these two. The chat itself uses only what comes with Python.
+openpyxl>=3.1
+phonenumbers>=8.13
+# Presentations: the PowerPoint file, the PDF and the preview pictures. Without these the chat still works.
+python-pptx>=1.0
+fpdf2>=2.8
+pypdfium2>=4.30
+pillow>=10

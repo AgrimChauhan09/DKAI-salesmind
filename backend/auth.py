@@ -1,12 +1,14 @@
-"""Accounts, logins and saved chats, kept in two Milvus collections.
+"""Accounts, logins and saved chats, kept in three Milvus collections.
 
 Forgot a password? Run in the project folder: python -m backend.auth name@example.com"""
 import hashlib, hmac, json, re, secrets, threading, time
 from . import milvus
 
-USERS, CHATS = 'dkai_users', 'dkai_conversations'
+USERS, CHATS, PROFILES = 'dkai_users', 'dkai_conversations', 'dkai_profiles'
 # Field name and text size in bytes. 0 is a whole number.
 USER_FIELDS = dict(id=64,email=400,name=400,password=300,created=0,logins=8000)
+# The phone number came later. It has its own collection, so accounts made before it stay as they are.
+PROFILE_FIELDS = dict(id=64,phone=60)
 # Milvus keeps at most 65,535 bytes in one field, so a long chat is stored as several numbered parts.
 CHAT_FIELDS = dict(id=200,user=64,chat=64,title=1000,version=0,part=0,parts=0,data=65535)
 PART = 16000   # characters. One takes at most four bytes.
@@ -23,10 +25,10 @@ class Denied(Exception):
     """A login problem that is safe to show."""
 
 def setup():
-    """Create the two collections once."""
+    """Create the collections once."""
     with lock:
         if not state['ready']:
-            for name,fields in ((USERS,USER_FIELDS),(CHATS,CHAT_FIELDS)):
+            for name,fields in ((USERS,USER_FIELDS),(CHATS,CHAT_FIELDS),(PROFILES,PROFILE_FIELDS)):
                 if milvus.create(name,fields): print('Created Milvus collection',name,flush=True)
             state['ready'] = True
 
@@ -49,6 +51,17 @@ def email_of(data):
     email = text(data,'email',200).strip().lower()
     if not EMAIL.fullmatch(email): raise ValueError('Enter a valid email address.')
     return email
+def name_of(data):
+    name = ' '.join(''.join(c if c.isprintable() else ' ' for c in text(data,'name',80)).split())
+    if not name: raise ValueError('Enter your name.')
+    return name
+def phone_of(data):
+    """One clear way to write a number, because it is printed on the last slide. Ten digits alone are an Indian mobile number."""
+    raw = text({'phone number':data.get('phone')},'phone number',40); digits = re.sub(r'\D','',raw)
+    if not re.fullmatch(r'\s*\+?[\d\s().-]+',raw): raise ValueError('Enter a valid phone number.')
+    if m:=re.fullmatch(r'(?:91|0)?([6-9]\d{4})(\d{5})',digits): return f'+91 {m[1]} {m[2]}'
+    if raw.strip()[0]!='+' or not 8<=len(digits)<=15: raise ValueError('Enter a valid phone number with the country code, for example +91 98765 43210.')
+    return ' '.join(raw.split())
 def strong(password):
     if len(password)<8: raise ValueError('Use a password with at least 8 characters.')
     return password
@@ -62,6 +75,10 @@ def find(user):
     return dict({f:rows[0][f] for f in USER_FIELDS},created=int(rows[0]['created']),logins=json.loads(rows[0]['logins'])) if rows else None
 def store(row): milvus.put(USERS,[dict(row,logins=json.dumps(row['logins']))])
 
+def phone(user):
+    rows = milvus.query(PROFILES,f'id == "{user}"',['id','phone'],1)
+    return rows[0]['phone'] if rows else ''
+
 def start(row):
     """Open a login. Only a hash of the token is stored."""
     token, now = row['id']+'.'+secrets.token_urlsafe(32), time.time()
@@ -70,11 +87,11 @@ def start(row):
     return token
 
 def signup(data):
-    name, email, password = text(data,'name',80).strip(), email_of(data), strong(text(data,'password',200))
-    if not name: raise ValueError('Enter your name.')
+    name, email, number, password = name_of(data), email_of(data), phone_of(data), strong(text(data,'password',200))
     secret = hashed(password)
     with writing:
         if find(user_id(email)): raise ValueError('This email already has an account. Log in instead.')
+        milvus.put(PROFILES,[dict(id=user_id(email),phone=number)])
         return start(dict(id=user_id(email),email=email,name=name,password=secret,created=int(time.time()),logins={}))
 
 def login(data):
@@ -112,9 +129,21 @@ def user(token):
         if key in seen: return seen[key][0]
     row = find(owner(token))
     if not row or row['logins'].get(key,0)<=now: return None
-    me = {k:row[k] for k in ('id','name','email')}
+    me = dict({k:row[k] for k in ('id','name','email')},phone=phone(row['id']))
     with lock: seen[key] = (me,now+KEEP)
     return me
+
+def update(user,data):
+    """Change the name and phone number. The email is the login, so it stays."""
+    name, number = name_of(data), phone_of(data)
+    with writing:
+        row = find(user)
+        if not row: raise ValueError('This account no longer exists.')
+        milvus.put(PROFILES,[dict(id=user,phone=number)])
+        if row['name']!=name: store(dict(row,name=name))
+    with lock:
+        for k in [k for k,v in seen.items() if v[0]['id']==user]: del seen[k]
+    return dict(id=user,name=name,email=row['email'],phone=number)
 
 # Every chat request names the user, so one account can never reach another account's chats.
 def newest(user):
