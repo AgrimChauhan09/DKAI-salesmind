@@ -171,11 +171,19 @@ function drawReply(feed,d,last){
  else(d.suggestions||[]).forEach(t=>node(next,'button',t).onclick=()=>ask(current,t))
 }
 function drawWaiting(feed){
+ const job=pending.get(current.id),live=node(feed,'article','','bot'),text=node(live,'div','','body');live.hidden=true;
  const el=node(feed,'article','','bot waiting');el.setAttribute('role','status');
  const dots=node(el,'span','','dots');for(let i=0;i<3;i++)node(dots,'i');
- const job=pending.get(current.id);node(el,'span',job.action==='research'?'Researching the doctor. This can take a few minutes.':'Working on your answer.');
+ const label=node(el,'span');
  // A real clock, so a long wait does not look frozen.
- const clock=node(el,'span','','clock');clock.ariaHidden='true';job.tick=()=>clock.textContent=Math.round((Date.now()-job.began)/1000)+'s';job.tick()
+ const clock=node(el,'span','','clock');clock.ariaHidden='true';job.tick=()=>clock.textContent=Math.round((Date.now()-job.began)/1000)+'s';job.tick();
+ job.show=()=>{
+ // A table row is drawn once it is complete.
+ const ready=job.text.replace(/(^|\n)\|[^\n]*$/,''),wait=job.text?'Writing the answer.':job.step?job.step+'.':job.action==='research'?'Researching the doctor. This can take a few minutes.':'Working on your answer.';
+ if(label.textContent!==wait)label.textContent=wait;
+ live.hidden=!ready;text.replaceChildren();markdown(text,ready,new Map())
+ };
+ job.show()
 }
 function drawRetry(feed,m){
  const el=node(feed,'article','','bot');node(el,'div',m.error||'This question has no saved reply.','note');
@@ -194,12 +202,19 @@ async function ask(s,text,action='chat'){
  if(pending.has(s.id))return;
  if(!ready)return notReady();
  // Everything sent comes from this chat's own record.
- const message={role:'user',text,action},job={control:new AbortController(),began:Date.now(),action};
- const body={messages:[...Store.turns(s),{role:'user',content:text}],lead:s.lead,previous:s.evidence,sources:s.known,memory:s.memory,action};
+ const message={role:'user',text,action},job={control:new AbortController(),began:Date.now(),action,text:'',step:''};
+ const body={messages:[...Store.turns(s),{role:'user',content:text}],lead:s.lead,previous:s.evidence,sources:s.known,memory:s.memory,action,stream:true};
  s.view.push(message);s.updated=Date.now();autoTitle(s,text);pending.set(s.id,job);save(s);
  if(s===current){draw();toEnd()}else drawList();
  try{
- const d=await Api.post('/chat',body,job.control.signal);
+ const d=await Api.post('/chat',body,job.control.signal,piece=>{
+ if(pending.get(s.id)!==job)return;
+ if(piece.step)job.step=piece.step;
+ job.text+=piece.text||'';
+ if(s!==current)return;
+ // Follow the text only while the reader is at the end. Scrolling up to read stops it.
+ const follow=behind()<80;job.show();if(follow)toEnd();else nearEnd()
+ });
  if(pending.get(s.id)!==job)return;
  // Another doctor's details were pasted here. Move the message to a chat of its own.
  if(d.new_lead&&!s.temp){
@@ -220,12 +235,19 @@ async function ask(s,text,action='chat'){
  if(err.login){openAuth(false);authError(err.message)}
  }
  pending.delete(s.id);s.updated=Date.now();save(s);
- if(s===current){draw();const el=$('feed').children;el[el.length-2]?.scrollIntoView({block:'start'});nearEnd()}
+ if(s===current){
+ // Text that was already being read must not jump when the final reply replaces it.
+ const at=$('scroll').scrollTop;draw();
+ if(job.text)$('scroll').scrollTop=at;else{const el=$('feed').children;el[el.length-2]?.scrollIntoView({block:'start'})}
+ nearEnd()
+ }
  else{unread.add(s.id);drawList()}
 }
 function halt(){
- const m=current.view.at(-1);stop(current);
- if(m?.role==='user')m.error='Stopped waiting. The API may still finish and charge for this request.';
+ const m=current.view.at(-1),text=pending.get(current.id)?.text.trim();stop(current);
+ // Keep what was already written.
+ if(text)current.view.push({role:'bot',d:{answer:text,partial:true,sources:[],suggestions:[]}});
+ else if(m?.role==='user')m.error='Stopped waiting. The API may still finish and charge for this request.';
  save(current);draw()
 }
 $('form').onsubmit=e=>{

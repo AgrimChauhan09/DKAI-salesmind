@@ -9,13 +9,28 @@ Theme.apply();
 
 const Api={
  user:null,expired(){},
- async post(path,data={},signal){
+ // With live, pieces of the reply are passed to it as they arrive. The full reply is still returned at the end.
+ async post(path,data={},signal,live){
  // The account id goes with every request, so an old tab cannot write into another account.
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,user:this.user?.id}),signal});
- const d=await r.json();
+ const d=live&&r.headers?.get('Content-Type')?.startsWith('text/event-stream')?await this.read(r.body.getReader(),live):await r.json();
  if(r.status===401&&this.user)this.expired();
  if(!r.ok)throw Object.assign(Error(d.error||'Request rejected'),{login:d.login});
  return d
+ },
+ async read(from,live){
+ const words=new TextDecoder();let rest='';
+ for(;;){
+ const {done,value}=await from.read();
+ if(done)throw Error('The reply stopped early. Try again.');
+ const parts=(rest+words.decode(value,{stream:true})).split('\n\n');rest=parts.pop();
+ for(const part of parts){
+ const d=JSON.parse(part.slice(6));
+ if(d.error)throw Error(d.error);
+ if(d.done)return d.done;
+ live(d)
+ }
+ }
  }
 };
 

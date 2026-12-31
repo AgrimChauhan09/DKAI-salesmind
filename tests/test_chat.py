@@ -42,7 +42,15 @@ class Request(unittest.TestCase):
         # The old prompt capped follow-ups at 180 words, which made objection answers too thin.
         self.assertNotIn('180 words',app.PROMPT)
         brief=router.PLAYBOOKS['research_doctor']
-        for label in ('## About the doctor','## How DKAI matches','## How to continue the pitch','How it fits their day','Second option','If they are unsure','If they say no'): self.assertIn(label,brief)
+        for label in ('## About the doctor','## How DKAI matches','## How to continue the pitch','| DKAI tool | Helps with | Match |','Pitch first','If they are unsure','If they say no'): self.assertIn(label,brief)
+
+    def test_match_flags(self):
+        self.assertEqual(leads.match_flags(lead())[1:],['Cardiovascular model [D2]: 🟢 100%','DKAI Health platform [D1]: 🟡 60%'])
+        self.assertIn('Arthritis model [D5]: 🟢 80%',leads.brief(lead(category='Orthopedic')))
+        self.assertIn('Specialty AI tool (none for this category): 🔴 0%',leads.brief(lead(category='Dentist')))
+        self.assertNotIn('Cardiovascular model [D2]: 🟢',leads.brief(lead(),dict(rejected_products=['Cardiovascular model'])))
+        for unknown in (None,lead(category=''),lead(category='Super Specialist')):
+            with self.subTest(unknown): self.assertIn('any other = Specialty AI tool',leads.brief(unknown))
 
 class Router(unittest.TestCase):
     good=dict(intents=['objection'],safety='ok',new_doctor='',needs_web=False,question='Why?',numbers={})
@@ -218,6 +226,30 @@ class Reply(unittest.TestCase):
         with self.assertRaises(ValueError): app.parse({})
     def test_partial(self): self.assertTrue(app.parse(dict(out('Hi'),status='incomplete'))['partial'])
 
+class Stream(unittest.TestCase):
+    def lines(self,*events): return [x for e in events for x in (f"event: {e['type']}\n".encode(),b'data: '+json.dumps(e).encode()+b'\n',b'\n')]
+    def run_stream(self,text,size=1,end='response.completed'):
+        got=[]; parts=[dict(type='response.output_text.delta',delta=text[i:i+size]) for i in range(0,len(text),size)]
+        with patch.object(app.time,'monotonic',side_effect=range(1,99999)):
+            data=app.read_stream(self.lines(dict(type='response.reasoning.search_queries',queries=['x']),*parts,dict(type=end,response=out(text))),got.append)
+        return data,got[0],''.join(g.get('text','') for g in got)
+    def test_text_without_hidden_parts(self):
+        answer='## A\nFact one [4], and two [D1][W2]. Use `code` [link].\n| a | b |\nEnd'
+        for size in (1,3,50):
+            with self.subTest(size):
+                data,first,shown=self.run_stream(answer+block('next',['q?'])+block('memory',{}),size)
+                self.assertEqual(first,dict(step='Searching the web')); self.assertIn('dkai-memory',app.text_of(data))
+                self.assertTrue('## A\nFact one, and two. Use `code` [link].\n| a | b |\nEnd'.startswith(shown)); self.assertNotIn('dkai',shown)
+        self.assertTrue(self.run_stream(answer+block('next',['q?']))[2].endswith('End'))
+    def test_private_text_stops(self):
+        secret=app.PRIVATE_LINES[0]; self.assertLess(len(self.run_stream('Hello. '+secret+' more')[2]),50)
+    def test_failures(self):
+        for events in ((),(dict(type='response.failed',error=dict(code='x')),),(dict(type='response.output_text.delta',delta='Hi'),)):
+            with self.subTest(events),patch('builtins.print'),self.assertRaises(RuntimeError): app.read_stream(self.lines(*events),lambda e:None)
+    def test_output_fallback(self):
+        item=out('Hi')['output'][-1]
+        self.assertEqual(app.text_of(app.read_stream(self.lines(dict(type='response.output_item.done',item=item),dict(type='response.incomplete',response=dict(status='incomplete'))),print)),'Hi')
+
 class Fake:
     """Stands in for Milvus. Knows only the few requests this app makes."""
     def __init__(self): self.tables={}; self.fail=None
@@ -378,6 +410,7 @@ class Http(Base):
                     self.assertEqual(send('/chats',None,cookie,Host='evil.example')[0],403); self.assertEqual(send('/login',dict(Accounts.a,password='nope-nope'))[0],403)
                     self.assertEqual(send('/dkai.db')[0],404); send('/logout',dict(x=1),cookie); self.assertEqual(send('/chats',None,cookie)[0],401)
             finally: server.shutdown()
+    def test_no_clash_with_python(self): self.assertIs(app.Handler.finish,app.BaseHTTPRequestHandler.finish)
     def test_http(self):
         with app.ThreadingHTTPServer(('127.0.0.1',0),app.Handler) as server:
             threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -393,6 +426,15 @@ class Http(Base):
             with patch.object(app,'KEY',''),patch.object(app,'PORT',port):
                 self.assertEqual(send(origin)[0],503); self.assertEqual(send('https://outside.example')[0],403)
                 with patch.object(app,'KEY','test'),patch.object(app,'chat',return_value={'answer':'ok'}): self.assertEqual(send(origin),(200,{'answer':'ok'}))
+                def live(chat):
+                    with patch.object(app,'KEY','test'),patch.object(app,'chat',side_effect=chat):
+                        c=http.client.HTTPConnection('127.0.0.1',port,timeout=4)
+                        c.request('POST','/chat',json.dumps(dict(user=me,stream=True)),{'Content-Type':'application/json','Origin':origin,'Cookie':'dkai_login='+token})
+                        r=c.getresponse(); return r.status,r.getheader('Content-Type'),r.read()
+                def good(data,emit): emit(dict(text='Hi')); return dict(answer='Hi all')
+                def bad(data,emit): emit(dict(text='Hi')); raise RuntimeError('x')
+                self.assertEqual(live(good),(200,'text/event-stream; charset=utf-8',b'data: {"text": "Hi"}\n\ndata: {"done": {"answer": "Hi all"}}\n\n'))
+                self.assertIn(b'"error"',live(bad)[2]); self.assertEqual(live(app.URLError('x'))[0],504)
                 for error,status in ((app.HTTPError('u',429,'x',{},None),502),(app.URLError('x'),504),(TimeoutError(),504),(ValueError('x'),400),(KeyError('x'),502)):
                     with self.subTest(error),patch.object(app,'KEY','test'),patch.object(app,'chat',side_effect=error): self.assertEqual(send(origin)[0],status)
 

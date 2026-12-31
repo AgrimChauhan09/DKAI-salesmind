@@ -137,11 +137,56 @@ def parse(data,lead=None,previous=None,route=None,known=None,memory=None,reporte
 def refuse(kind):
     return dict(refused=True,answer=router.REFUSALS[kind],sources=[],suggestions=router.DEFAULT_NEXT if kind!='secret' else [])
 
-def call(body,timeout=400):
+class Gone(Exception):
+    """The page closed the connection, for example after Stop."""
+
+HIDDEN = '```dkai-'
+GUARD = [l[:40] for l in PRIVATE_LINES]
+def visible(text):
+    """The part of an unfinished answer that is safe to show now, or None to show nothing more.
+
+    Hidden blocks and private text stay out. Source numbers are left out until the final reply links them."""
+    if any(l in text for l in GUARD) or (KEY and KEY[:12] in text): return None
+    text = text.split(HIDDEN)[0]
+    # The end may be the start of a hidden block or of a source number, so it waits for the next piece.
+    for n in range(len(HIDDEN)-1,0,-1):
+        if text.endswith(HIDDEN[:n]): text = text[:-n]; break
+    return re.sub(r' *\[[DW\d, ]*$','',re.sub(r' *\[[DW]?\d+(?:\s*,\s*[DW]?\d+)*\]','',text)).rstrip()
+
+STEPS = {'response.reasoning.search_queries':'Searching the web','response.reasoning.fetch_url_queries':'Reading pages'}
+def read_stream(lines,emit):
+    """Pass on progress and new text as it arrives. Returns the full response from the last event."""
+    text, sent, last, items, open_ = '', '', 0, [], True
+    for line in lines:
+        if not line.startswith(b'data:'): continue
+        line = line[5:].strip()
+        if not line or line==b'[DONE]': continue
+        event = json.loads(line); kind = event.get('type')
+        if kind in STEPS: emit(dict(step=STEPS[kind]))
+        elif kind=='response.output_item.added' and text and (event.get('item') or {}).get('type')=='message': text += '\n'
+        elif kind=='response.output_item.done': items.append(event.get('item') or {})
+        elif kind=='response.output_text.delta':
+            text += event.get('delta') or ''
+            # A few updates a second look smooth and keep the page light.
+            if not open_ or time.monotonic()-last<.08: continue
+            shown = visible(text)
+            open_ = shown is not None
+            if open_ and shown.startswith(sent) and shown!=sent:
+                emit(dict(text=shown[len(sent):])); sent, last = shown, time.monotonic()
+        elif kind in ('response.completed','response.incomplete'):
+            data = event.get('response') or {}
+            return data if data.get('output') else dict(data,output=items)
+        elif kind in ('response.failed','response.cancelled'):
+            print('Stream ended:',kind,(event.get('error') or {}).get('code',''),flush=True)
+            raise RuntimeError(kind)
+    raise RuntimeError('The stream ended early.')
+
+def call(body,timeout=400,emit=None):
+    if emit: body=dict(body,stream=True)
     req=Request(URL,json.dumps(body).encode(),{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'})
     start=time.monotonic()
     with urlopen(req,timeout=timeout) as response:
-        data=json.load(response)
+        data=read_stream(response,emit) if emit else json.load(response)
     # Real usage for debugging. No message text is printed.
     use=data.get('usage') or {}
     print(f"{body['model']}: {time.monotonic()-start:.1f}s, {use.get('input_tokens','?')} in, {use.get('output_tokens','?')} out, cost ${(use.get('cost') or {}).get('total_cost','?')}, {data.get('status','?')}",flush=True)
@@ -173,7 +218,8 @@ def add_details(lead,found):
     elif lead['notes']: new['notes'] = lead['notes']
     return new
 
-def chat(data):
+def chat(data,emit=None):
+    """One reply. With emit, progress and text are also passed on while the model is still writing."""
     turns, lead, known = turns_of(data.get('messages')), leads.clean_lead(data.get('lead')), known_sources(data.get('sources'))
     memory, action = session.clean(data.get('memory')), data.get('action')
     # The form is newer than a stage mentioned earlier in the chat.
@@ -199,7 +245,7 @@ def chat(data):
     if 'no_contact' in route['intents']: memory['do_not_contact'] = True
     # On a first brief with no notes, the rep has not reported any reaction yet.
     reported = 'research_doctor' not in route['intents'] or bool(lead and lead['notes'])
-    return dict(parse(call(payload(turns,lead,route,known,memory)),lead,data.get('previous'),route,known,memory,reported),lead=lead)
+    return dict(parse(call(payload(turns,lead,route,known,memory),emit=emit),lead,data.get('previous'),route,known,memory,reported),lead=lead)
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -235,6 +281,22 @@ class Handler(BaseHTTPRequestHandler):
         for k,v in (extra or {}).items(): self.send_header(k,v)
         self.end_headers()
         if self.command!='HEAD': self.wfile.write(content)
+    streaming = False
+    def event(self,value):
+        """Send one piece of a live reply. The headers go out with the first piece, so earlier errors keep their own status."""
+        try:
+            if not self.streaming:
+                self.streaming = True
+                self.send_response(200)
+                for k,v in {'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-store, no-transform','X-Accel-Buffering':'no','X-Content-Type-Options':'nosniff','Connection':'close'}.items(): self.send_header(k,v)
+                self.end_headers()
+            self.wfile.write(b'data: '+json.dumps(value).encode()+b'\n\n'); self.wfile.flush()
+        except OSError as e: raise Gone() from e
+    def last(self,code,value):
+        """The last piece of a live reply, or a normal reply if nothing was sent yet."""
+        if not self.streaming: return self.reply(code,value)
+        try: self.event(dict(done=value) if code==200 else value)
+        except Gone: pass
     def away(self,e):
         print(e,flush=True)
         self.reply(503,dict(error='The chat database is not available right now. Try again in a minute.'))
@@ -295,16 +357,18 @@ class Handler(BaseHTTPRequestHandler):
             # Only when GUEST_MESSAGES or GUEST_TOTAL is set.
             if guest and config.PUBLIC and not (guest_each.take(self.visitor()) and guest_all.take('all')):
                 return self.reply(403,dict(error='You have used the free guest messages. Log in to continue.',login=True))
-            self.reply(200,chat(data))
+            # Older open pages do not ask for a live reply and still get one piece of JSON.
+            self.last(200,chat(data,self.event) if data.get('stream') is True else chat(data))
+        except Gone: print('Stopped by the page.',flush=True)
         except HTTPError as e:
             hints={401:'Check your API key.',403:'Check model access and billing.',402:'Check your API balance.',429:'Rate limit reached. Wait before retrying.',400:'Check PPLX_MODEL and Agent API settings.'}
-            self.reply(502,dict(error=f'Agent API {e.code}. '+hints.get(e.code,'Try again later.')))
+            self.last(502,dict(error=f'Agent API {e.code}. '+hints.get(e.code,'Try again later.')))
         except (URLError,TimeoutError):
-            self.reply(504,dict(error='Could not reach Perplexity or research timed out. Check connectivity.'))
+            self.last(504,dict(error='Could not reach Perplexity or research timed out. Check connectivity.'))
         except (ValueError,TypeError) as e:
-            self.reply(400,dict(error=str(e)[:150]))
+            self.last(400,dict(error=str(e)[:150]))
         except Exception:
-            self.reply(502,dict(error='Unexpected response. Check your Agent API settings.'))
+            self.last(502,dict(error='Unexpected response. Check your Agent API settings.'))
         finally: slots.release()
 
 def main():

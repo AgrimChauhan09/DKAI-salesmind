@@ -29,10 +29,14 @@ function page({rules={},chats=[],local={},user={id:1,name:'Asha',email:'a@exampl
  if(url==='/chats/remove'){body.ids.forEach(i=>server.delete(i));return answer(200,{})}
  return ask(o)};
  const ask=o=>new Promise((yes,no)=>{
- calls.push({body:JSON.parse(o.body),reply:(d,ok=true)=>yes({ok,status:ok?200:502,json:async()=>d}),fail:no});o.signal.addEventListener('abort',()=>no(Object.assign(Error('x'),{name:'AbortError'})))});
+ calls.push({body:JSON.parse(o.body),reply:(d,ok=true)=>yes({ok,status:ok?200:502,json:async()=>d}),fail:no,
+ stream(){let next;const queue=[],push=x=>{if(next){next(x);next=null}else queue.push(x)};
+ yes({ok:true,status:200,headers:{get:()=>'text/event-stream; charset=utf-8'},body:{getReader:()=>({read:()=>new Promise((y,n)=>{o.signal.addEventListener('abort',()=>n(Error('x')));queue.length?y(queue.shift()):next=y})})}});
+ return {raw:b=>push({value:b}),send:d=>push({value:Buffer.from('data: '+JSON.stringify(d)+'\n\n')}),end:()=>push({done:true})}}});
+ o.signal.addEventListener('abort',()=>no(Object.assign(Error('x'),{name:'AbortError'})))});
  $('details').open=$('sure').open=$('auth').open=false;
  const context=vm.createContext({document:{getElementById:$,createElement:t=>new Element(t),createElementNS:(n,t)=>new Element(t),documentElement:new Element('html'),body:new Element('body'),addEventListener(){}},
- localStorage,fetch,BroadcastChannel:function(){return tab},location:{reload(){moved++}},URL,AbortController,crypto,console,navigator:{},setInterval(){},setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:false}),addEventListener:(n,f)=>listeners[n]=f,innerWidth:1000,innerHeight:800});
+ localStorage,fetch,BroadcastChannel:function(){return tab},location:{reload(){moved++}},URL,TextDecoder,AbortController,crypto,console,navigator:{},setInterval(){},setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:false}),addEventListener:(n,f)=>listeners[n]=f,innerWidth:1000,innerHeight:800});
  files.forEach(f=>vm.runInContext(f,context));
  const saved=()=>[...server.values()];
  const rows=()=>$('chats').children.filter(c=>c.className?.startsWith('chat'));
@@ -104,6 +108,26 @@ const tests={
  const p=page();await p.settle();await p.lead({name:'Dr A'});p.calls[0].reply({error:'Rate limit reached.'},false);await p.settle();
  assert.match(p.$('feed').text,/Rate limit reached/);p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();
  assert.equal(p.calls[1].body.action,'research');assert.equal(p.calls[1].body.messages.length,1);await p.answer(1,bot('Now fine'));assert.equal(p.saved()[0].view.length,2)
+ },
+ async 'live text is shown, then replaced by the final reply'(){
+ const p=page();await p.settle();await p.lead({name:'Dr A'});assert.equal(p.calls[0].body.stream,true);
+ const s=p.calls[0].stream();s.send({step:'Searching the web'});await p.settle();assert.match(p.$('feed').text,/Searching the web/);
+ // One piece cut in the middle of a character.
+ const b=Buffer.from('data: {"text":"## Hé\\n| x | y |\\n| half"}\n\n'),cut=b.indexOf(0xc3)+1;s.raw(b.subarray(0,cut));await p.settle();s.raw(b.subarray(cut));await p.settle();
+ assert.equal(p.$('feed').all(n=>n.tag==='h3')[0].text,'Hé');assert.doesNotMatch(p.$('feed').text,/half/);assert.equal(p.saved()[0].view.length,1);
+ p.$('new').onclick();await p.settle();s.send({text:' row |\n'});await p.settle();assert.doesNotMatch(p.$('feed').text,/half/);
+ await p.open('Dr A');assert.match(p.$('feed').text,/half row/);
+ s.send({done:bot('Final [W1]',{sources:[{id:'W1',url:'https://a.example',title:'A'}]})});await p.settle();
+ assert.match(p.$('feed').text,/Final/);assert.doesNotMatch(p.$('feed').text,/half row/);assert.equal(p.saved()[0].view[1].d.answer,'Final [W1]')
+ },
+ async 'a live reply that breaks can be retried, and stop keeps its text'(){
+ const p=page();await p.settle();await p.lead({name:'Dr A'});
+ let s=p.calls[0].stream();s.send({text:'Some'});s.send({error:'Broken'});await p.settle();assert.match(p.$('feed').text,/Broken/);
+ p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();
+ s=p.calls[1].stream();s.end();await p.settle();assert.match(p.$('feed').text,/stopped early/);
+ p.$('feed').all(n=>n.tag==='button'&&n.text==='Try again')[0].onclick();await p.settle();
+ s=p.calls[2].stream();s.send({text:'Useful start'});await p.settle();p.$('form').onsubmit({preventDefault(){}});await p.settle();
+ assert.match(p.$('feed').text,/Useful start/);assert.equal(p.saved()[0].view[1].d.partial,true)
  },
  async 'stop ends the wait and ignores a late reply'(){
  const p=page();await p.settle();await p.lead({name:'Dr A'});p.$('form').onsubmit({preventDefault(){}});await p.settle();

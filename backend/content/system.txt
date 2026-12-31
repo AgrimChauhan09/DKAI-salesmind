@@ -64,7 +64,7 @@ The app hides these blocks. Put them after all other text, as valid JSON.
 ```
 Record only things that happened. "What if he says no?" is a question, not a rejection.
 
-3. Add score ratings only when lead details are attached and you did new doctor research or the rep reported something new that happened. The app calculates the score, so never write your own score or percentage chance:
+3. Add score ratings only when lead details are attached and you did new doctor research or the rep reported something new that happened. The app calculates the score, so never write your own score or percentage chance. The attached match flags are the only percentages you may copy, and only as specialty match, never as a benefit, accuracy or saving:
 ```dkai-score
 {"identity":"strong","ai_interest":{"rating":3,"reason":"Spoke on AI in ECG in 2025","sources":["4"]},"need":{"rating":3,"reason":"Said evening paperwork takes an hour"},"buying_intent":{"rating":2,"reason":"Asked about price"},"readiness":{"rating":null}}
 ```

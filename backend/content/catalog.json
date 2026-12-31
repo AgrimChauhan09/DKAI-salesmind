@@ -1,5 +1,5 @@
 {
-  "_about": "DKAI product facts, category matching and score settings. Facts were read from dkaitech.com on 2026-12-30. Edit here and restart app.py. Rules are tried top to bottom and the first match wins. Values run from 0 to 1. Stage, facility and weight values are starting guesses, not measured conversion rates. Add new products at the end of the list so IDs stay the same.",
+  "_about": "DKAI product facts, category matching and score settings. Facts were read from dkaitech.com on 2026-12-30. Edit here and restart app.py. Rules are tried top to bottom and the first match wins. Values run from 0 to 1. Stage, facility and weight values are starting guesses, not measured conversion rates. Match percentages in replies come from fit (all specialty products of a category), from fits (one product that differs) and from platform_fit (clinic workflow, every category). They are also starting guesses: they show how close a tool is to the specialty, not a measured result. Add new products at the end of the list so IDs stay the same.",
   "products": {
     "platform": {"name": "DKAI Health platform", "url": "https://dkaitech.com/product/health-platform/", "facts": "Appointments (in-clinic or video), patient records, conversation recorder, SOAP notes, prescriptions, follow-up, evidence-cited clinical answers. Clinic dashboard covers branches, staff and billing. Front desk dashboard covers queue, booking, check-in and payments."},
     "cardio": {"name": "Cardiovascular model", "url": "https://dkaitech.com/model/cardiovascular/", "facts": "Decision support for heart failure therapy (GDMT), ASCVD and CHA2DS2-VASc risk, arrhythmia and coronary disease pathways. ACC/AHA aligned."},
@@ -16,6 +16,7 @@
     "derm": {"name": "DermatVLM", "url": "https://dkaitech.com/research/", "facts": "Structured dermatology image reports with findings, impression and limitations. Listed on the research page but not on the main platform page, so confirm demo access."}
   },
   "limits": "Official limits: decision support only, a clinician must review every output. Not FDA-cleared and not a diagnostic device. No published head-to-head clinical trial. English-first. The specialty model rollout is still in progress, and access is feature-gated, so confirm demo and licence availability with DKAI. India pricing and Indian regulatory status are not in this catalog.",
+  "platform_fit": 0.6,
   "categories": [
     {"match": "super ?special", "fit": null, "products": ["platform"], "why": "Super Specialist does not say which specialty. Ask first."},
     {"match": "dent|odont|oral|maxillo", "fit": 0.35, "products": ["platform"], "why": "No dental AI model. Pitch clinic workflow only."},
@@ -24,17 +25,17 @@
     {"match": "cardio|heart", "fit": 1, "products": ["cardio", "platform"], "why": "Direct match with the cardiovascular model."},
     {"match": "neuro.*(surg|onco)", "fit": 0.9, "products": ["brain", "platform"], "why": "Brain tumor model fits if they treat tumours. Ask about their case mix."},
     {"match": "neurolog", "fit": 1, "products": ["alzheimer", "ms", "platform"], "why": "Direct match with the dementia and MS tools."},
-    {"match": "pa?ediatr|child|neonat", "fit": 0.6, "products": ["measles", "asthma", "platform"], "why": "Partial match. Measles covers childhood rashes. Confirm the asthma model suits children."},
+    {"match": "pa?ediatr|child|neonat", "fit": 0.6, "products": ["measles", "asthma", "platform"], "fits": {"asthma": 0.5}, "why": "Partial match. Measles covers childhood rashes. Confirm the asthma model suits children."},
     {"match": "gyn|obstet|fetal|foetal|ivf|fertility", "fit": 0.9, "products": ["ultrasound", "platform"], "why": "Ultrasound VLM fits if they do obstetric scans."},
-    {"match": "ortho|bone|joint", "fit": 1, "products": ["ortho", "arthritis", "platform"], "why": "Direct match with the orthopedic VLM."},
+    {"match": "ortho|bone|joint", "fit": 1, "products": ["ortho", "arthritis", "platform"], "fits": {"arthritis": 0.8}, "why": "Direct match with the orthopedic VLM."},
     {"match": "rheumat", "fit": 1, "products": ["arthritis", "platform"], "why": "Direct match with the arthritis model."},
     {"match": "derma|skin", "fit": 0.9, "products": ["derm", "platform"], "why": "DermatVLM matches the specialty. Confirm demo access."},
-    {"match": "diabet|endocrin", "fit": 1, "products": ["diabetes", "liver", "platform"], "why": "Direct match with the diabetes model."},
+    {"match": "diabet|endocrin", "fit": 1, "products": ["diabetes", "liver", "platform"], "fits": {"liver": 0.7}, "why": "Direct match with the diabetes model."},
     {"match": "pulmo|chest|respir", "fit": 1, "products": ["asthma", "platform"], "why": "Direct match with the asthma model."},
     {"match": "gastro|hepat|liver", "fit": 0.9, "products": ["liver", "platform"], "why": "Fatty liver model matches liver work."},
     {"match": "critical|intensiv|icu", "fit": 0.5, "products": ["cardio", "diabetes", "platform"], "why": "Partial match through acute cardiac and diabetic emergency support. No dedicated ICU model."},
     {"match": "radiolog|sonolog", "fit": 0.6, "products": ["ultrasound", "platform"], "why": "Partial match for obstetric ultrasound only."},
-    {"match": "general phys|consulting phys|family|internal med|^physician|general pract|mbbs|\\bgp\\b", "fit": 0.8, "products": ["diabetes", "cardio", "asthma", "platform"], "why": "Diabetes, heart and asthma cases are common topics for a physician. Ask which they see most."},
+    {"match": "general phys|consulting phys|family|internal med|^physician|general pract|mbbs|\\bgp\\b", "fit": 0.8, "products": ["diabetes", "cardio", "asthma", "platform"], "fits": {"asthma": 0.7}, "why": "Diabetes, heart and asthma cases are common topics for a physician. Ask which they see most."},
     {"match": "patholog|diagnos|\\blab", "fit": 0.3, "products": ["platform"], "why": "No pathology or lab model. Check the workflow need first."},
     {"match": ".", "fit": 0.35, "products": ["platform"], "why": "No specialty model mapped for this category. Pitch clinic workflow only."}
   ],

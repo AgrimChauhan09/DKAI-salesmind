@@ -89,6 +89,8 @@ backup/              dkai.db, the old local database (no longer used)
 
 Restart the app after editing anything in backend. Changes in web show after a refresh. The terminal prints time, tokens and cost for each call, never message text.
 
+Replies are streamed: the text appears while the model writes. Source links, the lead score and follow-up buttons are added when it finishes, because they need the complete answer.
+
 ## Tests
 
 Offline, no credits: python -m unittest and node tests/test_ui.js (Node 20+). They check the code, not live answer quality.

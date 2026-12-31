@@ -60,6 +60,23 @@ def match(lead,memory=None):
         why = 'The best match was turned down. '+('Another product may still fit.' if keep else 'No other close match.')
     return dict(fit=fit,why=why,products=[PRODUCTS[k] for k in keep],keys=keep)
 
+def flags(found,no=()):
+    """Match flag lines for one category: how close each DKAI tool is to the specialty. Not a measured result."""
+    def flag(name,value):
+        percent = round(value*100)
+        return f"{name}: {'🟢' if percent>=80 else '🟡' if percent>=50 else '🔴'} {percent}%"
+    value = lambda k: CATALOG['platform_fit'] if k=='platform' else found.get('fits',{}).get(k,found['fit'])
+    lines = [flag(f"{PRODUCTS[k]['name']} [{PRODUCTS[k]['id']}]",value(k)) for k in found['products'] if k not in no]
+    if found['products']==['platform']: lines.insert(0,flag('Specialty AI tool (none for this category)',0))
+    return lines
+
+def match_flags(lead,no=()):
+    """Flags for this lead, or for every category when the sheet does not give a usable one."""
+    found = rule('categories',lead['category']) if lead else None
+    if found and found['fit'] is not None: return ['Match flags for this doctor:',*flags(found,no)]
+    return ['Match flags by category. The category is not confirmed, so use the line for the specialty your research confirms:',
+            *[f"{'any other' if r['match']=='.' else r['match']} = {'; '.join(flags(r,no))}" for r in CATALOG['categories'] if r['fit'] is not None]]
+
 def brief(lead=None,memory=None):
     """Trusted instructions: what DKAI offers, best matches first, and the goal for this sales stage."""
     found = match(lead,memory) if lead else dict(why='',keys=[])
@@ -68,6 +85,7 @@ def brief(lead=None,memory=None):
     out = ['','DKAI products from the official site. Cite these IDs for DKAI claims.']
     if lead: out += ['Match note: '+found['why'],'Best matches:',*(map(line,found['keys']) if found['keys'] else ['none'])]
     out += ['Other products:',*[line(k) for k in PRODUCTS if k not in found['keys'] and k not in no]]
+    out += match_flags(lead,no)
     if no: out.append('Turned down by this doctor: '+', '.join(PRODUCTS[k]['name'] for k in PRODUCTS if k in no))
     if new_pages: out.append('New official pages, details not known yet: '+', '.join(new_pages))
     out.append(CATALOG['limits'])

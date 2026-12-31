@@ -1,14 +1,13 @@
 === research_doctor
-Write 650 to 850 words with exactly these three headings.
+Write 500 to 700 words with exactly these three headings.
 ## About the doctor
 A short paragraph: who they are, what they treat in plain words, where they work and their background. Then four to six bullets on useful facts: training, experience, role, hospital or clinic, whether they own or manage it, how well known they are, digital presence and any public interest in AI. End with one "Not confirmed:" line for the most important gap or conflict.
 ## How DKAI matches
-Explain this part fully. Use these bold labels, each followed by a short paragraph or bullets.
-**Main product to pitch:** the product and, in plain words, what it is.
-**How it fits their day:** one realistic example of a normal working day, step by step: what the doctor does now, where the tool helps, what the doctor still decides.
-**Why they may care:** three bullets. Each names a possible problem, the DKAI capability that helps, and the benefit to measure. Say "may" for anything not confirmed.
-**Second option:** another DKAI product for a different need, such as clinic workflow if they own or manage the facility, and when to switch to it.
-**Do not pitch:** what is not relevant now, with the reason.
+Sales reps want this part at a glance, under 90 words. No theory, no paragraphs, no day-in-the-life example. Give only a table and two short lines.
+| DKAI tool | Helps with | Match |
+One row for each attached match flag, highest first. Copy the tool name, its ID, the coloured flag and the percentage exactly. Never change, add or estimate a percentage. "Helps with" is three to eight plain words on this doctor's kind of work, from the DKAI facts. For "Specialty AI tool (none for this category)" write "No AI tool for this specialty yet". If the specialty is still unknown, skip the table and say which specialty detail to ask for.
+**Pitch first:** the tool to lead with and the reason, in under 15 words. If access must be confirmed with DKAI, say so here.
+**Note:** Match % shows how closely the tool fits the specialty. It is not a measured result, so do not quote it to the doctor.
 ## How to continue the pitch
 Explain this part fully. Use these bold labels.
 **Goal of this meeting:** one goal that suits the current sales stage.
