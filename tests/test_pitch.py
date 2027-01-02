@@ -88,7 +88,7 @@ class Writing(unittest.TestCase):
         for text,old,want in (('pitch for Dr. A at Heart Hospital',(),('brain','platform')),('Focus only on Neurosurgery AI',('brain','platform'),('brain',)),('focus on the diabetes model',(),('diabetes','platform')),('Make it shorter',('brain',),('brain',)),('also add the Alzheimer model',('brain','platform'),('brain','alzheimer','platform'))): self.assertEqual(want,writer.choose(text,d,None,old),text)
         self.assertEqual(('platform',),writer.choose('x',dict(d,specialty='Dentist'))); self.assertEqual(('alzheimer','ms','platform'),writer.choose('x',dict(d,specialty='Neurologist')))
     def test_names_are_read_with_and_without_capitals(self):
-        for text,name in (('Create a PPT for Dr. Jaykumar Pandya focusing on AI','Jaykumar Pandya'),('make a ppt for dr asha shah focusing on cardio','Asha Shah'),('dr asha shah ke liye ppt banao','Asha Shah'),('Make a PPT','')): self.assertEqual(name,flow.person(text),text)
+        for text,name in (('Create a PPT for Dr. Jaykumar Pandya focusing on AI','Jaykumar Pandya'),('make a ppt for dr asha shah focusing on cardio','Asha Shah'),('ppt needed for dr asha shah with cardio','Asha Shah'),('Make a PPT','')): self.assertEqual(name,flow.person(text),text)
         self.assertEqual('new',flow.wants('make a ppt for dr asha shah',dict(doctor=dict(name='Dr. Demo Mehta')),True))
     def test_ordinary_questions_stay_in_the_normal_chat(self):
         for t in ('What is DKAI?','How do I present DKAI to a cardiologist?','Write a WhatsApp follow-up','Write a follow-up email to the doctor'): self.assertIsNone(flow.wants(t),t)

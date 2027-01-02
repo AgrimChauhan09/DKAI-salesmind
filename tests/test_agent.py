@@ -403,7 +403,7 @@ class Deciding(Base):
             with self.subTest(t): self.assertEqual('chat',self.say(t)['do'])
         self.assertFalse(self.service.bodies)
     def test_search_wordings(self):
-        for t in ('cardiologists vadodara','mujhe Surat mein 10 heart doctors chahiye','I need hospital leads','NABH hospitals with 100+ beds in Rajasthan','Dentist in Pune','Find customers for our diabetes model'): self.assertTrue(agent.wants_search(t),t)
+        for t in ('cardiologists vadodara','I want 10 heart doctors in Surat','I need hospital leads','NABH hospitals with 100+ beds in Rajasthan','Dentist in Pune','Find customers for our diabetes model'): self.assertTrue(agent.wants_search(t),t)
     def test_normal_chat_is_not_taken_over_by_pasted_details(self):
         for t in ('Harish Bariya Vadodara Pediatrician clinic','01/12/2026 Rep Asha Mehta Cardiologist 12 Clinic Vadodara Interested','What do buyers in Pune ask?'): self.assertFalse(agent.wants_search(t,strict=True),t)
     def test_list_words_without_a_list(self): self.assertIn('no lead list',self.say('Export these results')['answer'])

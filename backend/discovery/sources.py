@@ -106,6 +106,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.out, self.links, self.data, self.tables, self.title = [], [], [], [], ''
+        self.anchors, self.frames, self.label = [], [], None   # (address, link text), and embedded pages such as a map
         self.skip, self.script, self.cell, self.rows, self.where = 0, None, None, [], ''
     def handle_starttag(self,tag,attrs):
         a = dict(attrs)
@@ -113,8 +114,9 @@ class Page(HTMLParser):
         if tag in self.SKIP: self.skip += 1; return
         if tag in self.BLOCK: self.out.append('\n')
         if tag=='title': self.where = 'title'
+        if tag=='iframe' and (a.get('src') or a.get('data-src')): self.frames.append(a.get('src') or a['data-src'])
         if tag=='a' and a.get('href'):
-            self.links.append(a['href'])
+            self.links.append(a['href']); self.label = []; self.anchors.append((a['href'],self.label))
             # A tel: or mailto: link is a contact the site publishes on purpose.
             if a['href'].lower().startswith(('tel:','mailto:')): self.out.append(' '+html.unescape(a['href'].split(':',1)[1]).split('?')[0]+' ')
         if tag=='table': self.rows = []
@@ -130,6 +132,7 @@ class Page(HTMLParser):
             self.script = None
         if tag in self.SKIP: self.skip = max(0,self.skip-1); return
         if tag=='title': self.where = ''
+        if tag=='a': self.label = None
         if tag in ('td','th','tr'): self.close_cell()
         if tag=='table': self.end_table()
         if tag in self.BLOCK: self.out.append('\n')
@@ -145,6 +148,7 @@ class Page(HTMLParser):
         if self.skip: return
         if self.where=='title': self.title += text
         if self.cell is not None: self.cell.append(text)
+        if self.label is not None: self.label.append(text)
         self.out.append(text)
     @property
     def text(self): return re.sub(r'\s*\n\s*','\n',re.sub(r'[ \t\xa0]+',' ',''.join(self.out))).strip()
@@ -182,4 +186,4 @@ def read(url):
     page = parse(raw)
     items = structured(page)
     extra = '\n'.join(' '.join(str(v) for v in i.values() if v) for i in items)
-    return dict(url=final,title=page.title.strip()[:200],text=(page.text+'\n'+extra)[:400000],items=items,tables=page.tables,links=page.links)
+    return dict(url=final,title=page.title.strip()[:200],text=(page.text+'\n'+extra)[:400000],items=items,tables=page.tables,links=page.links,anchors=[(h,' '.join(''.join(l).split())) for h,l in page.anchors],frames=page.frames)

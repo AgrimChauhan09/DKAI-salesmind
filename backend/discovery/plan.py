@@ -7,12 +7,12 @@ DETOUR = 1.4       # roads are longer than a straight line
 UNKNOWN_LEG = 30   # minutes when a location is not known
 
 def minutes_in(text):
-    """Meeting time available: '6 hours', '4 ghante', '10 am to 4 pm'. None if not given."""
+    """Meeting time available: '6 hours', '10 am to 4 pm'. None if not given."""
     low = str(text or '').lower()
-    words = dict(one=1,two=2,three=3,four=4,five=5,six=6,seven=7,eight=8,do=2,teen=3,char=4,paanch=5,chhe=6)
-    m = re.search(r'(\d+(?:\.\d+)?|'+'|'.join(words)+r')\s*(?:and a half |\.5 )?(?:hours?|hrs?|ghante|ghanta)',low)
+    words = dict(one=1,two=2,three=3,four=4,five=5,six=6,seven=7,eight=8)
+    m = re.search(r'(\d+(?:\.\d+)?|'+'|'.join(words)+r')\s*(?:and a half |\.5 )?(?:hours?|hrs?)',low)
     if m: return int(60*(words.get(m[1]) or float(m[1])))
-    m = re.search(r'(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:to|-|–|se)\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)',low)
+    m = re.search(r'(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:to|-|–)\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)',low)
     if not m: return None
     clock = lambda h,mi,half: (int(h)%12+(12 if half=='pm' else 0))*60+int(mi or 0)
     end = clock(m[4],m[5],m[6]); start = clock(m[1],m[2],m[3] or ('am' if int(m[1])%12>int(m[4])%12 or m[6]=='am' else 'pm'))
@@ -22,7 +22,7 @@ def options_in(text):
     """Start time, hours and number of visits from a sentence. Anything not said keeps its default."""
     low, out = str(text or '').lower(), {}
     if minutes_in(low): out['minutes'] = minutes_in(low)
-    m = re.search(r'(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:to|-|–|se)\s*\d{1,2}(?::\d\d)?\s*(am|pm)',low) or re.search(r'(?:start\w*|from|leav\w*|begin\w*)\s+(?:at\s+|by\s+)?(\d{1,2})(?::(\d\d))?\s*(am|pm)?()',low)
+    m = re.search(r'(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:to|-|–)\s*\d{1,2}(?::\d\d)?\s*(am|pm)',low) or re.search(r'(?:start\w*|from|leav\w*|begin\w*)\s+(?:at\s+|by\s+)?(\d{1,2})(?::(\d\d))?\s*(am|pm)?()',low)
     if m and int(m[1])<24:
         hour = int(m[1]); half = m[3] or (m[4] if m[4]=='am' or hour in (12,1,2,3,4,5,6) else 'am')
         out['start'] = f"{hour%12+(12 if half=='pm' else 0) if hour<13 and half else hour:02d}:{m[2] or '00'}"

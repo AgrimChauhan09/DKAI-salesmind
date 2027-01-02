@@ -369,7 +369,7 @@ class Accounts(Base):
         for bad in (None,{},dict(id='../x'),dict(id=5),dict(id='x" or user != "')):
             with self.assertRaises(ValueError): auth.save(a,bad)
     def test_long_chat_in_parts(self):
-        u=auth.user_id('x@y.org'); chat=dict(id='c',title='Long',text='₹ हिन्दी 😀 '*9000); auth.save(u,chat); self.assertGreater(len(self.db.tables[auth.CHATS]),3)
+        u=auth.user_id('x@y.org'); chat=dict(id='c',title='Long',text='₹ “”…–—• 😀 '*9000); auth.save(u,chat); self.assertGreater(len(self.db.tables[auth.CHATS]),3)
         self.assertEqual(json.loads(auth.chats(u)),[chat]); auth.save(u,dict(id='c',title='Short')); self.assertEqual(len(self.db.tables[auth.CHATS]),1)
     def test_cut_off_save_keeps_the_old_copy(self):
         u=auth.user_id('x@y.org'); auth.save(u,dict(id='c',title='Old')); self.db.fail='delete'
