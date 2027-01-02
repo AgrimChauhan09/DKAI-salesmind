@@ -116,7 +116,7 @@ async function leave(){
  stop(current);return true
 }
 // agent.js fills these in. Without it the page is the normal chat.
-const hooks={top(){},reply(){},waiting:null,send:null,open(){},stop:null,asking:()=>({}),has:()=>({}),pitch:null,offer:null};
+const hooks={top(){},reply(){},waiting:null,send:null,open(){},asked(){},stop:null,asking:()=>({}),has:()=>({}),pitch:null,offer:null};
 function setCurrent(s){
  drafts.set(current.id,$('q').value);
  current=s;unread.delete(s.id);$('q').value=drafts.get(s.id)||'';
@@ -125,7 +125,7 @@ function setCurrent(s){
 }
 async function openChat(s){if(s.id!==current.id&&await leave()){setCurrent(s);toEnd();hooks.open(s)}}
 async function newChat(temp=false){
- if(!Store.get(current.id)&&!current.view.length&&!current.lead&&current.temp===temp){if(narrow.matches)sidebar(false);draw();$('q').focus();return true}
+ if(!Store.get(current.id)&&!current.view.length&&!current.lead&&current.temp===temp&&!current.radar){if(narrow.matches)sidebar(false);draw();$('q').focus();return true}
  if(!await leave())return false;
  setCurrent(Store.blank(temp));$('q').focus();return true
 }
@@ -154,7 +154,7 @@ function draw(){
  view.forEach((m,i)=>{
  const last=i===view.length-1;
  if(m.role==='user'){
- node(feed,'article',m.text,'me');
+ hooks.asked(node(feed,'article',m.text,'me'),m);
  if(!last)return;
  if(pending.has(current.id))drawWaiting(feed);else drawRetry(feed,m)
  }else drawReply(feed,m.d,last)
@@ -224,7 +224,7 @@ async function ask(s,text,action='chat',extra={}){
  });
  if(pending.get(s.id)!==job)return;
  // Another doctor's details were pasted here. Move the message to a chat of its own.
- if(d.new_lead&&!s.temp){
+ if(d.new_lead&&!s.temp&&!s.radar){
  s.view.pop();pending.delete(s.id);save(s);
  const next=Store.blank();next.lead=d.new_lead;
  if(s===current)setCurrent(next);

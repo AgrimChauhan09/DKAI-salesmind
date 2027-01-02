@@ -12,13 +12,16 @@ except ImportError as e: api = None; print('Agent Mode is off. Run: pip install 
 try: from .pitch import api as pitches, flow, mail, site
 except ImportError as e: pitches = None; print('Presentations are off. Run: pip install -r requirements.txt.',e,flush=True)
 
-# Perplexity's Search API finds web pages. The OpenAI model reads them and writes. Nothing else is called.
+try: from .radar import api as radar, work as radar_work
+except ImportError as e: radar = None; print('Doctor Radar is off. Run: pip install -r requirements.txt.',e,flush=True)
+
+# Perplexity's Search API finds web pages. The OpenAI model reads them and writes. Doctor Radar also uses Perplexity's Agent API for its deep analysis.
 KEY, OPENAI_KEY = os.getenv('PERPLEXITY_API_KEY','').strip(), os.getenv('OPENAI_API_KEY','').strip()
 ROUTER = os.getenv('OPENAI_MODEL','').strip() or 'gpt-4.1-mini'
 MODEL = os.getenv('OPENAI_CHAT_MODEL','').strip() or ROUTER
 PORT = int(os.getenv('PORT','8765'))
 SEARCH_URL, SEARCH_PRICE = 'https://api.perplexity.ai/search', .005   # dollars for one search request
-OPENAI_URL = 'https://api.openai.com/v1/responses'
+OPENAI_URL, AGENT_URL = 'https://api.openai.com/v1/responses', 'https://api.perplexity.ai/v1/agent'
 PROMPT = (config.CONTENT/'system.txt').read_text(encoding='utf8')
 # Long lines of the private prompt. A reply that repeats one is blocked.
 PRIVATE_LINES = [l.strip('- ') for l in (PROMPT+'\n'+router.GUIDE).splitlines() if len(l)>90]
@@ -83,6 +86,7 @@ def payload(turns,lead=None,route=None,known=None,memory=None,profile=''):
         lines, missing = session.value_case(memory['numbers'])
         guide += '\n\nCalculated by the app. Copy these results exactly and do no other sums:\n'+('\n'.join(lines) or 'Nothing yet.')
         if missing: guide += '\nStill needed for a fuller case: '+', '.join(missing).replace('_',' ')
+    if radar: guide += radar.setup.caution(turns[-1]['content'])
     if memory.get('do_not_contact'): guide += '\n\nThe doctor asked not to be contacted. Do not give any way to persuade or approach them again. Only if the rep reports that the doctor has since asked to talk, set do_not_contact to false in the memory block.'
     if route['needs_web']: guide += '\n\nThe app has searched the web for this message. The pages are in the message before the last one.'
     else: guide += '\n\nWeb search is off for this reply. Use the chat, the memory and the DKAI facts. If a fact is missing, say so.'
@@ -210,8 +214,17 @@ def openai(body,timeout,emit=None):
     print(f"OpenAI {model}: {time.monotonic()-start:.1f}s, {got} in, {made} out, cost about ${cost}, {data.get('status','?')}",flush=True)
     return dict(data,usage=dict(use,cost=dict(total_cost=cost)))
 
+def agent_api(body,timeout):
+    """One request to Perplexity's Agent API. Most send all evidence in the message. The wider research of Doctor Radar also allows web_search and fetch_url."""
+    start=time.monotonic()
+    with urlopen(Request(AGENT_URL,json.dumps(body).encode(),{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}),timeout=timeout) as r: data=json.load(r)
+    use=data.get('usage') or {}
+    print(f"Agent API {body['model']}: {time.monotonic()-start:.1f}s, {use.get('input_tokens')} in, {use.get('output_tokens')} out, cost ${(use.get('cost') or {}).get('total_cost')}, {data.get('status','?')}",flush=True)
+    return data
+
 def call(body,timeout=180,emit=None):
-    """The only door to the outside services. A body with "query" is a web search. Everything else is for the OpenAI model."""
+    """The only door to the outside services. A body with "query" is a web search, one with service "agent" goes to Perplexity's Agent API. Everything else is for the OpenAI model."""
+    if body.get('service')=='agent': return agent_api({k:v for k,v in body.items() if k!='service'},timeout)
     if 'query' not in body: return openai(body,timeout,emit)
     start=time.monotonic()
     with urlopen(Request(SEARCH_URL,json.dumps(body).encode(),{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'}),timeout=timeout) as r: data=json.load(r)
@@ -398,7 +411,7 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/me': return self.reply(200,dict(configured=bool(KEY and OPENAI_KEY),user=me,**rules))
                 return self.reply(200,auth.chats(me['id']).encode()) if me else self.reply(401,dict(error='Log in first.'))
             except milvus.Down as e: return self.away(e)
-        files={'/':('index.html','text/html'),'/ui.js':('ui.js','text/javascript'),'/store.js':('store.js','text/javascript'),'/render.js':('render.js','text/javascript'),'/agent.js':('agent.js','text/javascript'),'/agent.css':('agent.css','text/css'),'/pitch.js':('pitch.js','text/javascript'),'/style.css':('style.css','text/css'),'/logo.webp':('logo.webp','image/webp'),'/favicon.png':('favicon.png','image/png')}
+        files={'/':('index.html','text/html'),'/ui.js':('ui.js','text/javascript'),'/store.js':('store.js','text/javascript'),'/render.js':('render.js','text/javascript'),'/agent.js':('agent.js','text/javascript'),'/agent.css':('agent.css','text/css'),'/pitch.js':('pitch.js','text/javascript'),'/radar.js':('radar.js','text/javascript'),'/radar.css':('radar.css','text/css'),'/style.css':('style.css','text/css'),'/logo.webp':('logo.webp','image/webp'),'/favicon.png':('favicon.png','image/png')}
         if self.path not in files: return self.reply(404,{})
         file,mime=files[self.path]
         self.reply(200,(config.WEB/file).read_bytes(),mime)
@@ -422,6 +435,24 @@ class Handler(BaseHTTPRequestHandler):
         except milvus.Down as e: self.away(e)
         except Exception as e:
             print('Lead request failed:',action,type(e).__name__,flush=True)
+            self.reply(500,dict(error='Something went wrong. Try again.'))
+    def radar_request(self,action,raw):
+        """Doctor Radar. The same login rule as Agent Mode. Positions and doctors stay in memory and are never printed."""
+        try:
+            data=json.loads(raw or b'null')
+            if not isinstance(data,dict): raise ValueError('Expected a JSON object.')
+            me=None
+            if data.get('user') is not None:
+                me=who_is(self.token())
+                if not me or data['user']!=me['id']: return self.reply(401,dict(error='Log in again to continue.'))
+            elif config.PUBLIC: return self.reply(403,dict(error='Log in to use Doctor Radar.',login=True))
+            self.reply(200,radar.handle(action,data,me and me['id'],call if KEY and OPENAI_KEY else None,me['id'] if me else self.visitor()))
+        except radar_work.Closed as e: self.reply(410,dict(error=str(e)))
+        except radar_work.Busy as e: self.reply(429,dict(error=str(e)))
+        except ValueError as e: self.reply(400,dict(error=str(e)[:300]))
+        except milvus.Down as e: self.away(e)
+        except Exception as e:
+            print('Doctor Radar request failed:',action,type(e).__name__,flush=True)
             self.reply(500,dict(error='Something went wrong. Try again.'))
     def pitch_request(self,action,raw):
         """The files of a presentation, and sending the email. No model is called here."""
@@ -451,7 +482,7 @@ class Handler(BaseHTTPRequestHandler):
         size=self.headers.get('Content-Length','')
         size=int(size) if size.isdigit() else 0
         lead_action=self.path[7:] if self.path.startswith('/leads/') else None
-        most=api.MAX_BODY if api and lead_action=='sheet' else 3000000
+        most=api.MAX_BODY if api and lead_action=='sheet' else 11000000 if self.path=='/radar/reference' else 3000000
         raw=self.rfile.read(size) if 0<size<=most else b''
         host=self.headers.get('Host')
         site='https://' if config.PUBLIC else 'http://'
@@ -460,6 +491,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith('/pitch/') and self.headers.get_content_type()=='application/json':
             if not pitches: return self.reply(503,dict(error='Presentations are off. Run: pip install -r requirements.txt, then restart the app.'))
             return self.pitch_request(self.path[7:],raw) if self.path[7:] in pitches.PATHS else self.reply(404,{})
+        if self.path.startswith('/radar/') and self.headers.get_content_type()=='application/json':
+            if not radar: return self.reply(503,dict(error='Doctor Radar is off. Run: pip install -r requirements.txt, then restart the app.'))
+            return self.radar_request(self.path[7:],raw) if self.path[7:] in radar.PATHS else self.reply(404,{})
         if lead_action is not None and api and lead_action in api.PATHS and self.headers.get_content_type()=='application/json': return self.lead_request(lead_action,raw)
         if lead_action is not None and not api: return self.reply(503,dict(error='Agent Mode is off. Run: pip install -r requirements.txt, then restart the app.'))
         if self.path not in ('/chat','/signup','/login','/logout','/profile','/chats/save','/chats/remove') or self.headers.get_content_type()!='application/json':

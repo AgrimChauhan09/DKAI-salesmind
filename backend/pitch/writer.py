@@ -79,7 +79,7 @@ def choose(text,doctor,memory=None,old=()):
     said = text
     for name in (doctor['name'],doctor['facility'],doctor['city']):
         if name: said = re.sub(re.escape(name),' ',said,flags=re.I)
-    alone = bool(re.search(r'\b(?:only|just|solely|sirf)\b',said,re.I)); named = taxonomy.product(said) if re.search(r'\b(?:focus\w*|about|on|for|only|use|include|add|recommend|with|instead)\b',said,re.I) else None
+    alone = bool(re.search(r'\b(?:only|just|solely)\b',said,re.I)); named = taxonomy.product(said) if re.search(r'\b(?:focus\w*|about|on|for|only|use|include|add|recommend|with|instead)\b',said,re.I) else None
     if not named and re.search(r'\bfocus\w*|\bonly\b|\binstead\b',said,re.I) and (r:=close(said)): named = next((k for k in r['products'] if k!='platform'),None)
     if named:
         if re.search(r'\b(?:also|add|include|too|as well)\b',said,re.I) and old and named not in old: return tuple([k for k in old if k!='platform'][:1]+[named,'platform'])

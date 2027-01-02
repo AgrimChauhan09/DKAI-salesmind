@@ -7,7 +7,7 @@ except ImportError: flow = None   # the presentation packages are not installed
 
 KIND = r'(?:doctors?|hospitals?|clinics?|labs?|leads?|prospects?|buyers?|owners?|\w+ologists?|dentists?|physicians?|surgeons?|p(?:a)?ediatricians?|gyna?ecologists?|specialists?|consultants?|customers?|nursing homes?|(?:diagnostic|ivf|dialysis|eye) cent(?:re|er)s?)\b'
 MANY = KIND.replace('s?','s').replace('homes','homes?')
-VERB = r'\b(?:find|search|discover|list|get|give|show|look for|need|want|identify|locate|dhund\w*|khoj\w*|chahiye|batao|dikhao)\b'
+VERB = r'\b(?:find|search|discover|list|get|give|show|look for|need|want|identify|locate)\b'
 # Questions for the Sales Copilot, even when they name a kind of doctor or a city.
 ADVICE = r'\b(?:objections?|how (?:do|should|can|to)|why (?:do|should|would)|what (?:is|are|does|should|if)|pitch|script|whats ?app message|price|pricing|roi|demo|explain|difference|approved?|accuracy|follow[ -]?up message)\b'
 DAY = r'\b(?:plan|route)\b.{0,25}\b(?:day|visits?|route|tomorrow|today)\b|\bvisit plan\b'
@@ -198,7 +198,7 @@ def refine(s,c,text,call,start,owner):
 def follow(s,text,ids,known,call,start,owner):
     """One message about the list that is already there."""
     c = commands.read(text); hits, person = ([], False) if ids else named(s,text); pitch = flow and flow.wants(text)
-    if hits and len(hits)>1 and not re.search(r'\b(?:and|compare|vs|aur)\b',text,re.I): return reply('I have more than one lead with that name: '+', '.join(f"{p['name']} ({p['places'][0]['name'] or p['places'][0]['city']})" for p in hits[:5])+'. Which one do you mean?',s)
+    if hits and len(hits)>1 and not re.search(r'\b(?:and|compare|vs)\b',text,re.I): return reply('I have more than one lead with that name: '+', '.join(f"{p['name']} ({p['places'][0]['name'] or p['places'][0]['city']})" for p in hits[:5])+'. Which one do you mean?',s)
     if hits: ids = [p['id'] for p in hits]
     if pitch and (hits or ids or not person):
         spots, top = commands.which(text.lower()); r = [p for p in s.rows()+s.shown(('existing',)) if p['id'] in ids] if ids else [s.rows()[i-1] for i in spots if 0<i<=len(s.rows())] or (s.rows()[:1] if top or len(s.rows())==1 else [])

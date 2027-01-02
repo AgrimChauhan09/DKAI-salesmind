@@ -25,7 +25,7 @@ Run three separate prospects per sales rep for the nine-lead pilot. Review ident
 
 ## Agent Mode
 
-Press Agent in the message box, then write what you need in English, Hindi or Hinglish. There are no filters or settings. The agent starts at once, shows its progress in the chat and returns a table. Press Agent again for the normal Sales Copilot. The switch belongs to one chat.
+Press Agent in the message box, then write what you need in your own words. There are no filters or settings. The agent starts at once, shows its progress in the chat and returns a table. Press Agent again for the normal Sales Copilot. The switch belongs to one chat.
 
 - Find 20 cardiologists in Vadodara with 10+ years of experience who own private hospitals
 - Find buyers for our Cardiovascular AI in Surat
@@ -49,6 +49,27 @@ Google Maps (optional): put a Google Cloud key with Places API (New) and billing
 Saved lists: a finished list is saved with its chat, so it opens again after a restart, and follow-ups and Excel still work. With a login it is in Milvus with the rest of the chat. For a guest it is in that browser. Delete the chat to delete its lists. The list includes business phone numbers and emails from public pages, and a note on leads that are also in your sales sheet. The sheet itself is not saved, so add it again before a new search if the app was restarted. A near me position is rounded to about 1 km before it is saved. A temporary chat saves nothing. If the app stops during a search, that search is lost. Online, Agent Mode needs a login.
 
 Government registers are off. The health ministry asks for permission by email before its files are reused. After you have it, set GOV_DATASETS=1, run pip install -r requirements-data.txt, then python -m backend.discovery.datasets import "Gujarat". Scanned files are reported and not read. See docs/lead_discovery_report.md for what works, what does not, and the sources for each state.
+
+## Doctor Radar
+
+Open Doctor Radar in the side menu, then say where you are and whom you look for. It finds cancer specialists and other doctors around you. Without a description, it looks for cancer specialists with the default target profile.
+
+- Medical Focus is optional. DKAI products are matched automatically.
+- A reference doctor is optional: a name with the hospital, a link, a pasted biography, or a PDF, Word file or screenshot of up to 8 MB. People outside medicine are refused.
+- Each card shows what matches, what is not met and what is not verified. An unproven must-have keeps the match below 60%, and an unmet one below 40%.
+- Every doctor has a purchase and a partnership potential. Before the research it is an estimate: fixed rules and the same weights, from facts that the search already found, with no extra cost. What no page says stays unknown.
+- The map shows each doctor's name and direction. A click on a dot or a name opens the hospital on Google Maps in a new tab. The link never contains where you are.
+- Research Doctor reads more about one doctor, then replaces the estimates with checked scores and shows the best DKAI products.
+- Follow-ups such as "only show doctors with 15+ years" or "remove radiation oncologists" use the list that is already there.
+
+Wider research: when a page cannot be opened, or important facts are missing or disagree, Perplexity's Agent API searches and opens other public sources (hospital and college pages, councils, PubMed, ORCID, trial registers, conferences, news). A second round asks only for what is still missing.
+
+- Only the text of pages that were really opened counts. The words of the model and a search result alone prove nothing, and the card says so.
+- A page that the site keeps closed (robots rules, login, 401 or 403) is never fetched another way. The answer says that it was not opened and names the sources that were used.
+- People with the same name are never mixed. When it is not clear who is meant, the app asks.
+- It needs PPLX_MODEL or RADAR_MODEL. Limits are in `.env`: RADAR_RECOVER_ROUNDS, _STEPS, _SECONDS and _COST.
+
+Every search is a normal chat. It is in Recents, and it opens again after a restart with its lists, the filters of each question and the doctors, so follow-ups still work. With a login it is in Milvus with the other chats, for a guest in that browser. Delete the chat to delete its doctors. The exact GPS position is never saved, only the name of the area. The filters (place, radius, medical focus, reference doctor) open with the button beside the send button. A search usually takes 1 to 2 minutes, and a reference or a researched doctor up to about 2 minutes more when facts are missing. Live check, which costs money: `python -m tests.radar_live "Varanasi" 25 "Find cancer surgeons"`.
 
 ## Lead priority score
 
@@ -119,6 +140,12 @@ backend/             the server
     flow.py, writer.py       what a message asks for, the text and its checks
     design.py, draw.py       the slides, and the PowerPoint, PDF and preview made from them
     api.py, mail.py          the files, and sending the email
+  radar/             Doctor Radar
+    api.py, work.py, talk.py   requests from the page, one search from start to finish, fixed rules for messages
+    plan.py                    what the rep wants, the medical check of a reference, uploaded files
+    recover.py                 wider research when a page is closed or facts are missing
+    place.py, pages.py, people.py    map and distance, safe reading, doctors and their medical identity
+    score.py, deep.py, shape.py, setup.py    match scores, research of one doctor, settings
   discovery/         Agent Mode
     agent.py                 decides what a message needs and writes the reply
     api.py, jobs.py          requests from the page, and one search from start to finish
@@ -134,6 +161,7 @@ backend/             the server
     catalog.json     DKAI products, matching rules and score weights
     discovery.txt, discovery.json    Agent Mode prompts and point weights
     taxonomy.json, sources.json      specialties, and the list of public sources
+    radar.json, radar_*.txt    Doctor Radar: medical areas, score weights and prompts
     geo.json.gz      Indian places and PIN codes from GeoNames (CC BY 4.0)
 web/                 the page
   index.html, style.css, logo.webp, favicon.png (logo from dkaitech.com)
@@ -141,8 +169,9 @@ web/                 the page
   store.js           saved chats, login requests and theme
   render.js          draws replies
   agent.js, agent.css  Agent Mode in the chat
+  radar.js, radar.css  Doctor Radar
 tools/build_geo.py   rebuilds geo.json.gz
-tests/               test_chat.py, test_ui.js, test_agent.py, test_agent_ui.js, and eval_live.py with eval_cases.txt
+tests/               test_chat.py, test_ui.js, test_agent.py, test_agent_ui.js, test_radar.py, test_radar_ui.js, radar_live.py, and eval_live.py with eval_cases.txt
 docs/                prompt.txt, the original improvement notes
 backup/              dkai.db, the old local database (no longer used)
 ```

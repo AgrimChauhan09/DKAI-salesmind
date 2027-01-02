@@ -6,12 +6,12 @@ from .. import leads
 MODES = ('quick','verified','deep')
 SORTS = dict(priority='DKAI business relevance',experience='Experience',distance='Distance',size='Facility size',contact='Contact availability',complete='Data completeness',name='Name')
 ROLES = dict(owner='Owner',director='Director',head='Head of department',senior='Senior consultant',professor='Professor',visiting='Visiting consultant',administrator='Administrator')
-ROLE_WORDS = dict(owner=r'owners?|owned|own(?:s|ing)?|proprietors?|properitor|founders?|khud k[aei]|apn[aei]|self[ -]?owned|independent|malik',
+ROLE_WORDS = dict(owner=r'owners?|owned|own(?:s|ing)?|proprietors?|properitor|founders?|self[ -]?owned|independent',
     director=r'medical directors?|managing directors?|directors?|chairman|chairperson|\bceo\b|\bcmd\b',head=r'\bhods?\b|heads? of (?:the )?department|department heads?|head',
     senior=r'senior|sr\.? consultant|chief consultant|chief',professor=r'(?:assistant |associate )?prof(?:essors?|\.)?',visiting=r'visiting',
     administrator=r'administrators?|admin|medical superintendent|superintendent|hospital managers?|manager')
 OWNERSHIP = ('private','government','trust')
-OWNER_WORDS = dict(private=r'private|pvt',government=r'government|govt\.?|sarkari|public sector',trust=r'trust|charitable|ngo|mission')
+OWNER_WORDS = dict(private=r'private|pvt',government=r'government|govt\.?|public sector',trust=r'trust|charitable|ngo|mission')
 CONTACTS = dict(phone='Business phone',email='Professional email',website='Official website',booking='Appointment link',whatsapp='Business WhatsApp')
 CONTACT_WORDS = dict(phone=r'phones?|numbers?|mobile|contacts?|contact details|call',email=r'e-?mails?(?: id)?',website=r'web ?sites?',booking=r'appointment (?:link|page)s?|online (?:booking|appointment)s?',whatsapp=r'whats ?app')
 ACCREDITATION = ('NABH','NABL','JCI')
@@ -27,25 +27,25 @@ def blank():
 
 # ---------- numbers ----------
 NUM = r'(\d+(?:\.\d+)?)'
-MORE = r'more than|greater than|above|over|upar|exceeding|>'
-LEAST = r'at ?least|minimum(?: of)?|min\.?|not less than|no less than|kam se kam|>=|starting from'
+MORE = r'more than|greater than|above|over|exceeding|>'
+LEAST = r'at ?least|minimum(?: of)?|min\.?|not less than|no less than|>=|starting from'
 LESS = r'less than|fewer than|under|below|<'
-MOST = r'at ?most|maximum(?: of)?|max\.?|up ?to|not more than|no more than|zyada se zyada|<='
-UNITS = dict(experience=r'(?:years?|yrs?|saa?l|varsh)\b',beds=r'(?:\w+ )?bed(?:s|ded)?\b',radius=r'(?:kms?|kilomet(?:er|re)s?)\b',branches=r'branch(?:es)?\b')
+MOST = r'at ?most|maximum(?: of)?|max\.?|up ?to|not more than|no more than|<='
+UNITS = dict(experience=r'(?:years?|yrs?)\b',beds=r'(?:\w+ )?bed(?:s|ded)?\b',radius=r'(?:kms?|kilomet(?:er|re)s?)\b',branches=r'branch(?:es)?\b')
 
 def bound(text,unit):
-    """A numeric condition such as 'more than 15 years' or '10 saal se zyada'. Returns {min,max,min_in,max_in} or None."""
+    """A numeric condition such as 'more than 15 years' or '10+ years'. Returns {min,max,min_in,max_in} or None."""
     u, text = UNITS[unit], ' '.join(text.lower().split())
     out = lambda lo=None,hi=None,lo_in=True,hi_in=True: dict(min=lo and float(lo) if lo is not None else None,max=float(hi) if hi is not None else None,min_in=lo_in,max_in=hi_in)
     gap = r'\s*[-+]?\s*'
-    if m := re.search(rf'(?:between\s+)?{NUM}\s*(?:-|–|to|and|se)\s*{NUM}{gap}{u}',text):
+    if m := re.search(rf'(?:between\s+)?{NUM}\s*(?:-|–|to|and)\s*{NUM}{gap}{u}',text):
         lo, hi = sorted((float(m[1]),float(m[2]))); return out(lo,hi)
     if m := re.search(rf'(?:{LEAST})\s*{NUM}{gap}{u}|{NUM}{gap}{u}\s*(?:or more|and above|or above|minimum|plus|and more)|{NUM}\s*\+\s*{u}|{NUM}\s*(?:or more|plus)\s*{u}',text): return out(next(g for g in m.groups() if g))
-    if m := re.search(rf'(?:{MOST})\s*{NUM}{gap}{u}|{NUM}{gap}{u}\s*(?:or less|or fewer|maximum|tak)\b|within\s*{NUM}{gap}{u}',text): return out(hi=next(g for g in m.groups() if g))
-    if m := re.search(rf'(?:{MORE})\s*{NUM}{gap}{u}|{NUM}{gap}{u}\s*(?:ke |ka |ki )?se (?:zyada|jyada|jada|upar|adhik)|{NUM}\s*se (?:zyada|jyada|jada|upar|adhik)\s*(?:ke |ka )?{u}',text): return out(next(g for g in m.groups() if g),lo_in=False)
-    if m := re.search(rf'(?:{LESS})\s*{NUM}{gap}{u}|{NUM}{gap}{u}\s*(?:ke |ka |ki )?se (?:kam|niche|neeche)|{NUM}\s*se (?:kam|niche|neeche)\s*{u}',text): return out(hi=next(g for g in m.groups() if g),hi_in=False)
+    if m := re.search(rf'(?:{MOST})\s*{NUM}{gap}{u}|{NUM}{gap}{u}\s*(?:or less|or fewer|maximum)\b|within\s*{NUM}{gap}{u}',text): return out(hi=next(g for g in m.groups() if g))
+    if m := re.search(rf'(?:{MORE})\s*{NUM}{gap}{u}',text): return out(m[1],lo_in=False)
+    if m := re.search(rf'(?:{LESS})\s*{NUM}{gap}{u}',text): return out(hi=m[1],hi_in=False)
     if m := re.search(rf'(?:exactly|equal to|exact)\s*{NUM}{gap}{u}',text): return out(m[1],m[1])
-    # "10 km mein", "with 15 years of experience": a radius is a maximum, everything else a minimum.
+    # "Within 10 km", "with 15 years of experience": a radius is a maximum, everything else a minimum.
     if m := re.search(rf'{NUM}{gap}{u}',text): return out(hi=m[1]) if unit=='radius' else out(m[1])
     return None
 
@@ -68,15 +68,14 @@ def says(rule,unit):
     if rule['min'] is not None: return f"{'at least' if rule['min_in'] else 'more than'} {n(rule['min'])} {unit}"
     return f"{'at most' if rule['max_in'] else 'less than'} {n(rule['max'])} {unit}"
 
-WORD_NUMBERS = dict(ten=10,twenty=20,fifty=50,hundred=100,five=5,three=3,two=2,das=10,bees=20,pachas=50,sau=100,paanch=5,panch=5)
+WORD_NUMBERS = dict(ten=10,twenty=20,fifty=50,hundred=100,five=5,three=3,two=2)
 def limit_in(text):
     """How many leads were asked for. Numbers that belong to years, beds, distance, time or a PIN are skipped."""
-    text = re.sub(r'\b('+'|'.join(WORD_NUMBERS)+r')\b(?= (?:more |naye |new |aur |top |best |\w+ )?(?:doctors?|leads?|hospitals?|clinics?|\w+ists?|prospects?|customers?))',lambda m: str(WORD_NUMBERS[m[1].lower()]),text,flags=re.I)
+    text = re.sub(r'\b('+'|'.join(WORD_NUMBERS)+r')\b(?= (?:more |new |top |best |\w+ )?(?:doctors?|leads?|hospitals?|clinics?|\w+ists?|prospects?|customers?))',lambda m: str(WORD_NUMBERS[m[1].lower()]),text,flags=re.I)
     for m in re.finditer(r'(?<![\d.])\d{1,4}(?![\d.]*\d)',text):
         after, before = text[m.end():m.end()+22].lower(), text[max(0,m.start()-22):m.start()].lower()
-        if re.match(r'\s*(?:\+|-|–|to|and|or more|plus)?\s*\d*\s*(?:years?|yrs?|saa?l|varsh|\w* ?beds?|bedded|kms?\b|kilomet|hours?|hrs?|ghante|min|branch|%|am\b|pm\b|baje|lakh|rs|days?)',after): continue
+        if re.match(r'\s*(?:\+|-|–|to|and|or more|plus)?\s*\d*\s*(?:years?|yrs?|\w* ?beds?|bedded|kms?\b|kilomet|hours?|hrs?|min|branch|%|am\b|pm\b|lakh|rs|days?)',after): continue
         if re.search(r'(?:than|least|most|between|above|below|over|under|within|sector|block|ward|phase|pin|pin code|pincode|minimum|maximum|and|to)\s*$',before) and not re.search(r'find\s*$|top\s*$|give me\s*$',before): continue
-        if re.match(r'\s*se (?:zyada|jyada|kam|upar)',after): continue
         n = int(m.group())
         if n: return min(n,LIMIT)
     return None
@@ -84,7 +83,6 @@ def limit_in(text):
 # ---------- reading a sentence by rules ----------
 def has(words,text): return re.search(r'(?<!\w)(?:'+words+r')(?!\w)',text,re.I)
 OUT = r'\b(?:excluding|exclude|except(?: for)?|without|other than|not (?:in|from)|but not|remove|avoid|leaving out)\b'
-OUT_AFTER = r'\s*(?:ko\s*)?(?:chhod|chod|hata|nikal)\w*|\s*(?:ke alawa|ke siva)'
 
 def places_in(text):
     """Places in the sentence, split into wanted and excluded."""
@@ -95,7 +93,7 @@ def places_in(text):
         m = None
         for m in re.finditer(OUT,before,re.I): pass
         # "excluding" also covers the next place in "excluding Mumbai and Pune", until a word such as "with" or "in".
-        out = bool(m) and not re.search(r'\b(?:with|in|from|near|who|having|including|but|for|and (?:have|with))\b',before[m.end():],re.I) or bool(re.match(OUT_AFTER,text[end:],re.I))
+        out = bool(m) and not re.search(r'\b(?:with|in|from|near|who|having|including|but|for|and (?:have|with))\b',before[m.end():],re.I)
         (no if out else want).append((kind,name))
     return want, no
 
@@ -133,21 +131,21 @@ def by_rules(text):
         if not any(geo.norm(name).startswith(geo.norm(n)) for _,n in want) and name not in {p['name'] for p in s['places']}: s['places'].append(dict(kind='area',name=name))
     s['specialties'] = list(taxonomy.specialties(text)); s['product'] = product_in(text)
     # "clinic number" asks for a contact, not for clinics only.
-    s['facilities'] = list(taxonomy.facilities(re.sub(r'\b(?:clinic|hospital|reception)s?(?=(?: ka| ke| ki)? (?:reception |business |published )?(?:contact|number|phone|e-?mail))','',text,flags=re.I)))
+    s['facilities'] = list(taxonomy.facilities(re.sub(r'\b(?:clinic|hospital|reception)s?(?= (?:reception |business |published )?(?:contact|number|phone|e-?mail))','',text,flags=re.I)))
     for key,words in ROLE_WORDS.items():
         if has(words,low) and not (key=='head' and not has(r'\bhods?\b|heads? of|department heads?',low)): s['roles'].append(key)
     if has(r'administrators?',low) and 'director' not in s['roles'] and has('director',low): s['roles'].append('director')
     for key,words in OWNER_WORDS.items():
         if m := has(words,low):
-            (s['exclude_ownership'] if re.search(OUT+r'[^,.]{0,20}$',low[:m.start()]) or re.match(r'[^,.]{0,20}'+OUT_AFTER,low[m.end():]) else s['ownership']).append(key)
+            (s['exclude_ownership'] if re.search(OUT+r'[^,.]{0,20}$',low[:m.start()]) else s['ownership']).append(key)
     for key in ('experience','beds','branches'): s[key] = bound(text,key)
     near = bound(text,'radius'); s['radius_km'] = near and (near['max'] or near['min'])
     s['accreditation'] = [a for a in ACCREDITATION if has(a.lower(),low)]
     for key,words in CONTACT_WORDS.items():
         if has(words,low): s['contacts'].append(key)
     s['teleconsult'] = bool(has(r'tele ?consult\w*|online consult\w*|video consult\w*',low)) and s['product']!='platform'
-    s['nearby'] = bool(has(r'nearby|surrounding|neighbou?ring|aas ?paas ke',low))
-    s['near_me'] = bool(has(r'near me|near my|my (?:current )?location|around me|mere (?:aas ?paas|paas|nazdeek|najdik)|current location',low))
+    s['nearby'] = bool(has(r'nearby|surrounding|neighbou?ring',low))
+    s['near_me'] = bool(has(r'near me|near my|my (?:current )?location|around me|current location',low))
     s['kinds'] = kinds_in(low,s)
     s['limit'] = limit_in(text) or 20
     if has(r'deep research|complete research|full research',low): s['mode'] = 'deep'
@@ -156,7 +154,7 @@ def by_rules(text):
 
 def product_in(text):
     """A DKAI product counts only when the sentence is about selling something, so "cardiologist" alone is not a product."""
-    if has(r'dkai\S*|products?|ai model|\bai\b|models?|recorder|documentation|software|sell|buyers?|bech\w*|customers? for|benefit from|solutions?',text): return taxonomy.product(re.sub(r'\w*(?:ologists?|icians?|surgeons?)\b',' ',text))
+    if has(r'dkai\S*|products?|ai model|\bai\b|models?|recorder|documentation|software|sell|buyers?|customers? for|benefit from|solutions?',text): return taxonomy.product(re.sub(r'\w*(?:ologists?|icians?|surgeons?)\b',' ',text))
     return None
 
 def kinds_in(low,s):

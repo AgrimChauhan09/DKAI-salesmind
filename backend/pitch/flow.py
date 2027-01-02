@@ -7,14 +7,14 @@ from . import design, site, writer
 DECK = r'\b(?:ppts?|pptx|power ?points?|presentations?|slides?|slide ?decks?|pitch ?decks?|decks?)\b'
 MAIL = r'\be-?mails?\b|\bsubject(?: line)?\b'
 NEW_MAIL = r'\b(?:draft|personali[sz]ed|pitch|introduct\w+|intro|cold|sales)\W+(?:\w+\W+){0,3}e-?mails?\b|\be-?mail pitch\b'
-VERB = r'\b(?:creat\w*|mak\w*|generat\w*|prepar\w*|draft\w*|writ\w*|build\w*|design\w*|need|want|give|send|share|get|bana\w*|chahiye|tayy?ar)\b'
+VERB = r'\b(?:creat\w*|mak\w*|generat\w*|prepar\w*|draft\w*|writ\w*|build\w*|design\w*|need|want|give|send|share|get)\b'
 CHANGE = r'(?i:(?:please|now|also|ok|okay|and|can you|could you|i want you to|just)[ ,]+)*(?i:make|focus|reduce|shorten|cut|add|remove|drop|change|use|include|exclude|rewrite|rephrase|regenerate|redo|switch|turn|keep|mention|increase|expand|give|only|more|less|limit|replace|bring back|put|write|try|set|sign)\b'
 PERSON = r'\b(?i:dr|doctor|prof)\b\.? *(?!(?i:in|near|who|with|from|and|for|or|is|has|to)\b)([A-Z][\w.\']*(?: +[A-Z][\w.\']*){0,4})'
-COUNTS = dict(three=3,four=4,five=5,six=6,seven=7,eight=8,nine=9,ten=10,teen=3,char=4,chaar=4,paanch=5,panch=5,chhe=6,saat=7,aath=8,nau=9)
+COUNTS = dict(three=3,four=4,five=5,six=6,seven=7,eight=8,nine=9,ten=10)
 SLIDE_WORDS = dict(cover=r'cover|first',about=r'about dkai|introduc\w*|company',support=r'support|how dkai can',challenges=r'challenge\w*|problem\w*',solutions=r'solutions?|recommended|specialty',how=r'how it works|steps',case=r'use case\w*|example|situation|case',day=r'day|workflow\w*|before',platform=r'platform|dkai health',features=r'features?|capabilit\w*|recorder',models=r'models?|other (?:ai|specialt\w*)',imaging=r'imag\w+|scan\w*',clinic=r'clinic|hospital|management|front desk|billing',benefits=r'benefit\w*|roi|financial|time|savings?',why=r'why dkai|why',demo=r'demo\w*|invitation|contact|last|closing')
 FILLER = set('please can could you the a an it this that to make into in reduce only just change use new different another some of and with for my our me ppt pptx powerpoint presentation presentations deck slide slides pages page total design theme style look layout template colour color colours colors give remove drop delete without add include bring back again but'.split())
 
-STOP = set('for on and with about focusing focus from in at is has to who ke ka ki ko se liye ppt email presentation pitch slides deck please the a an his her their short new only using of or cardiologist neurosurgeon dentist'.split())
+STOP = set('for on and with about focusing focus from in at is has to who ppt email presentation pitch slides deck please the a an his her their short new only using of or cardiologist neurosurgeon dentist'.split())
 def person(text):
     m = re.search(PERSON,text)
     if not m and (low:=re.search(r"\bdr\b\.? *([a-z][a-z.']*(?: +[a-z][a-z.']*){0,3})",text.lower())):   # typed without capitals
@@ -34,7 +34,7 @@ def wants(text,old=None,last=False):
     who = person(text)
     if who and not same(who,old['doctor']['name']): return wants(text) and 'new'
     if re.match(CHANGE,text) and (last or deck or mail): return 'edit'
-    if last and re.search(r'\b(?:shorter|longer|simpler|more (?:formal|professional|convincing|personal\w*)|too (?:long|short|formal|generic)|slides? (?:me|mein) |chhota|lamba)\b',low): return 'edit'
+    if last and re.search(r'\b(?:shorter|longer|simpler|more (?:formal|professional|convincing|personal\w*)|too (?:long|short|formal|generic))\b',low): return 'edit'
     return 'new' if wants(text) else None
 
 # ---------- what is known about the doctor ----------

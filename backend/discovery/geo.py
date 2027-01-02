@@ -189,7 +189,7 @@ def inside(place,spot):
 
 STOP = set('''clinic hospital doctor doctors near city town area private number contact find with only from show sales lead leads best list india nagar
     colony road street east west north south central owner owners buyer buyers more than years experience phone email good need want some they them this that have
-    khud naam wale dikhao apna senior level home care health life centre center'''.split())
+    senior level home care health life centre center'''.split())
 @functools.lru_cache(1)
 def spotter():
     """Names that are safe to pick out of a sentence: states, regions, larger towns, districts and everyday older names."""

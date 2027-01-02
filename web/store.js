@@ -47,8 +47,8 @@ const Store=(()=>{
  const tell=m=>tabs.postMessage({...m,user:Api.user?.id??null});
  function keep(s){
  try{localStorage.setItem(LOCAL+s.id,JSON.stringify(s));return true}
- // This browser is full. The messages matter more than the lead lists.
- catch{if(!s.lists)return false;const {lists,...rest}=s;return keep(rest)}
+ // This browser is full. The messages matter more than the lead lists and the packed doctors.
+ catch{if(!s.lists&&!s.radar?.saved)return false;const {lists,...rest}=s;if(rest.radar)rest.radar={session:rest.radar.session};return keep(rest)}
  }
  function drop(id){try{localStorage.removeItem(LOCAL+id)}catch{}}
  // Guest chats kept in this browser.
